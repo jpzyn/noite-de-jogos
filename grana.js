@@ -244,6 +244,10 @@ function render(){
  const showOv=S.view==='game'&&g&&g.phase==='board'&&g.open;
  ov.hidden=!showOv;ov.innerHTML=showOv?vOpen():'';
  if(showOv&&g.open.stage==='wager')setTimeout(()=>$('wager')?.focus(),30);
+ if(NJ.sala){let cx=null;
+  if(showOv&&g.open.stage!=='wager'&&g.open.stage!=='done'){const R=R0(),c=R.cats[g.open.c];cx={title:'Grana Alta · '+c.n,text:c.qs[g.open.i].q}}
+  else if(S.view==='game'&&g&&g.phase==='final'&&g.fin&&g.fin.stage==='q'&&g.final){cx={title:'Pergunta final · '+g.final.cat,text:g.final.q}}
+  NJ.sala.ctx(cx)}
  save();
 }
 

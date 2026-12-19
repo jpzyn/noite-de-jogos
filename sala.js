@@ -63,7 +63,7 @@ function sendCards(){if(!(room&&role==='host'&&H.cards))return;Object.entries(H.
 function onHostPeers(ch){
  players=ch.peers.filter(p=>!p.sameTab&&p.kind==='viewer'&&p.presence&&typeof p.presence.nome==='string'&&p.presence.nome.trim()&&!p.presence.host).map(p=>({peer:p.peer,n:p.presence.nome.trim().slice(0,24),p:p.presence}));
  if(H.mode==='buzz'&&H.open){const fresh=players.filter(p=>p.p.buzz&&p.p.buzz.r===H.round&&!H.order.some(o=>o.peer===p.peer)).sort((a,b)=>(+a.p.buzz.t||0)-(+b.p.buzz.t||0));
-  if(fresh.length){const now=performance.now();fresh.forEach((p,i)=>H.order.push({peer:p.peer,n:p.n,at:now+i}));if(H.order.length===fresh.length)beep(1200,.25,'square');send()}}
+  if(fresh.length){const now=performance.now();fresh.forEach((p,i)=>H.order.push({peer:p.peer,n:p.n,at:now+i}));if(H.order.length===fresh.length){beep(1200,.25,'square');dockOpen=true}send()}}
  if(ch.joined.length){send();sendCards()}
  paint();
 }
@@ -81,12 +81,12 @@ async function create(){
  R.presence({sala:{code,n:nome.trim().slice(0,24)}}).catch(()=>{});room.presence({host:1}).catch(()=>{});
  room.onPeers(onHostPeers,()=>{});
  clearInterval(tick);tick=setInterval(()=>{send();if(++tickN%2===0)sendCards()},2500);
- sOk();refresh();
+ sOk();refresh();drawDock();
 }
-function closeRoom(){try{sessionStorage.removeItem('nj-sala')}catch(e){}clearInterval(tick);if(room)room.leave().catch(()=>{});if(role==='host')R?.presence({sala:null}).catch(()=>{});room=null;role='';code='';players=[];last=null;myCard=null;refresh()}
+function closeRoom(){try{sessionStorage.removeItem('nj-sala')}catch(e){}clearInterval(tick);if(room)room.leave().catch(()=>{});if(role==='host')R?.presence({sala:null}).catch(()=>{});room=null;role='';code='';players=[];last=null;myCard=null;dockOpen=false;drawDock();refresh()}
 const ctxOf=()=>H.ctx||{title:'',text:H.free||''};
-function buzz(){const c=ctxOf();Object.assign(H,{mode:'buzz',round:H.round+1,open:true,order:[],title:c.title||'Buzzer',text:c.text||''});beep(900,.12);send();paint()}
-function ask(){const c=ctxOf();Object.assign(H,{mode:'resp',round:H.round+1,open:true,reveal:false,title:c.title||'Responda',text:c.text||''});send();paint()}
+function buzz(){const c=ctxOf();Object.assign(H,{mode:'buzz',round:H.round+1,open:true,order:[],title:c.title||'Buzzer',text:c.text||''});dockOpen=true;beep(900,.12);send();paint()}
+function ask(){const c=ctxOf();Object.assign(H,{mode:'resp',round:H.round+1,open:true,reveal:false,title:c.title||'Responda',text:c.text||''});dockOpen=true;send();paint()}
 function show(t,x){Object.assign(H,{mode:'show',title:String(t||''),text:String(x||''),open:false});send();paint()}
 function idle(){Object.assign(H,{mode:'idle',open:false,title:'',text:''});send();paint()}
 function deal(byName,title){
@@ -121,20 +121,39 @@ function pressBuzz(){if(!(last&&last.mode==='buzz'&&last.open)||buzzR===last.rou
 function sendResp(){if(!(last&&last.mode==='resp'&&last.open))return;const x=($('sl-txt')?.value??draft).trim().slice(0,140);if(!x){flash('Escreva a resposta');return}draft=x;sentR=last.round;room.presence({resp:{r:last.round,x}}).catch(()=>{});flash('Resposta enviada');renderPlayer(true)}
 
 /* ---------- telas ---------- */
-function wInner(full){
- if(role!=='host')return '';
+function stHtml(){
  const m=H.mode,n=players.length,rl=respList();
- let st='';
- if(m==='buzz')st=`<div class="slst"><b>Buzzer ${H.open?'aberto':'fechado'}</b>${H.order.length?`<ol>${H.order.map(o=>`<li>${esc(o.n)} <small>+${((o.at-H.order[0].at)/1000).toFixed(2)} s</small></li>`).join('')}</ol>`:'<p>Ninguém apertou ainda.</p>'}
-  <div class="row">${H.open?'<button class="ghost" id="sl-close">Fechar buzzer</button>':''}<button class="ghost" id="sl-buzz">Zerar e abrir de novo</button></div></div>`;
- else if(m==='resp')st=`<div class="slst"><b>${rl.length} de ${n} responderam</b>${rl.length?`<div class="slans">${rl.map(a=>`<div><b>${esc(a.n)}</b><span>${esc(a.x)}</span></div>`).join('')}</div>`:''}
+ if(m==='buzz')return `<div class="slst"><b>Buzzer ${H.open?'aberto':'fechado'}</b>${H.order.length?`<ol>${H.order.map(o=>`<li>${esc(o.n)} <small>+${((o.at-H.order[0].at)/1000).toFixed(2)} s</small></li>`).join('')}</ol>`:'<p>Ninguém apertou ainda.</p>'}
+  <div class="row">${H.open?'<button class="ghost" id="sl-close">Fechar buzzer</button>':''}<button class="ghost" id="sl-rebuzz">Zerar e abrir de novo</button></div></div>`;
+ if(m==='resp')return `<div class="slst"><b>${rl.length} de ${n} responderam</b>${rl.length?`<div class="slans">${rl.map(a=>`<div><b>${esc(a.n)}</b><span>${esc(a.x)}</span></div>`).join('')}</div>`:''}
   <div class="row">${H.open?'<button class="ghost" id="sl-close">Parar de receber</button>':''}<button class="${H.reveal?'ghost':'go'}" id="sl-reveal">${H.reveal?'Esconder dos celulares':'Mostrar respostas nos celulares'}</button></div></div>`;
- else if(m==='show')st=`<div class="slst"><b>Nos celulares:</b> ${esc(H.title)} ${H.text?'· '+esc(H.text.slice(0,80)):''}</div>`;
- else if(m==='carta')st=`<div class="slst"><b>Cartas entregues em ${Object.keys(H.cards||{}).length} celulares.</b></div>`;
- return `<div class="slhead"><b>Sala ${esc(code)}</b> · ${n} ${n===1?'celular':'celulares'}</div>
- <div class="row" style="justify-content:${full?'center':'flex-start'}"><button class="go" id="sl-buzz">Buzzer</button><button class="go" id="sl-resp">Pedir respostas</button>${H.ctx||full?'<button class="ghost" id="sl-show">Mostrar nos celulares</button>':''}<button class="ghost" id="sl-idle">Limpar telas</button></div>${st}`;
+ if(m==='show')return `<div class="slst"><b>Nos celulares:</b> ${esc(H.title)} ${H.text?'· '+esc(H.text.slice(0,80)):''}</div>`;
+ if(m==='carta')return `<div class="slst"><b>Cartas entregues em ${Object.keys(H.cards||{}).length} celulares.</b></div>`;
+ return '';
 }
-function paint(){const w=$('salaw');if(w)w.innerHTML=wInner(w.dataset.full==='1');const pl=$('sl-pl');if(pl)pl.innerHTML=plHtml();refresh(true)}
+function wInner(){
+ if(role!=='host')return '';
+ const n=players.length;
+ return `<div class="slhead"><b>Sala ${esc(code)}</b> · ${n} ${n===1?'celular':'celulares'}</div>
+ <div class="row" style="justify-content:center"><button class="go" id="sl-buzz">Buzzer</button><button class="go" id="sl-resp">Pedir respostas</button><button class="ghost" id="sl-show">Mostrar nos celulares</button><button class="ghost" id="sl-idle">Limpar telas</button></div>${stHtml()}`;
+}
+/* Barra do mediador: fica embaixo em todos os jogos, pra não precisar ir e voltar da sala */
+let dockOpen=false;
+const dock=document.createElement('div');dock.id='sldock';dock.className='sldock';dock.hidden=true;document.body.appendChild(dock);
+function drawDock(){
+ const on=role==='host'&&!!NJ.active&&NJ.active!=='sala';
+ dock.hidden=!on;document.body.classList.toggle('hasdock',on);
+ if(!on){dock.innerHTML='';return}
+ const n=players.length,st=stHtml(),c=H.ctx,open=dockOpen&&!!st;
+ dock.innerHTML=`${open?`<div class="sldp">${st}</div>`:''}<div class="sldb">
+ <a class="sldn" href="#sala" title="Abrir a sala">Sala&nbsp;<b>${esc(code)}</b>&nbsp;· ${n}</a>
+ <button class="go" id="sl-buzz">Buzzer</button><button class="go" id="sl-resp">Respostas</button>
+ ${c&&c.text?`<button class="ghost" id="sl-show" title="${esc(c.text.slice(0,120))}">Mostrar pergunta</button>`:''}
+ <button class="ghost" id="sl-idle">Limpar</button>
+ ${st?`<button class="ghost" id="sl-dock" aria-expanded="${open}">${open?'Esconder ▾':'Ver ▴'}</button>`:''}</div>`;
+}
+addEventListener('hashchange',()=>{H.ctx=null;setTimeout(drawDock,0)});
+function paint(){const w=$('salaw');if(w)w.innerHTML=wInner();drawDock();const pl=$('sl-pl');if(pl)pl.innerHTML=plHtml();refresh(true)}
 const plHtml=()=>players.length?players.map(p=>`<span class="chip on">${esc(p.n)}</span>`).join(''):'<p class="stats">Ninguém entrou ainda.</p>';
 function refresh(noRender){
  const pill=$('salapill');if(pill){pill.hidden=!role;pill.textContent=role==='host'?`Sala ${code} · ${players.length}`:role?`Sala ${code}`:''}
@@ -154,9 +173,9 @@ function vHost(){
  return `<section class="setup"><div class="ch">Você é o mediador</div><h1>Sala <span class="gold">${esc(code)}</span></h1>
  ${R.p2p?joinBox():`<p class="lead">Mande o link deste artifact pra galera. No celular, cada um abre o link, toca em <b>Sala online</b> no topo, escreve o nome e entra na sala <b>${esc(code)}</b>.</p>`}
  <h2>Quem está na sala</h2><div class="who" id="sl-pl">${plHtml()}</div>
- <h2>Ferramentas</h2><p class="stats" style="margin:0 0 8px">Dentro dos jogos, essas ferramentas aparecem embaixo da carta. Aqui dá pra usar com qualquer pergunta.</p>
+ <h2>Ferramentas</h2><p class="stats" style="margin:0 0 8px">Dentro dos jogos, essas ferramentas ficam numa barra fixa embaixo da tela. O botão “Mostrar pergunta” manda a pergunta que está na tela pros celulares.</p>
  <label class="wl" for="sl-prompt" style="max-width:620px">Pergunta, tema ou recado pros celulares (opcional)<input id="sl-prompt" value="${esc(H.free)}" maxlength="300" autocomplete="off"></label>
- <div class="salaw" id="salaw" data-full="1">${wInner(true)}</div>
+ <div class="salaw" id="salaw">${wInner()}</div>
  <div class="row" style="margin-top:22px"><a class="ghost btnl" href="#">Escolher um jogo</a><button class="ghost" id="sl-end" data-confirm="Fechar a sala pra todo mundo?">Encerrar a sala</button></div></section>`;
 }
 function joinUrl(){return location.origin+location.pathname+'?sala='+encodeURIComponent(code)}
@@ -195,9 +214,10 @@ function click(b){
  if(id==='sl-join'){join($('sl-code')?.value||codeIn);return true}
  if(b.dataset.slj){join(b.dataset.slj);return true}
  if(id==='sl-end'||id==='sl-leave'){closeRoom();return true}
- if(id==='sl-buzz'){buzz();return true}
+ if(id==='sl-buzz'||id==='sl-rebuzz'){buzz();return true}
+ if(id==='sl-dock'){dockOpen=!dockOpen;drawDock();return true}
  if(id==='sl-resp'){ask();return true}
- if(id==='sl-show'){const c=ctxOf();show(c.title,c.text);return true}
+ if(id==='sl-show'){const c=ctxOf();if(!c.text&&!c.title){flash('Escreva o recado no campo acima');return true}show(c.title,c.text);return true}
  if(id==='sl-idle'){idle();return true}
  if(id==='sl-copy'){navigator.clipboard?.writeText(joinUrl()).then(()=>flash('Link copiado'),()=>flash('Não deu pra copiar. Selecione o link.'));return true}
  if(id==='sl-close'){H.open=false;send();paint();return true}
@@ -214,7 +234,8 @@ function onInput(e){const t=e.target;
 NJ.sala={
  hosting:()=>role==='host',
  players:()=>players.map(p=>p.n),
- widget(ctx){H.ctx=ctx||null;return role==='host'?`<div class="salaw" id="salaw">${wInner(false)}</div>`:''},
+ widget(ctx){H.ctx=ctx||null;drawDock();return ''},
+ ctx(c){H.ctx=c||null;drawDock()},
  click,show,idle,deal,
  plain:html=>{try{return (new DOMParser().parseFromString(String(html),'text/html').body.textContent||'').replace(/\s+/g,' ').trim()}catch(e){return ''}}
 };
