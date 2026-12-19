@@ -32,7 +32,7 @@ function vGame(){
  if(g.stage==='end')return `<section class="stage center">${K.champ(g.pl)}${K.rank(g.pl)}<div class="row" style="margin-top:22px"><button class="go" id="hagain">Jogar de novo</button><button class="ghost" id="hnew2">Mudar a configuração</button></div></section>`;
  const l=byId(g.lists[g.li]);if(!l)return `<section class="stage center"><p class="lead">Essa lista não existe mais.</p><button class="go" id="hskip">Próxima lista</button></section>`;
  const head=`<div class="ch">Lista ${g.li+1} de ${g.lists.length} · ${label(l)}</div><div class="big" style="font-size:clamp(28px,4.6vw,54px)">${esc(l.n)}</div><p class="stats" style="margin-top:-6px">Fonte: ${esc(l.src)}</p>`;
- if(g.stage==='ask'){const p=g.pl[g.turn],tot=g.pl.length*g.per;return `<section class="stage center">${head}
+ if(g.stage==='ask'){const p=g.pl[g.turn],tot=g.pl.length*g.per;return `<section class="stage center">${head}${NJ.sala?NJ.sala.widget({title:`Top 100 · lista ${g.li+1} de ${g.lists.length}`,text:l.n}):''}
   <p class="lead">Vez de <b class="gold">${esc(p.n)}</b>. Fale em voz alta e alguém digita aqui. Resposta ${g.k+1} de ${tot}.</p>
   <div class="tin"><input id="hin" value="${esc(g.input)}" placeholder="O que ${esc(p.n)} falou?" aria-label="Resposta de ${esc(p.n)}" autocomplete="off"><button class="go" id="hchk">Conferir</button></div>
   <div class="row"><button class="ghost" id="hpass">${esc(p.n)} não sabe (0)</button></div>${vLog(g,l)}</section>`+vScores()}

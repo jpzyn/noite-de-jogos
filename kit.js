@@ -71,7 +71,7 @@ NJ.quiz=function(c){
   return `<section class="stage center"><div class="ch">Carta ${g.i+1} de ${g.deck.length}</div>
   ${c.card(it,g.step,g.rev,g.x)}
   <div class="row">${g.step<max?`<button class="go" id="qstep">${esc(c.stepLabel(it,g.step))}</button>`:''}${!g.rev&&c.answer!==false?'<button class="ghost" id="qrev">Mostrar resposta</button>':''}</div>
-  ${NJ.sala?NJ.sala.widget({title:c.title,text:NJ.sala.plain(c.card(it,g.step,false,g.x))}):''}
+  ${NJ.sala?NJ.sala.widget(c.ctx?c.ctx(it,g.step,g.x):{title:c.title,text:NJ.sala.plain(c.card(it,g.step,false,g.x))}):''}
   ${g.free?'':`<p class="stats">${esc(c.awardLabel||'Quem acertou? Toque no nome.')} Agora vale <b>${pts} ${pts===1?'ponto':'pontos'}</b>.</p>
   <div class="who">${g.parts.map((p,i)=>`<button class="chip ${g.aw[i]!=null?'on':''}" data-aw="${i}" aria-pressed="${g.aw[i]!=null}">${esc(p.n)}${g.aw[i]!=null?` <small>+${g.aw[i]}</small>`:''}</button>`).join('')}</div>`}
   <div class="row" style="margin-top:16px"><button class="go big" id="qnext">${g.i+1<g.deck.length?'Próxima carta →':'Ver resultado'}</button></div></section>

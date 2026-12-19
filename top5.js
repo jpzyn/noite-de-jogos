@@ -50,12 +50,12 @@ function picker(title,sub,done){
 }
 function vGame(){
  const g=Q.g,R=g.pl[g.order[g.k]],head=`Rodada ${g.k+1} de ${g.order.length}`;
- if(g.stage==='deal')return `<section class="stage center"><div class="ch">${head}</div><div class="big">${esc(R.n)} ranqueia</div>
+ if(g.stage==='deal')return `<section class="stage center"><div class="ch">${head}</div>${NJ.sala?NJ.sala.widget({title:'Meu Top 5 · ranking de '+R.n,text:g.items.map((it,i)=>(i+1)+'. '+it).join('\n')}):''}<div class="big">${esc(R.n)} ranqueia</div>
  <p class="lead">Essas são as 5 cartas da rodada. Não gostou de alguma? Dá pra trocar antes de começar.</p>
  <div class="t5">${g.items.map((it,i)=>`<div class="it"><span class="bd">${i+1}</span><span>${esc(it)}</span><button class="sw" data-tswap="${i}" aria-label="Trocar ${esc(it)}">Trocar</button></div>`).join('')}</div>
  <p>Agora só ${esc(R.n)} olha a tela.</p><button class="go big" id="trank">Sou ${esc(R.n)}, vou ranquear</button></section>`+vScores();
  if(g.stage==='rank')return picker(`Ranking de ${esc(R.n)}`,`${head} · só ${esc(R.n)} olha`,`<button class="go" id="tsave" ${g.cur.length===5?'':'disabled'}>Guardar ranking</button>`);
- if(g.stage==='pass'){const n=g.pl[g.gq[0]].n;return `<section class="stage center"><div class="ch">${head} · palpites</div><div class="big">Vez de ${esc(n)} chutar</div><p class="lead">Ranking de ${esc(R.n)} guardado. Cada um chuta a ordem sem os outros verem. Faltam ${g.gq.length} ${g.gq.length>1?'pessoas':'pessoa'}.</p><div class="row"><button class="go big" id="tme">Sou ${esc(n)}, mostrar</button><button class="ghost" id="tskipg">${esc(n)} não vai chutar</button></div></section>`+vScores()}
+ if(g.stage==='pass'){const n=g.pl[g.gq[0]].n;return `<section class="stage center">${NJ.sala?NJ.sala.widget({title:'Meu Top 5 · ranking de '+R.n,text:g.items.map((it,i)=>(i+1)+'. '+it).join('\n')}):''}<div class="ch">${head} · palpites</div><div class="big">Vez de ${esc(n)} chutar</div><p class="lead">Ranking de ${esc(R.n)} guardado. Cada um chuta a ordem sem os outros verem. Faltam ${g.gq.length} ${g.gq.length>1?'pessoas':'pessoa'}.</p><div class="row"><button class="go big" id="tme">Sou ${esc(n)}, mostrar</button><button class="ghost" id="tskipg">${esc(n)} não vai chutar</button></div></section>`+vScores()}
  if(g.stage==='guess'){const n=g.pl[g.gq[0]].n;return picker(`Como ${esc(R.n)} ranqueou?`,`${head} · palpite de ${esc(n)}`,`<button class="go" id="tgsave" ${g.cur.length===5?'':'disabled'}>Guardar palpite</button>`)}
  if(g.stage==='reveal'){
   const shown=g.rank.map((it,pos)=>({it,pos})).filter(x=>x.pos>=5-g.rev).reverse();

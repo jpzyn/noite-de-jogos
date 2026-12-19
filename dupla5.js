@@ -30,9 +30,9 @@ function vGame(){
  const g=D.g,head=`<div class="ch">Rodada ${g.r+1} de ${g.rounds}</div>`;
  if(g.stage==='end')return `<section class="stage center">${K.champ(g.pairs,'Dupla mais afinada')}${K.rank(g.pairs)}<div class="row" style="margin-top:22px"><button class="go" id="dagain">Jogar de novo</button><button class="ghost" id="dnew2">Mudar duplas</button></div></section>`;
  const p=g.pairs[g.pi];
- if(g.stage==='theme')return `<section class="stage center">${head}<div class="big">${esc(g.theme)}</div><p class="lead">Todas as duplas jogam com esse tema. Cada um pensa no seu top 5 sem combinar com o parceiro.</p>
+ if(g.stage==='theme')return `<section class="stage center">${head}${NJ.sala?NJ.sala.widget({title:'Top 5 em Dupla',text:'Tema: '+g.theme}):''}<div class="big">${esc(g.theme)}</div><p class="lead">Todas as duplas jogam com esse tema. Cada um pensa no seu top 5 sem combinar com o parceiro.</p>
  <div class="row"><button class="ghost" id="dswap">Trocar tema</button><button class="go big" id="dgo">Começar com a dupla ${esc(p.n)}</button></div></section>`+vScores();
- if(g.stage==='pass')return `<section class="stage center">${head}<div class="ch">Tema: ${esc(g.theme)}</div><div class="big">Vez de ${esc(who(g))} escrever</div><p class="lead">Só ${esc(who(g))} olha a tela.${g.w===0?` Depois passa pra ${esc(p.m[1])}.`:''}</p><button class="go big" id="dme">Sou ${esc(who(g))}, mostrar</button></section>`+vScores();
+ if(g.stage==='pass')return `<section class="stage center">${head}${NJ.sala?NJ.sala.widget({title:'Top 5 em Dupla',text:'Tema: '+g.theme}):''}<div class="ch">Tema: ${esc(g.theme)}</div><div class="big">Vez de ${esc(who(g))} escrever</div><p class="lead">Só ${esc(who(g))} olha a tela.${g.w===0?` Depois passa pra ${esc(p.m[1])}.`:''}</p><button class="go big" id="dme">Sou ${esc(who(g))}, mostrar</button></section>`+vScores();
  if(g.stage==='write')return `<section class="stage center">${head}<div class="ch">Só ${esc(who(g))} olha</div><div class="big" style="font-size:clamp(26px,4vw,44px)">Seu top 5: ${esc(g.theme)}</div>
  <div class="w5">${[0,1,2,3,4].map(i=>`<label for="dw${i}"><b>${i+1}º</b><input id="dw${i}" data-dw="${i}" value="${esc(g.cur[i])}" maxlength="60" autocomplete="off" aria-label="${i+1}º lugar"></label>`).join('')}</div>
  <button class="go big" id="dsave">Guardar e esconder</button></section>`;

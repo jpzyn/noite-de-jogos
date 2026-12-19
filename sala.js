@@ -152,7 +152,12 @@ function drawDock(){
  <button class="ghost" id="sl-idle">Limpar</button>
  ${st?`<button class="ghost" id="sl-dock" aria-expanded="${open}">${open?'Esconder ▾':'Ver ▴'}</button>`:''}</div>`;
 }
-addEventListener('hashchange',()=>{H.ctx=null;setTimeout(drawDock,0)});
+addEventListener('hashchange',()=>setTimeout(drawDock,0));
+let ctxKey='';
+function syncCtx(){const m=document.querySelector('#app [data-slctx], #ov:not([hidden]) [data-slctx]'),k=m?m.dataset.slctx:'';
+ if(k===ctxKey)return;ctxKey=k;let c=null;try{c=k?JSON.parse(k):null}catch(e){c=null}
+ H.ctx=c&&typeof c==='object'?{title:String(c.title||'').slice(0,160),text:String(c.text||'').slice(0,500)}:null;drawDock()}
+new MutationObserver(syncCtx).observe(document.body,{childList:true,subtree:true});
 function paint(){const w=$('salaw');if(w)w.innerHTML=wInner();drawDock();const pl=$('sl-pl');if(pl)pl.innerHTML=plHtml();refresh(true)}
 const plHtml=()=>players.length?players.map(p=>`<span class="chip on">${esc(p.n)}</span>`).join(''):'<p class="stats">Ninguém entrou ainda.</p>';
 function refresh(noRender){
@@ -189,14 +194,14 @@ function vPlayer(){
  let body='';
  if(!d)body='<p class="lead">Entrou! Esperando o mediador…</p>';
  else if(d.mode==='buzz'){const pos=(d.order||[]).indexOf(me)+1,mine=buzzR===d.round;
-  body=`${d.title?`<div class="ch">${esc(d.title)}</div>`:''}${d.text?`<p class="q2">${esc(d.text)}</p>`:''}
+  body=`${d.title?`<div class="ch">${esc(d.title)}</div>`:''}${d.text?`<p class="q2 slt">${esc(d.text)}</p>`:''}
   <button class="buzz" id="sl-press" ${!d.open||mine?'disabled':''}>${mine?(pos?pos+'º!':'Foi!'):d.open?'APERTAR':'Fechado'}</button>
   ${(d.order||[]).length?`<p class="stats">Ordem: ${d.order.map((n,i)=>`${i+1}º ${esc(n)}`).join(' · ')}</p>`:''}`}
  else if(d.mode==='resp'){const sent=sentR===d.round;
-  body=`${d.title?`<div class="ch">${esc(d.title)}</div>`:''}${d.text?`<p class="q2">${esc(d.text)}</p>`:''}
+  body=`${d.title?`<div class="ch">${esc(d.title)}</div>`:''}${d.text?`<p class="q2 slt">${esc(d.text)}</p>`:''}
   ${d.open?`<textarea id="sl-txt" rows="3" maxlength="140" placeholder="Sua resposta">${esc(draft)}</textarea><button class="go big" id="sl-send" style="margin-top:10px">${sent?'Atualizar resposta':'Enviar'}</button>${sent?'<p class="stats">Enviada. Dá pra mudar até o mediador fechar.</p>':''}`:'<p class="lead">Respostas fechadas.</p>'}
   ${d.reveal&&Array.isArray(d.answers)?`<div class="slans">${d.answers.map(a=>`<div><b>${esc(a.n)}</b><span>${esc(a.x)}</span></div>`).join('')}</div>`:''}`}
- else if(d.mode==='show')body=`<div class="ch">${esc(d.title)}</div><div class="q" style="font-size:clamp(24px,6vw,40px)">${esc(d.text)}</div>`;
+ else if(d.mode==='show')body=`<div class="ch">${esc(d.title)}</div><div class="q slt" style="font-size:${/\n/.test(d.text||'')||String(d.text||'').length>90?'clamp(19px,5vw,28px);line-height:1.35':'clamp(24px,6vw,40px)'}">${esc(d.text)}</div>`;
  else if(d.mode==='carta')body=myCard?'':`<p class="lead">O mediador está distribuindo as cartas…</p>`;
  else body='<p class="lead">Esperando o mediador…</p>';
  return `<section class="stage center slp"><div class="slhead"><b>Sala ${esc(code)}</b> · ${esc(me)}${linkOn?'':' · <span class="gold">reconectando…</span>'}</div>${card}${body}
@@ -234,10 +239,11 @@ function onInput(e){const t=e.target;
 NJ.sala={
  hosting:()=>role==='host',
  players:()=>players.map(p=>p.n),
- widget(ctx){H.ctx=ctx||null;drawDock();return ''},
- ctx(c){H.ctx=c||null;drawDock()},
+ widget(ctx){return ctx?`<i hidden data-slctx="${esc(JSON.stringify({title:ctx.title||'',text:ctx.text||''}))}"></i>`:''},
  click,show,idle,deal,
- plain:html=>{try{return (new DOMParser().parseFromString(String(html),'text/html').body.textContent||'').replace(/\s+/g,' ').trim()}catch(e){return ''}}
+ plain:html=>{try{const b=new DOMParser().parseFromString(String(html),'text/html').body;
+  b.querySelectorAll('div,p,li,h1,h2,h3,br,section,span,b').forEach(e=>{if(/^(DIV|P|LI|H\d|BR|SECTION)$/.test(e.tagName))e.append('\n');else e.append(' ')});
+  return (b.textContent||'').split('\n').map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean).join('\n')}catch(e){return ''}}
 };
 NJ.reg('sala',{title:'Sala online',nav:[],load(){},snap:()=>({}),render,onClick(){},onInput,
  onKey(e){if(e.key==='Enter'&&e.target.id==='sl-code'){e.preventDefault();join(e.target.value)}},

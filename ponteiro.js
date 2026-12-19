@@ -39,12 +39,12 @@ function vGame(){
  if(g.stage==='psy')return `<section class="stage center"><div class="ch">Só o médium olha · ${esc(t.n)}</div>${dial(g.card,null,g.tgt)}
  <p class="lead">Pense numa pista que mostre onde o alvo está entre <b>${esc(g.card[0])}</b> e <b>${esc(g.card[1])}</b>. Pode ser uma palavra, um nome ou uma coisa. Nada de números nem de dizer “mais pra esquerda”.</p>
  <div class="row"><button class="ghost" id="pnswap">Trocar carta</button><button class="go big" id="pnhide">Já tenho a pista, esconder</button></div></section>`;
- if(g.stage==='dial')return `<section class="stage center"><div class="ch">${esc(t.n)} gira o ponteiro</div>
+ if(g.stage==='dial')return `<section class="stage center"><div class="ch">${esc(t.n)} gira o ponteiro</div>${NJ.sala?NJ.sala.widget({title:'Ponteiro · vez do '+t.n,text:g.card[0]+'  ⟷  '+g.card[1]+(g.clue?'\nPista: '+g.clue:'')}):''}
  <label class="wl" for="pnclue" style="max-width:520px">Pista do médium (opcional, só pra lembrar)<input id="pnclue" value="${esc(g.clue)}" maxlength="60" placeholder="Ex.: Café passado"></label>
  ${dial(g.card,g.dial,null)}
  <div class="dctl"><button class="ghost" data-nudge="-2" aria-label="Girar pra esquerda">◀</button><input type="range" id="pnrange" min="0" max="100" step="0.5" value="${g.dial}" aria-label="Posição do ponteiro"><button class="ghost" data-nudge="2" aria-label="Girar pra direita">▶</button></div>
  <p>Conversem e arrastem o ponteiro. O médium não pode dar mais nenhuma pista.</p><button class="go big" id="pnlock">Travar o ponteiro</button></section>`+vBoard();
- if(g.stage==='lr')return `<section class="stage center"><div class="ch">Agora é o ${esc(o.n)}</div>${dial(g.card,g.dial,null)}
+ if(g.stage==='lr')return `<section class="stage center"><div class="ch">Agora é o ${esc(o.n)}</div>${NJ.sala?NJ.sala.widget({title:'Ponteiro · vez do '+t.n,text:g.card[0]+'  ⟷  '+g.card[1]+(g.clue?'\nPista: '+g.clue:'')}):''}${dial(g.card,g.dial,null)}
  <div class="big" style="font-size:clamp(24px,4vw,44px)">O alvo está mais pra esquerda ou mais pra direita do ponteiro?</div>
  <div class="row"><button class="go big" data-lr="l">← Esquerda</button><button class="go big" data-lr="r">Direita →</button></div><p class="stats">Acertou, ganha 1 ponto.</p></section>`+vBoard();
  if(g.stage==='rev'){const r=g.res;return `<section class="stage center"><div class="ch">${g.clue?`Pista: “${esc(g.clue)}”`:'Revelação'}</div>${dial(g.card,g.dial,g.tgt)}
