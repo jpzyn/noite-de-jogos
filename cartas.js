@@ -322,7 +322,28 @@ window.CARTAS = [
  ['Rio','água','correnteza','peixe','margem','ponte'],
  ['Pôr do sol','fim de tarde','laranja','céu','horizonte','bonito'],
  ['Flor','pétala','jardim','cheiro','rosa','planta'],
- ['Árvore','tronco','folha','galho','raiz','verde']]}
+ ['Árvore','tronco','folha','galho','raiz','verde']]},
+{id:'herois', n:'Super-heróis', c:[
+ ['Homem de Ferro','armadura','Tony','Stark','Marvel','bilionário'],
+ ['Capitão América','escudo','Steve','estrela','Vingadores','soldado'],
+ ['Thor','martelo','trovão','Asgard','deus','Loki'],
+ ['Hulk','verde','raiva','gigante','Banner','esmagar'],
+ ['Thanos','joias','manopla','estalo','roxo','vilão'],
+ ['Wolverine','garras','X-Men','Logan','mutante','regenerar'],
+ ['Deadpool','mercenário','vermelho','piada','Wolverine','Ryan Reynolds'],
+ ['Pantera Negra','Wakanda','rei','gato','vibranium','África'],
+ ['Viúva Negra','espiã','Natasha','ruiva','Rússia','Vingadores'],
+ ['Doutor Estranho','mago','capa','magia','tempo','cirurgião'],
+ ['Flash','rápido','correr','raio','vermelho','velocidade'],
+ ['Aquaman','mar','peixe','tridente','Atlântida','água'],
+ ['Kryptonita','verde','pedra','Superman','fraqueza','Krypton'],
+ ['Magneto','metal','mutante','vilão','capacete','X-Men'],
+ ['Venom','preto','simbionte','Homem-Aranha','língua','alienígena'],
+ ['Arlequina','Coringa','namorada','louca','taco','Gotham'],
+ ['Lanterna Verde','anel','verde','luz','DC','poder'],
+ ['Groot','árvore','Guardiões','planta','frase','galáxia'],
+ ['Superpoder','poder','herói','voar','especial','força'],
+ ['Identidade secreta','nome','esconder','máscara','herói','verdadeiro']]}
 ];
 
 /* Cartas do Meu Top 5: coisas do dia a dia pra ranquear do que mais ama ao que mais odeia. */
@@ -347,5 +368,6 @@ window.TOP5 = [
 'Pipoca de micro-ondas','Comida requentada','Pizza fria no café da manhã','Achocolatado','Abacate com açúcar','Batata frita murcha','Suco de caixinha','Chá de boldo','Ketchup na pizza','Feijão por cima do arroz',
 'Vídeo na vertical','Modo escuro','Atualização do celular','Captcha','Esquecer a senha','Áudio em 2x','Maratonar uma série inteira','Final aberto','Remake de filme antigo','Cinema 3D','Show de stand-up','Dancinha do TikTok','Live de 4 horas','Podcast','Livro de papel',
 'Faxina com música alta','Tomar injeção','Pagar boleto','Apresentar trabalho na frente da sala',
-'Viajar de ônibus à noite','Hotel-fazenda','Cruzeiro','Montanha-russa','Casa mal-assombrada de parque','Aquário','Zoológico','Museu','Boliche','Sinuca','Pescar','Cachorro lambendo a cara','Gato subindo na mesa','Barata voadora'
+'Viajar de ônibus à noite','Hotel-fazenda','Cruzeiro','Montanha-russa','Casa mal-assombrada de parque','Aquário','Zoológico','Museu','Boliche','Sinuca','Pescar','Cachorro lambendo a cara','Gato subindo na mesa','Barata voadora',
+'Filme da Marvel','Filme da DC','Cena pós-créditos','Multiverso','Filme de herói de 3 horas','Spoiler de Vingadores'
 ];
