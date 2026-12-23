@@ -196,7 +196,31 @@ Cochilo|Rápido|Sofá|Depois do almoço
 Ronco|Barulho|Nariz|Dormindo
 Saci|Cachimbo|Gorro vermelho|Uma perna só
 Curupira|Floresta|Cabelo de fogo|Pés virados pra trás
-Mula sem cabeça|Folclore|Solta fogo|Não tem cabeça`.split('\n');
+Mula sem cabeça|Folclore|Solta fogo|Não tem cabeça
+Homem de Ferro|Bilionário|Armadura|Tony Stark
+Capitão América|Congelado no gelo|Escudo|Estrela no peito
+Thor|Asgard|Martelo|Deus do trovão
+Hulk|Cientista|Raiva|Gigante verde
+Thanos|Titã|Manopla|Estalo de dedos
+Wolverine|Regeneração|Adamantium|Garras
+Deadpool|Imortal|Quarta parede|Mercenário de vermelho
+Pantera Negra|Vibranium|Rei|Wakanda
+Viúva Negra|Espiã|Rússia|Natasha Romanoff
+Doutor Estranho|Cirurgião|Capa voadora|Magia
+Groot|Planta|Guardiões|“Eu sou Groot”
+Mulher-Maravilha|Amazona|Laço da verdade|Diana
+Flash|Raio|Velocidade|Barry Allen
+Aquaman|Tridente|Atlântida|Fala com os peixes
+Coringa|Cartas de baralho|Sorriso|Palhaço do crime
+Arlequina|Psiquiatra|Taco de beisebol|Namorada do Coringa
+Venom|Simbionte|Língua enorme|Preto e gosmento
+Magneto|Capacete|Metal|Inimigo dos X-Men
+Professor Xavier|Careca|Cadeira de rodas|Telepata
+Loki|Irmão|Chifres|Deus da trapaça
+Homem-Formiga|Encolhe|Formigas|Paul Rudd
+Duende Verde|Planador|Bomba de abóbora|Vilão do Homem-Aranha
+Kryptonita|Verde|Pedra|Fraqueza do Superman
+Vingadores|Equipe|Nova York|Homem de Ferro, Thor e Hulk`.split('\n');
 
 /* Que filme é esse: e|filme|emojis|trama|dica extra   ou   t|resposta|pergunta */
 window.FILMES=`e|Titanic|🚢🧊💔|Um navio que diziam ser impossível de afundar, um casal de classes diferentes e uma porta onde cabiam dois|1997, James Cameron, Leonardo DiCaprio
@@ -425,7 +449,53 @@ t|Hannibal Lecter|Qual o nome do psiquiatra canibal de O Silêncio dos Inocentes
 t|Meryl Streep|Que atriz interpreta Miranda Priestly em O Diabo Veste Prada?
 t|Cillian Murphy|Que ator ganhou o Oscar de Melhor Ator por Oppenheimer?
 t|Sean Connery|Que ator foi o primeiro James Bond do cinema?
-t|007|Qual o número de código de James Bond?`.split('\n');
+t|007|Qual o número de código de James Bond?
+e|Vingadores: Ultimato|🧤⏳🛡️|Os heróis que sobraram viajam no tempo pra desfazer o estalo do vilão|“Eu sou o Homem de Ferro”
+e|Vingadores: Guerra Infinita|💎🧤🫰|Um titã roxo junta seis joias pra apagar metade do universo|E o vilão vence no final
+e|Guardiões da Galáxia|🦝🌳🚀|Um ladrão espacial, um guaxinim, uma árvore e dois guerreiros viram heróis meio sem querer|Groot e a fita cassete
+e|Thor: Ragnarok|⚡🏟️💚|O deus do trovão perde o martelo e vira gladiador num planeta-lixão, contra um amigo verde|Taika Waititi
+e|Capitão América: Guerra Civil|🛡️⚔️🤖|Os Vingadores rachados em dois times por causa de uma lei que quer controlar os heróis|Time Capitão x Time Stark
+e|Doutor Estranho|🧙‍♂️🌀🖐️|Um cirurgião arrogante perde o movimento das mãos e vai ao Nepal aprender magia|Benedict Cumberbatch
+e|Homem-Formiga|🐜🔬🦹|Um ladrão ganha um traje que faz ele encolher até o tamanho de um inseto|Paul Rudd
+e|Capitã Marvel|✈️💥👩‍🚀|Uma piloto com poderes cósmicos descobre o próprio passado nos anos 90|Brie Larson e o gato Goose
+e|Homem-Aranha no Aranhaverso|🕷️🎨🌀|Um adolescente do Brooklyn vira herói e conhece versões dele mesmo de outras dimensões|Miles Morales
+e|Logan|🐺🩸🚙|Um mutante velho e cansado protege uma menina que tem as mesmas garras que ele|A despedida de Hugh Jackman
+e|X-Men: O Filme|🧬🏫🧑‍🦽|Um professor telepata reúne jovens com poderes numa escola, contra um vilão que controla o metal|2000, Wolverine e Magneto
+e|Deadpool|🔴🗡️😂|Um mercenário desbocado vira imortal e deformado depois de um tratamento e quer vingança|Ryan Reynolds falando com a plateia
+e|Mulher-Maravilha|👸🗡️🛡️|Uma princesa amazona sai da ilha escondida pra lutar na Primeira Guerra Mundial|Gal Gadot
+e|Superman|🦸‍♂️🐕🌍|O herói de Krypton enfrenta Lex Luthor com a ajuda de um cachorro superpoderoso|James Gunn, 2025
+e|The Batman|🦇🌧️❓|Um herói jovem e sombrio caça um assassino que deixa charadas nas cenas dos crimes|Robert Pattinson
+e|Aquaman|🔱🌊🐙|Meio humano e meio atlante, um herói precisa assumir o trono do reino submarino|Jason Momoa
+e|Esquadrão Suicida|💣🃏🔫|O governo junta vilões presos pra missões suicidas, com bombas implantadas na cabeça|Arlequina
+e|Venom|🖤👅🦠|Um jornalista é tomado por um alienígena gosmento que fala dentro da cabeça dele|Tom Hardy
+e|Quarteto Fantástico: Primeiros Passos|4️⃣🚀🔥|Quatro astronautas com poderes enfrentam um devorador de planetas numa Nova York retrô|Galactus, 2025
+e|Shazam!|⚡👦🦸|Um menino de 14 anos fala uma palavra mágica e vira um super-herói adulto|É só gritar o nome do filme
+s|WandaVision|📺💍🤖|Um casal de heróis vive numa cidadezinha onde cada episódio imita uma sitcom de outra década|Wanda e Visão
+s|Loki|⏳🐍📁|O deus da trapaça é capturado por uma agência que cuida da linha do tempo|TVA
+s|Demolidor|⚖️👓🥊|Um advogado cego vira justiceiro mascarado à noite em Hell’s Kitchen|Matt Murdock
+s|X-Men ’97|🧬📼⚡|A volta do desenho clássico dos mutantes, continuando a história dos anos 90|Disney+, 2024
+s|Smallville|🌽🦸‍♂️🏫|A adolescência de Clark Kent numa cidadezinha do Kansas, antes de virar o Superman|Lex Luthor ainda é amigo
+s|Pacificador|🦅🎸🔫|Um anti-herói que faz qualquer coisa pela paz ganha série depois de O Esquadrão Suicida|John Cena
+s|Invencível|🦸‍♂️🩸👨‍👦|Um adolescente descobre que o pai, o herói mais forte da Terra, esconde um segredo terrível|Omni-Man
+s|Pinguim|🐧🔫🌃|Depois de The Batman, um gângster desfigurado tenta dominar o crime de Gotham|Colin Farrell
+s|Gavião Arqueiro|🏹🎄👧|No Natal, um herói aposentado treina uma jovem fã que também usa arco e flecha|Clint Barton e Kate Bishop
+s|Cavaleiro da Lua|🌙🏺😵|Um funcionário de museu descobre que divide o corpo com um mercenário a serviço de um deus egípcio|Oscar Isaac
+t|Stan Lee|Que criador da Marvel fazia uma pontinha em quase todos os filmes do estúdio?
+t|Vingadores: Ultimato|Que filme de 2019 encerrou a saga das Joias do Infinito?
+t|Tobey Maguire|Quem foi o Homem-Aranha da trilogia de Sam Raimi, a partir de 2002?
+t|Zendaya|Que atriz faz a MJ nos filmes do Homem-Aranha com Tom Holland?
+t|Benedict Cumberbatch|Que ator interpreta o Doutor Estranho?
+t|Scarlett Johansson|Que atriz faz a Viúva Negra?
+t|Michael Keaton|Que ator foi o Batman em 1989 e o Abutre em 2017?
+t|Jason Momoa|Que ator faz o Aquaman?
+t|Brie Larson|Que atriz faz a Capitã Marvel?
+t|Tom Hardy|Que ator interpreta o Venom?
+t|Ryan Reynolds|Que ator faz o Deadpool?
+t|Pedro Pascal|Que ator chileno faz o Senhor Fantástico em Quarteto Fantástico: Primeiros Passos?
+t|Galactus|Qual o devorador de planetas de Quarteto Fantástico: Primeiros Passos?
+t|Hugh Jackman|Que ator volta como Wolverine em Deadpool & Wolverine?
+t|“Eu sou o Homem de Ferro”|Que frase Tony Stark diz no fim do primeiro filme e repete no estalo de Ultimato?
+t|Doutor Destino|Que vilão Robert Downey Jr. interpreta em Vingadores: Doomsday?`.split('\n');
 
 /* Quem é mais provável de... */
 window.PROVAVEL=`chegar atrasado no próprio casamento
@@ -603,7 +673,12 @@ marcar um rolê e não aparecer
 ganhar um campeonato de comer cachorro-quente
 mentir a idade
 ter um diário secreto
-tropeçar subindo num palco`.split('\n');
+tropeçar subindo num palco
+ser picado por uma aranha radioativa e só ganhar coceira
+virar vilão se ganhasse superpoderes
+ficar até o fim dos créditos esperando a cena extra
+chorar no final de Vingadores: Ultimato
+usar um superpoder pra coisa inútil`.split('\n');
 
 /* Ponteiro: esquerda | direita */
 window.ESPECTROS=`Frio|Quente
@@ -757,7 +832,12 @@ Fácil de explicar pra mãe|Difícil de explicar pra mãe
 Inútil numa ilha deserta|Útil numa ilha deserta
 Envelheceu mal|Envelheceu bem
 Vilão fraco|Vilão marcante
-Comida de festa infantil|Comida de restaurante chique`.split('\n');
+Comida de festa infantil|Comida de restaurante chique
+Filme de herói ruim|Filme de herói incrível
+Herói sem graça|Herói carismático
+Uniforme feio|Uniforme estiloso
+Cena pós-créditos dispensável|Cena pós-créditos essencial
+Identidade secreta fácil de descobrir|Identidade secreta impossível de descobrir`.split('\n');
 
 /* Top 5 em dupla: temas */
 window.TEMAS5=`Séries de TV
@@ -909,4 +989,13 @@ Apresentadores de TV
 Filmes de romance
 Livros famosos
 Personagens de livro
-Deuses e criaturas mitológicas`.split('\n');
+Deuses e criaturas mitológicas
+Vilões da Marvel
+Heróis da DC
+Membros dos X-Men
+Vilões do Batman
+Vingadores
+Séries da Marvel
+Filmes de super-herói
+Atores que fizeram super-heróis
+Heróis mais fortes`.split('\n');

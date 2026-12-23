@@ -90,4 +90,7 @@ Qual a pior matéria da escola?|Em que matéria você mais colava?
 Quantas vezes por semana você treina (ou devia treinar)?|Quantas vezes por semana você pede delivery?
 Que cantor você chamaria pra cantar no seu casamento?|Que cantor você mais ouvia na adolescência?
 Qual personagem de filme você namoraria?|Qual personagem de filme você queria ser?
-Qual a melhor comida de festa junina?|Que comida típica você comeria agora?`.split('\n');
+Qual a melhor comida de festa junina?|Que comida típica você comeria agora?
+Qual o melhor super-herói?|Que super-herói você seria?
+Qual o melhor filme da Marvel?|Que filme de super-herói você já viu mais vezes?
+Qual o vilão mais assustador dos filmes de herói?|Qual vilão de filme você acha mais carismático?`.split('\n');

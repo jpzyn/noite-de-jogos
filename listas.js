@@ -1178,5 +1178,42 @@ Escorpião
 Sagitário
 Capricórnio
 Aquário
-Peixes`}
+Peixes`},
+{id:'xmenf',n:'Filmes dos X-Men (ordem de lançamento)',src:'Os filmes de mutantes da Fox, de X-Men (2000) a Os Novos Mutantes (2020)',t:`X-Men: O Filme|X-Men|X-Men 1
+X-Men 2|X2|X-Men Unidos
+X-Men: O Confronto Final|O Confronto Final|X-Men 3
+X-Men Origens: Wolverine|Wolverine Origens|X-Men Origins: Wolverine
+X-Men: Primeira Classe|Primeira Classe|X-Men: First Class
+Wolverine: Imortal|Wolverine Imortal|The Wolverine
+X-Men: Dias de um Futuro Esquecido|Dias de um Futuro Esquecido|Days of Future Past
+Deadpool|Deadpool 1
+X-Men: Apocalipse|Apocalipse|X-Men Apocalypse
+Logan
+Deadpool 2
+X-Men: Fênix Negra|Fênix Negra|Dark Phoenix
+Os Novos Mutantes|Novos Mutantes|The New Mutants`},
+{id:'dcf',n:'Filmes do universo DC (ordem de lançamento)',src:'Do Homem de Aço (2013) a Aquaman 2 (2023), mais Superman (2025), que abriu o novo universo DC. Fica de fora a versão de Zack Snyder da Liga da Justiça, lançada só no streaming',t:`O Homem de Aço|Homem de Aço|Man of Steel
+Batman vs Superman: A Origem da Justiça|Batman vs Superman|Batman v Superman
+Esquadrão Suicida|Suicide Squad
+Mulher-Maravilha|Mulher-Maravilha 1|Wonder Woman
+Liga da Justiça|Justice League
+Aquaman|Aquaman 1
+Shazam!|Shazam|Shazam 1
+Aves de Rapina|Aves de Rapina: Arlequina e sua Emancipação Fantabulosa|Birds of Prey
+Mulher-Maravilha 1984|Mulher-Maravilha 2|WW84
+O Esquadrão Suicida|Esquadrão Suicida 2|The Suicide Squad
+Adão Negro|Black Adam
+Shazam! Fúria dos Deuses|Shazam 2|Fúria dos Deuses
+The Flash|Flash
+Besouro Azul|Blue Beetle
+Aquaman 2: O Reino Perdido|Aquaman 2|O Reino Perdido
+Superman|Superman 2025`},
+{id:'aranhaf',n:'Filmes do Homem-Aranha com atores (ordem de lançamento)',src:'Os filmes com Peter Parker de Tobey Maguire, Andrew Garfield e Tom Holland, de 2002 a 2021',t:`Homem-Aranha|Homem-Aranha 1|Spider-Man
+Homem-Aranha 2|Spider-Man 2
+Homem-Aranha 3|Spider-Man 3
+O Espetacular Homem-Aranha|Espetacular Homem-Aranha|The Amazing Spider-Man
+O Espetacular Homem-Aranha 2: A Ameaça de Electro|O Espetacular Homem-Aranha 2|Espetacular Homem-Aranha 2|A Ameaça de Electro
+Homem-Aranha: De Volta ao Lar|De Volta ao Lar|Spider-Man: Homecoming
+Homem-Aranha: Longe de Casa|Longe de Casa|Spider-Man: Far From Home
+Homem-Aranha: Sem Volta para Casa|Sem Volta para Casa|Spider-Man: No Way Home`}
 ];
