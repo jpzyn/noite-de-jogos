@@ -981,5 +981,202 @@ Drowzee
 Hypno
 Krabby
 Kingler
-Voltorb`}
+Voltorb`},
+{id:'ufpop',n:'Estados do Brasil mais populosos',src:'Censo IBGE 2022 (contando o Distrito Federal)',t:`São Paulo|SP
+Minas Gerais|MG|Minas
+Rio de Janeiro|RJ
+Bahia|BA
+Paraná|PR
+Rio Grande do Sul|RS
+Pernambuco|PE
+Ceará|CE
+Pará|PA
+Santa Catarina|SC
+Goiás|GO
+Maranhão|MA
+Paraíba|PB
+Amazonas|AM
+Espírito Santo|ES
+Mato Grosso|MT
+Rio Grande do Norte|RN
+Piauí|PI
+Alagoas|AL
+Distrito Federal|DF|Brasília
+Mato Grosso do Sul|MS
+Sergipe|SE
+Rondônia|RO
+Tocantins|TO
+Acre|AC
+Amapá|AP
+Roraima|RR`},
+{id:'ufarea',n:'Maiores estados do Brasil em área',src:'IBGE, área territorial (contando o Distrito Federal)',t:`Amazonas|AM
+Pará|PA
+Mato Grosso|MT
+Minas Gerais|MG|Minas
+Bahia|BA
+Mato Grosso do Sul|MS
+Goiás|GO
+Maranhão|MA
+Rio Grande do Sul|RS
+Tocantins|TO
+Piauí|PI
+São Paulo|SP
+Rondônia|RO
+Roraima|RR
+Paraná|PR
+Acre|AC
+Ceará|CE
+Amapá|AP
+Pernambuco|PE
+Santa Catarina|SC
+Paraíba|PB
+Rio Grande do Norte|RN
+Espírito Santo|ES
+Rio de Janeiro|RJ
+Alagoas|AL
+Sergipe|SE
+Distrito Federal|DF|Brasília`},
+{id:'amsul',n:'Maiores países da América do Sul em área',src:'Wikipédia em português, países da América do Sul por área',t:`Brasil
+Argentina
+Peru
+Colômbia
+Bolívia
+Venezuela
+Chile
+Paraguai
+Equador
+Guiana
+Uruguai
+Suriname`},
+{id:'pres',n:'Presidentes do Brasil, do mais recente ao mais antigo',src:'Galeria de presidentes da República, pela posse mais recente de cada um (sem as juntas militares e sem Tancredo, que não tomou posse)',t:`Lula|Luiz Inácio Lula da Silva|Luiz Inácio
+Jair Bolsonaro|Bolsonaro
+Michel Temer|Temer
+Dilma Rousseff|Dilma
+Fernando Henrique Cardoso|FHC|Fernando Henrique
+Itamar Franco|Itamar
+Fernando Collor|Collor|Collor de Mello
+José Sarney|Sarney
+João Figueiredo|Figueiredo
+Ernesto Geisel|Geisel
+Emílio Médici|Médici|Garrastazu Médici
+Costa e Silva|Artur da Costa e Silva
+Castelo Branco|Humberto Castelo Branco
+Ranieri Mazzilli|Mazzilli
+João Goulart|Jango|Goulart
+Jânio Quadros|Jânio
+Juscelino Kubitschek|JK|Juscelino
+Nereu Ramos
+Carlos Luz
+Café Filho
+Getúlio Vargas|Getúlio|Vargas
+Eurico Gaspar Dutra|Dutra|Eurico Dutra
+José Linhares|Linhares
+Washington Luís|Washington Luiz
+Artur Bernardes|Arthur Bernardes
+Epitácio Pessoa|Epitácio
+Delfim Moreira
+Venceslau Brás|Wenceslau Braz|Venceslau Braz
+Hermes da Fonseca|Hermes
+Nilo Peçanha
+Afonso Pena|Affonso Penna
+Rodrigues Alves
+Campos Sales|Campos Salles
+Prudente de Morais|Prudente
+Floriano Peixoto|Floriano
+Deodoro da Fonseca|Marechal Deodoro|Deodoro`},
+{id:'mcu',n:'Filmes da Marvel no cinema (ordem de lançamento)',src:'Universo Cinematográfico Marvel, de Homem de Ferro (2008) a Quarteto Fantástico: Primeiros Passos (2025)',t:`Homem de Ferro|Iron Man
+O Incrível Hulk|Incrível Hulk|The Incredible Hulk
+Homem de Ferro 2|Iron Man 2
+Thor
+Capitão América: O Primeiro Vingador|O Primeiro Vingador|Capitão América 1|Captain America: The First Avenger
+Os Vingadores|Vingadores|Vingadores 1|The Avengers
+Homem de Ferro 3|Iron Man 3
+Thor: O Mundo Sombrio|O Mundo Sombrio|Thor 2|Thor: The Dark World
+Capitão América 2: O Soldado Invernal|O Soldado Invernal|Capitão América 2|Captain America: The Winter Soldier
+Guardiões da Galáxia|Guardiões da Galáxia 1|Guardians of the Galaxy
+Vingadores: Era de Ultron|Era de Ultron|Vingadores 2|Avengers: Age of Ultron
+Homem-Formiga|Homem Formiga|Ant-Man
+Capitão América: Guerra Civil|Guerra Civil|Capitão América 3|Captain America: Civil War
+Doutor Estranho|Doutor Estranho 1|Doctor Strange
+Guardiões da Galáxia Vol. 2|Guardiões da Galáxia 2
+Homem-Aranha: De Volta ao Lar|De Volta ao Lar|Spider-Man: Homecoming
+Thor: Ragnarok|Ragnarok|Thor 3
+Pantera Negra|Pantera Negra 1|Black Panther
+Vingadores: Guerra Infinita|Guerra Infinita|Vingadores 3|Avengers: Infinity War
+Homem-Formiga e a Vespa|Homem-Formiga 2|Ant-Man and the Wasp
+Capitã Marvel|Capitã Marvel 1|Captain Marvel
+Vingadores: Ultimato|Ultimato|Vingadores 4|Avengers: Endgame
+Homem-Aranha: Longe de Casa|Longe de Casa|Spider-Man: Far From Home
+Viúva Negra|Black Widow
+Shang-Chi e a Lenda dos Dez Anéis|Shang-Chi
+Eternos|Eternals
+Homem-Aranha: Sem Volta para Casa|Sem Volta para Casa|Spider-Man: No Way Home
+Doutor Estranho no Multiverso da Loucura|Multiverso da Loucura|Doutor Estranho 2
+Thor: Amor e Trovão|Amor e Trovão|Thor 4
+Pantera Negra: Wakanda para Sempre|Wakanda para Sempre|Pantera Negra 2
+Homem-Formiga e a Vespa: Quantumania|Quantumania|Homem-Formiga 3
+Guardiões da Galáxia Vol. 3|Guardiões da Galáxia 3
+As Marvels|The Marvels|Capitã Marvel 2
+Deadpool & Wolverine|Deadpool e Wolverine|Deadpool 3
+Capitão América: Admirável Mundo Novo|Admirável Mundo Novo|Capitão América 4|Captain America: Brave New World
+Thunderbolts*|Thunderbolts
+Quarteto Fantástico: Primeiros Passos|Quarteto Fantástico|Primeiros Passos|The Fantastic Four: First Steps`},
+{id:'hpfilm',n:'Filmes de Harry Potter (ordem de lançamento)',src:'Os oito filmes da saga, de 2001 a 2011',t:`Harry Potter e a Pedra Filosofal|Pedra Filosofal
+Harry Potter e a Câmara Secreta|Câmara Secreta
+Harry Potter e o Prisioneiro de Azkaban|Prisioneiro de Azkaban|Azkaban
+Harry Potter e o Cálice de Fogo|Cálice de Fogo
+Harry Potter e a Ordem da Fênix|Ordem da Fênix
+Harry Potter e o Enigma do Príncipe|Enigma do Príncipe
+Harry Potter e as Relíquias da Morte – Parte 1|Relíquias da Morte Parte 1|Relíquias da Morte 1
+Harry Potter e as Relíquias da Morte – Parte 2|Relíquias da Morte Parte 2|Relíquias da Morte 2`},
+{id:'8mil',n:'Montanhas mais altas do mundo',src:'As 14 montanhas com mais de 8.000 metros',t:`Everest|Monte Everest
+K2
+Kangchenjunga
+Lhotse
+Makalu
+Cho Oyu
+Dhaulagiri
+Manaslu
+Nanga Parbat
+Annapurna
+Gasherbrum I|Gasherbrum 1
+Broad Peak
+Gasherbrum II|Gasherbrum 2
+Shishapangma`},
+{id:'grego',n:'Letras do alfabeto grego (em ordem)',src:'Alfabeto grego, de alfa a ômega',t:`Alfa|Alpha
+Beta
+Gama|Gamma
+Delta
+Épsilon|Epsilon
+Zeta
+Eta
+Teta|Theta
+Iota
+Capa|Kappa
+Lambda
+Mi|Mu
+Ni|Nu
+Csi|Xi
+Ômicron|Omicron
+Pi
+Rô|Rho
+Sigma
+Tau
+Úpsilon|Upsilon|Ípsilon
+Fi|Phi
+Qui|Chi
+Psi
+Ômega|Omega`},
+{id:'signos',n:'Signos do zodíaco (em ordem)',src:'Ordem tradicional do zodíaco, de Áries a Peixes',t:`Áries
+Touro
+Gêmeos
+Câncer
+Leão
+Virgem
+Libra
+Escorpião
+Sagitário
+Capricórnio
+Aquário
+Peixes`}
 ];

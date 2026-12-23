@@ -134,7 +134,69 @@ Karaokê|Microfone|Desafinado|Cantar
 Sertanejo|Modão|Dupla|Viola
 Funk|Baile|Paredão|Batidão
 Rock|Guitarra|Cabelo comprido|Banda
-Violão|Seis cordas|Acordes|Instrumento`.split('\n');
+Violão|Seis cordas|Acordes|Instrumento
+Sereia|Canto|Metade gente|Rabo de peixe
+Unicórnio|Arco-íris|Cavalo mágico|Chifre na testa
+Dragão|Escamas|Asas|Cospe fogo
+Bruxa|Caldeirão|Chapéu pontudo|Vassoura voadora
+Zumbi|Apocalipse|Anda arrastando|Come cérebro
+Múmia|Egito|Sarcófago|Enrolada em faixas
+Astronauta|Capacete|Gravidade zero|Foguete
+Mágico|Cartola|Varinha|Tira coelho do chapéu
+Carteiro|Uniforme|Cachorro corre atrás|Entrega cartas
+Barbeiro|Navalha|Espuma|Corta barba e cabelo
+Detetive|Pista|Lupa|Investiga crimes
+Guitarra|Distorção|Palheta|Cordas e amplificador
+Chinelo|Dedo|Havaianas|Arma das mães
+Mochila|Zíper|Alças|Vai nas costas
+Lápis|Grafite|Apontador|Escreve e apaga
+Tesoura|Duas lâminas|Sem ponta pra criança|Corta papel
+Cadeado|Segredo|Trava|Precisa de chave
+Ímã|Polo norte e sul|Atrai metal|Porta da geladeira
+Lanterna|Pilha|Escuro|Faz luz
+Chapéu|Aba|Cowboy|Vai na cabeça
+Sapo|Brejo|Pula|Vira príncipe com beijo
+Polvo|Tinta|Ventosas|Oito braços
+Macaco|Galho|Pula de árvore|Come banana
+Cavalo|Ferradura|Crina|Relincha
+Vaca|Pasto|Malhada|Dá leite
+Porco|Lama|Rabo enrolado|Oinc
+Panda|Bambu|China|Urso preto e branco
+Camelo|Corcova|Deserto|Fica dias sem beber água
+Morcego|Caverna|Dorme de cabeça pra baixo|Batman
+Formiga|Fila|Trabalhadora|Doce no chão
+Baleia|Esguicho|Canto|Maior animal do mundo
+Melancia|Caroço|Verde por fora|Vermelha por dentro
+Limão|Azedo|Verde|Limonada
+Uva|Cacho|Passa|Vinho
+Morango|Sementes por fora|Vermelho|Com chantilly
+Milho|Espiga|Pamonha|Vira pipoca
+Lasanha|Camadas|Forno|Garfield adora
+Pão francês|Casca|Padaria|Café da manhã
+Tapioca|Goma|Nordeste|Feita de mandioca
+Pudim|Furo no meio|Calda|Leite condensado
+Paçoca|Esfarela|Amendoim|Festa junina
+Big Brother Brasil|Paredão|Confessionário|Reality da Globo
+Skate|Manobra|Rodinhas|Prancha de rua
+Surfe|Onda|Prancha|Havaí
+Basquete|Cesta|Quadra|Michael Jordan
+Vôlei|Rede|Saque|Cortada
+Boxe|Luvas|Ringue|Soco
+Rio de Janeiro|Cidade maravilhosa|Pão de Açúcar|Copacabana
+Japão|Sol nascente|Samurai|Tóquio
+Egito|Nilo|Faraó|Pirâmides
+Itália|Bota|Roma|Massa e pizza
+Estados Unidos|Cinquenta estrelas|Hollywood|Nova York
+Prova|Cola|Nota|Estudar na véspera
+Férias|Descanso|Julho|Sem aula
+Segunda-feira|Começo|Todo mundo odeia|Depois do domingo
+Domingo|Fim de semana|Macarronada|Fantástico
+Ressaca|Arrependimento|Muita água|Dor de cabeça no dia seguinte
+Cochilo|Rápido|Sofá|Depois do almoço
+Ronco|Barulho|Nariz|Dormindo
+Saci|Cachimbo|Gorro vermelho|Uma perna só
+Curupira|Floresta|Cabelo de fogo|Pés virados pra trás
+Mula sem cabeça|Folclore|Solta fogo|Não tem cabeça`.split('\n');
 
 /* Que filme é esse: e|filme|emojis|trama|dica extra   ou   t|resposta|pergunta */
 window.FILMES=`e|Titanic|🚢🧊💔|Um navio que diziam ser impossível de afundar, um casal de classes diferentes e uma porta onde cabiam dois|1997, James Cameron, Leonardo DiCaprio
@@ -278,7 +340,92 @@ t|Gru|Qual o nome do vilão que comanda os Minions?
 t|Buzz Lightyear|Qual o nome do patrulheiro espacial de Toy Story?
 t|Hakuna Matata|Qual expressão de O Rei Leão quer dizer “sem preocupações”?
 t|Sulley|Qual o nome do monstro grande e azul de Monstros S.A.?
-t|Wilson|Em Náufrago, como Tom Hanks chama a bola de vôlei que vira sua amiga?`.split('\n');
+t|Wilson|Em Náufrago, como Tom Hanks chama a bola de vôlei que vira sua amiga?
+e|Os Caça-Fantasmas|👻🚫🔫|Cientistas desempregados abrem uma empresa pra capturar assombrações em Nova York|“Who you gonna call?”
+e|Indiana Jones|🤠🐍🗿|Um arqueólogo de chapéu e chicote corre atrás de tesouros antigos e morre de medo de cobra|Harrison Ford
+e|Karatê Kid|🥋🦢🚗|Um garoto aprende caratê com um zelador japonês que manda ele encerar carros|“Encera, lustra”
+e|Homem de Ferro|🤖❤️🔧|Um bilionário sequestrado monta uma armadura dentro de uma caverna pra fugir|Tony Stark, 2008
+e|O Mágico de Oz|🌪️👠🦁|Uma menina é levada por um tornado e segue uma estrada de tijolos amarelos|Dorothy e os sapatinhos vermelhos
+e|Uma Noite no Museu|🦖🏛️🌙|Um vigia noturno descobre que as peças do museu ganham vida depois que fecha|Ben Stiller
+e|Click|📺⏩👨|Um homem ganha um controle remoto que avança, pausa e volta a própria vida|Adam Sandler
+e|O Grinch|💚🎄😠|Uma criatura verde e ranzinza tenta roubar o Natal de uma cidade inteira|Jim Carrey
+e|Como Treinar o Seu Dragão|🐉👦🪓|Um viking magrelo vira amigo do dragão que deveria matar|Banguela
+e|Enrolados|💇‍♀️🗼🍳|Uma princesa de cabelo mágico enorme vive presa numa torre e foge com um ladrão|Rapunzel
+e|A Bela e a Fera|🌹🏰📚|Uma moça que adora livros fica presa num castelo com um príncipe amaldiçoado|Bule e candelabro falantes
+e|Cinderela|👠🎃🕛|Uma moça maltratada pela madrasta vai ao baile com a ajuda da fada madrinha|Sapatinho de cristal
+e|O Lobo de Wall Street|🐺💵📈|Um corretor da bolsa fica milionário aplicando golpes e vive de excessos|Leonardo DiCaprio, Scorsese
+e|Náufrago|🏝️🏐📦|Um funcionário de uma empresa de entregas passa anos preso numa ilha deserta|Tom Hanks
+e|Jumanji|🎲🦏🌴|Um jogo de tabuleiro solta a selva no mundo real, ou puxa os jogadores pra dentro dele|Robin Williams ou The Rock
+e|Batman: O Cavaleiro das Trevas|🦇🃏🔥|O herói de Gotham enfrenta um palhaço anarquista que só quer ver o mundo pegar fogo|Christopher Nolan, 2008
+e|Ilha do Medo|🏝️🕵️🌀|Um agente federal investiga o sumiço de uma paciente num hospital psiquiátrico numa ilha|DiCaprio, final de virar a cabeça
+e|O Show de Truman|📺🏠🎥|Um homem descobre que a vida inteira dele é um reality show transmitido 24 horas por dia|Jim Carrey
+e|Bohemian Rhapsody|🎤👑🎸|A história de Freddie Mercury e do Queen até o show do Live Aid|Rami Malek
+e|Kill Bill|⚔️👱‍♀️💛|Uma noiva baleada no próprio casamento acorda do coma e caça quem tentou matá-la|Macacão amarelo, Uma Thurman
+e|Gravidade|👩‍🚀🛰️🌍|Uma astronauta fica à deriva no espaço depois que destroços destroem a nave|Sandra Bullock
+e|Perdido em Marte|👨‍🚀🥔🔴|Um astronauta dado como morto é deixado pra trás em Marte e planta batata pra sobreviver|Matt Damon
+e|Elementos|🔥💧🏙️|Numa cidade onde moram os elementos, uma moça de fogo se apaixona por um rapaz de água|Pixar, 2023
+e|Soul|🎹🌌✨|Um professor de música cai num bueiro no dia do grande show e vai parar no lugar onde as almas se preparam pra nascer|Pixar, jazz
+e|Lilo & Stitch|🌺👽🐶|Uma menina havaiana adota um “cachorro” que na verdade é um experimento alienígena|Ohana quer dizer família
+e|Wicked|🧙‍♀️💚🫧|A amizade entre a futura Bruxa Má do Oeste e a Bruxa Boa, antes de O Mágico de Oz|Cynthia Erivo e Ariana Grande
+e|Que Horas Ela Volta?|🏠🧹🏊|Uma empregada que mora na casa dos patrões recebe a filha, que vem fazer vestibular em São Paulo|Regina Casé
+e|Turma da Mônica: Laços|🐰👧🐶|Quatro crianças do bairro do Limoeiro saem em busca de um cachorro desaparecido|Floquinho
+s|Friends|☕🛋️👫|Seis amigos dividem apartamentos, namoros e um sofá laranja num café de Nova York|Ross e Rachel
+s|Breaking Bad|🧪👨‍🏫💵|Um professor de química com câncer vira fabricante de drogas pra garantir o futuro da família|Heisenberg
+s|Stranger Things|🚲🔦👾|Um menino some numa cidadezinha dos anos 80 e os amigos encontram uma garota com poderes|Hawkins, Onze
+s|Game of Thrones|🐉👑❄️|Famílias nobres brigam por um trono enquanto o inverno e os mortos se aproximam|Jon Snow e Daenerys
+s|La Casa de Papel|💰🎭🇪🇸|Um gênio chamado Professor junta criminosos com nomes de cidades pra assaltar a Casa da Moeda|“Bella Ciao”
+s|Round 6|🦑🟢🎮|Gente cheia de dívidas topa disputar brincadeiras de criança valendo uma fortuna, e quem perde morre|Batatinha frita 1, 2, 3
+s|Wandinha|🖤🏫✋|A filha mais sombria da Família Addams vai pra um colégio de excluídos e investiga assassinatos|Mãozinha
+s|The Office|📎🏢🎥|Um chefe sem noção comanda a filial de uma empresa de papel, filmada como documentário|Michael Scott
+s|The Last of Us|🍄🧟👧|Um contrabandista atravessa os Estados Unidos com uma adolescente imune num mundo tomado por fungos|Joel e Ellie
+s|Grey’s Anatomy|🏥🩺💔|Residentes de cirurgia de um hospital de Seattle vivem plantões e romances|Meredith Grey
+s|Os Simpsons|🍩🟡📺|A família amarela de Springfield, com um pai que ama rosquinhas|Homer e Bart
+s|Bob Esponja|🧽🍍🍔|Uma esponja que mora num abacaxi no fundo do mar trabalha fritando hambúrgueres|Siri Cascudo
+s|Chaves|🛢️🥪🏘️|Um menino órfão que vive escondido num barril e a vizinhança de uma vila mexicana|“Isso, isso, isso!”
+s|Chapolin Colorado|🔨❤️🐜|Um herói medroso com anteninhas e uma marreta aparece sempre que alguém pede socorro|“Não contavam com minha astúcia!”
+s|Dark|⏳🌲🕳️|Crianças somem numa cidadezinha alemã e uma caverna liga gerações de épocas diferentes|Viagem no tempo
+s|Peaky Blinders|🎩🔪🥃|Uma família de gângsteres de Birmingham, depois da Primeira Guerra, com navalhas no boné|Thomas Shelby
+s|Sherlock|🔍🎻🇬🇧|O detetive mais famoso da literatura resolvendo casos na Londres de hoje|Benedict Cumberbatch
+s|Lost|✈️🏝️🔢|Sobreviventes de um acidente de avião vão parar numa ilha cheia de mistérios|4, 8, 15, 16, 23, 42
+s|Todo Mundo Odeia o Chris|🏫🏀👦|Um adolescente dos anos 80 é o único aluno negro de uma escola do Brooklyn|Chris Rock narra
+s|Dois Homens e Meio|🎹🍸👦|Um solteirão mulherengo divide a casa de praia com o irmão certinho e o sobrinho|Charlie Harper
+s|The Walking Dead|🧟🔫🤠|Um policial acorda do coma e descobre o mundo tomado por zumbis|Rick Grimes
+s|Brooklyn Nine-Nine|👮😂🏙️|Detetives atrapalhados e um capitão sério numa delegacia de Nova York|Jake Peralta
+s|Bridgerton|💃👗💌|Romances da alta sociedade de Londres no século 19, comentados por uma fofoqueira anônima|Lady Whistledown
+s|The Boys|🦸💉🩸|E se os super-heróis fossem celebridades corruptas e um grupo resolvesse enfrentar eles?|Capitão Pátria
+s|Narcos|💊🇨🇴💵|A caçada ao maior traficante da Colômbia, contada por agentes americanos|Pablo Escobar, Wagner Moura
+s|Cobra Kai|🥋🐍🏆|Trinta anos depois, os rivais de Karatê Kid voltam a se enfrentar com seus alunos|Johnny e Daniel
+s|House|🩺💊🧠|Um médico genial, grosso e viciado em analgésicos resolve casos que ninguém resolve|“Todo mundo mente”
+s|Avatar: A Lenda de Aang|🌊🔥🌪️|Um menino careca com flechas azuis precisa dominar os quatro elementos pra acabar com uma guerra|O último dobrador de ar
+s|Arcane|💥👭⚙️|Duas irmãs separadas em lados opostos de uma cidade dividida entre ricos e pobres|League of Legends, Vi e Jinx
+s|Naruto|🍥🦊🥷|Um ninja barulhento, com uma raposa de nove caudas presa dentro dele, sonha em virar Hokage|“Dattebayo!”
+s|Pokémon|⚡🧢🔴|Um garoto de boné viaja com o bichinho elétrico querendo virar mestre|Ash e Pikachu
+s|Cavaleiros do Zodíaco|⭐🛡️🏛️|Jovens com armaduras de constelações protegem a reencarnação da deusa Atena|Seiya de Pégaso
+s|Sintonia|🎤🚗🇧🇷|Três amigos de uma quebrada de São Paulo seguem caminhos diferentes: funk, crime e igreja|KondZilla
+s|Sítio do Picapau Amarelo|🌽📚🎎|Uma boneca falante, um sabugo de milho sábio e duas crianças se aventuram na fazenda da avó|Emília e Visconde
+s|Rebelde|🎒🎤🏫|Alunos de um colégio de elite no México formam uma banda pop|RBD
+s|Black Mirror|📱🪞⚫|Cada episódio é uma história sobre o lado sombrio da tecnologia|Netflix
+s|Euphoria|💄✨💊|Adolescentes lidando com drogas, amor e identidade, com muita maquiagem brilhante|Zendaya
+s|Dragon Ball Z|🐉⚡👊|Guerreiros de cabelo espetado gritam por episódios inteiros até ficarem mais fortes|Goku e as esferas
+t|Marlon Brando|Que ator interpretou Vito Corleone no primeiro O Poderoso Chefão?
+t|James Cameron|Quem dirigiu Titanic e Avatar?
+t|Leonardo DiCaprio|Que ator finalmente ganhou o Oscar por O Regresso, em 2016?
+t|R2-D2|Qual o nome do robozinho azul e branco de Star Wars que só se comunica com bipes?
+t|Chewbacca|Qual o nome do copiloto peludo de Han Solo?
+t|“Eu sou seu pai”|Que frase famosa Darth Vader diz pra Luke em O Império Contra-Ataca?
+t|Pixar|Que estúdio fez Toy Story, Up e Divertida Mente?
+t|Bruce Willis|Que ator interpreta John McClane em Duro de Matar?
+t|Will Smith|Que ator estrelou Homens de Preto e Eu Sou a Lenda?
+t|Selton Mello|Que ator faz o Chicó em O Auto da Compadecida?
+t|Matheus Nachtergaele|Que ator faz o João Grilo em O Auto da Compadecida?
+t|Paulo Gustavo|Que ator criou e interpretou a Dona Hermínia em Minha Mãe é uma Peça?
+t|Sauron|Qual o vilão que forjou o Um Anel em O Senhor dos Anéis?
+t|Mufasa|Qual o nome do pai do Simba?
+t|Hannibal Lecter|Qual o nome do psiquiatra canibal de O Silêncio dos Inocentes?
+t|Meryl Streep|Que atriz interpreta Miranda Priestly em O Diabo Veste Prada?
+t|Cillian Murphy|Que ator ganhou o Oscar de Melhor Ator por Oppenheimer?
+t|Sean Connery|Que ator foi o primeiro James Bond do cinema?
+t|007|Qual o número de código de James Bond?`.split('\n');
 
 /* Quem é mais provável de... */
 window.PROVAVEL=`chegar atrasado no próprio casamento
@@ -427,7 +574,36 @@ improvisar tudo na última hora
 esquecer a própria senha cinco vezes
 comprar um carro e se arrepender
 bater o carro na garagem
-ganhar o próximo jogo desta noite`.split('\n');
+ganhar o próximo jogo desta noite
+virar meme no grupo da família
+dormir no meio do filme no cinema
+chorar vendo desenho animado
+desistir da academia na primeira semana
+ficar rico com uma ideia besta
+entrar num reality show
+ganhar na loteria e perder tudo
+ter dez gatos
+se perder mesmo com o GPS ligado
+rir na hora mais errada possível
+virar coach
+ir morar em outro país
+fingir que entendeu a piada
+passar vergonha no karaokê
+ficar viciado num joguinho de celular
+responder áudio com áudio de 10 minutos
+pegar o último pedaço de pizza sem perguntar
+cair na pegadinha mais óbvia
+virar presidente
+abrir um canal no YouTube e desistir no segundo vídeo
+ir de pijama ao mercado
+dormir com a TV ligada a noite toda
+ser o último a saber da fofoca
+sobreviver sozinho numa ilha deserta
+marcar um rolê e não aparecer
+ganhar um campeonato de comer cachorro-quente
+mentir a idade
+ter um diário secreto
+tropeçar subindo num palco`.split('\n');
 
 /* Ponteiro: esquerda | direita */
 window.ESPECTROS=`Frio|Quente
@@ -539,7 +715,49 @@ Dá vergonha alheia|Dá orgulho
 Nojento|Delicioso
 Cafona|Chique
 Fácil de esconder|Impossível de esconder
-Sem futuro|Tem futuro`.split('\n');
+Sem futuro|Tem futuro
+Infantil|Maduro
+Inocente|Culpado
+Feio|Bonito
+Sem sal|Apimentado
+Animal fofo|Animal feio
+Filme pra ver sozinho|Filme pra ver em grupo
+Música antiga|Música nova
+Pior dia da semana|Melhor dia da semana
+Pior matéria da escola|Melhor matéria da escola
+Pior sabor de sorvete|Melhor sabor de sorvete
+Pior fruta|Melhor fruta
+Pior emoji|Melhor emoji
+Coisa de criança|Coisa de idoso
+Bicho de fazenda|Bicho selvagem
+Coisa de cidade|Coisa de roça
+Esporte chato de assistir|Esporte emocionante de assistir
+Personagem burro|Personagem gênio
+Ator ruim|Ator incrível
+Fácil de cozinhar|Difícil de cozinhar
+Rapidinho|Uma eternidade
+Sustinho|Susto enorme
+Nojinho|Nojo extremo
+Inútil no apocalipse zumbi|Essencial no apocalipse zumbi
+Coisa que se faz em público|Coisa que se faz escondido
+Hábito ruim|Hábito bom
+Melhor de manhã|Melhor de noite
+Sem graça na festa|Alma da festa
+Golpe óbvio|Golpe genial
+Péssimo nome de banda|Ótimo nome de banda
+Péssimo nome pra filho|Ótimo nome pra filho
+Péssimo esconderijo|Ótimo esconderijo
+Plano ruim|Plano perfeito
+Fácil de imitar|Difícil de imitar
+Pouco irritante|Muito irritante
+Clima de velório|Clima de festa
+Brincadeira|Coisa séria
+Imperdoável|Perdoável
+Fácil de explicar pra mãe|Difícil de explicar pra mãe
+Inútil numa ilha deserta|Útil numa ilha deserta
+Envelheceu mal|Envelheceu bem
+Vilão fraco|Vilão marcante
+Comida de festa infantil|Comida de restaurante chique`.split('\n');
 
 /* Top 5 em dupla: temas */
 window.TEMAS5=`Séries de TV
@@ -637,4 +855,58 @@ Séries de médico ou de advogado
 Gadgets e aparelhos
 Marcas de tênis
 Músicas de Natal
-Filmes de ação`.split('\n');
+Filmes de ação
+Filmes de animação
+Séries da Netflix
+Animações da Disney
+Personagens dos Simpsons
+Personagens de anime
+Vilões da Disney
+Personagens da DC
+Filmes dos anos 90
+Músicas dos anos 2000
+Músicas de funk
+Músicas de pagode
+Cantores internacionais
+Jogadores da Seleção Brasileira
+Atletas brasileiros
+Esportes olímpicos
+Marcas de roupa
+Marcas de celular
+Redes de fast-food
+Comidas de boteco
+Coisas de padaria
+Sabores de salgadinho
+Chocolates
+Biscoitos e bolachas
+Coisas de café da manhã
+Drinks
+Destinos de lua de mel
+Pontos turísticos do mundo
+Cidades da Europa
+Brinquedos de parque de diversões
+Animais de estimação
+Raças de cachorro
+Animais marinhos
+Dinossauros
+Personagens da Turma da Mônica
+Desenhos do Cartoon Network
+Programas de TV da infância
+Jogos de PlayStation
+Personagens da Nintendo
+Agentes do Valorant
+Campeões de League of Legends
+Coisas que você faria com 1 milhão de reais
+Coisas pra levar numa ilha deserta
+Lugares pra dormir que não são cama
+Coisas que irritam no trânsito
+Emojis mais usados
+Expressões de vó
+Gírias brasileiras
+Memes brasileiros
+Personagens de novela
+Apresentadores de TV
+Filmes de romance
+Livros famosos
+Personagens de livro
+Deuses e criaturas mitológicas`.split('\n');

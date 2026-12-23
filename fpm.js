@@ -5,7 +5,7 @@ const KEY='frase-palavra-mimica-v1',VIEWS=['game','sort','rules'];
 const ROUNDS=[['Frase','Explique com quantas palavras quiser, sem falar a palavra nem pedaços dela.'],['Uma palavra','Só UMA palavra por carta. Pode repetir a mesma palavra, mas nada além dela.'],['Mímica','Só gestos. Nada de som, nem apontar pra objetos da sala.']];
 let F={view:'game',teams:[{n:'Time 1',p:''},{n:'Time 2',p:''}],secs:45,size:30,off:{},seen:{},sort:{off:{},mix:false,hide:false,cur:null},g:null};
 const save=()=>K.store.set(KEY,F);
-const themes=()=>(window.CARTAS||[]).map(t=>({id:t.id,n:t.n,w:t.c.map(c=>c[0])})).concat([{id:'filmes',n:'Filmes',w:(window.FILMES||[]).filter(l=>l[0]==='e').map(l=>l.split('|')[1])}]);
+const themes=()=>(window.CARTAS||[]).map(t=>({id:t.id,n:t.n,w:t.c.map(c=>c[0])})).concat([{id:'filmes',n:'Filmes',w:(window.FILMES||[]).filter(l=>l[0]==='e').map(l=>l.split('|')[1])},{id:'series',n:'Séries',w:(window.FILMES||[]).filter(l=>l[0]==='s').map(l=>l.split('|')[1])}]);
 const words=off=>[...new Set(themes().filter(t=>!off[t.id]).flatMap(t=>t.w))];
 const themeOf=w=>themes().find(t=>t.w.includes(w))?.n||'';
 function draw(n,off,seen){const a=words(off),un=shuffle(a.filter(w=>!seen[w])),se=shuffle(a.filter(w=>seen[w]));const o=un.concat(se).slice(0,n);o.forEach(w=>seen[w]=1);return o}
