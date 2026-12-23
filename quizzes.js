@@ -20,18 +20,19 @@ NJ.quiz({id:'dicas',key:'tres-dicas-v1',title:'Três Dicas',
 
 /* ---------- Que Filme É Esse? ---------- */
 const filmes=(window.FILMES||[]).map(l=>l.split('|'));
+const EQ=it=>it[0]==='s'?'Que série é essa?':'Que filme é esse?';
 NJ.quiz({id:'filme',key:'que-filme-v1',title:'Que Filme É Esse?',
- lead:'Dois tipos de carta: adivinhar o filme pelos emojis (com mais pistas se ninguém acertar) e perguntas de cinema. Quem gritar a resposta certa primeiro pontua.',
+ lead:'Três tipos de carta: adivinhar o filme ou a série pelos emojis (com mais pistas se ninguém acertar) e perguntas de cinema. Quem gritar a resposta certa primeiro pontua.',
  units:['solo','duplas'],counts:[10,20,30],catLabel:'Tipos de carta',
- cats:()=>[{id:'e',n:'Que filme é esse?',items:filmes.filter(f=>f[0]==='e')},{id:'t',n:'Perguntas de cinema',items:filmes.filter(f=>f[0]==='t')}],
+ cats:()=>[{id:'e',n:'Que filme é esse?',items:filmes.filter(f=>f[0]==='e')},{id:'s',n:'Que série é essa?',items:filmes.filter(f=>f[0]==='s')},{id:'t',n:'Perguntas de cinema',items:filmes.filter(f=>f[0]==='t')}],
  keyOf:it=>it.join('|'),
- steps:it=>it[0]==='e'?2:0,stepLabel:(it,s)=>s===0?'Contar a história':'Dar a dica final',pts:(it,s)=>it[0]==='e'?3-s:2,
- ctx:(it,s)=>it[0]==='e'?{title:'Que filme é esse?',text:[it[2],s>=1?it[3]:'',s>=2?'Dica: '+it[4]:''].filter(Boolean).join('\n')}:{title:'Pergunta de cinema',text:it[2]},
- card:(it,s,rev)=>(it[0]==='e'?`<div class="ch">Que filme é esse?</div><div class="emo" aria-label="Emojis do filme">${esc(it[2])}</div>${s>=1?`<p class="q2">${esc(it[3])}</p>`:''}${s>=2?`<p class="hint" style="font-size:18px">Dica: <b>${esc(it[4])}</b></p>`:''}`
+ steps:it=>it[0]!=='t'?2:0,stepLabel:(it,s)=>s===0?'Contar a história':'Dar a dica final',pts:(it,s)=>it[0]!=='t'?3-s:2,
+ ctx:(it,s)=>it[0]!=='t'?{title:EQ(it),text:[it[2],s>=1?it[3]:'',s>=2?'Dica: '+it[4]:''].filter(Boolean).join('\n')}:{title:'Pergunta de cinema',text:it[2]},
+ card:(it,s,rev)=>(it[0]!=='t'?`<div class="ch">${EQ(it)}</div><div class="emo" aria-label="Emojis ${it[0]==='s'?'da série':'do filme'}">${esc(it[2])}</div>${s>=1?`<p class="q2">${esc(it[3])}</p>`:''}${s>=2?`<p class="hint" style="font-size:18px">Dica: <b>${esc(it[4])}</b></p>`:''}`
   :`<div class="ch">Pergunta de cinema</div><div class="q" style="font-size:clamp(24px,3.6vw,44px)">${esc(it[2])}</div>`)+(rev?`<div class="a">${esc(it[1])}</div>`:''),
  custom:{help:'Uma carta por linha. Pra adivinhar pelo emoji: filme; emojis; história; dica. Pra pergunta: resposta; pergunta.',ex:'Shrek; 👹🐴👸; Um ogro vai resgatar uma princesa; DreamWorks\nTom Hanks; Quem fez Forrest Gump?',
   parse:l=>{const p=split(l);if(p.length>=4&&p[0])return ['e',p[0],p[1],p[2],p[3]];if(p.length>=2&&p[0]&&p[1])return ['t',p[0],p[1]];return null}},
- rules:`<ol><li><b>Emojis:</b> a carta começa só com emojis. Ninguém acertou? Toque pra contar a história do filme, e depois a dica final. Vale 3, 2 ou 1 ponto.</li>
+ rules:`<ol><li><b>Emojis:</b> a carta começa só com emojis. Ninguém acertou? Toque pra contar a história do filme ou da série, e depois a dica final. Vale 3, 2 ou 1 ponto.</li>
  <li><b>Perguntas:</b> uma pergunta direta sobre cinema, sem alternativas. Vale 2 pontos.</li>
  <li><b>Quem acertou:</b> toque no nome de quem gritou primeiro com a resposta certa. Vale o nome em português ou em inglês.</li></ol>`});
 

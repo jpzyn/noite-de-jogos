@@ -6,7 +6,7 @@ const PR=[0,100,200,500,1000,2000,5000,10000,20000,50000,75000,100000,200000,300
 const CP=[3,6,9,12];
 const brl=n=>'R$ '+n.toLocaleString('pt-BR');
 const safe=l=>CP.filter(c=>c<=l).pop()||0;
-const GERAIS=['geo','hist','cien','espaco','animais','anatomia','marcas','comida','mat','cine','mus','copa','tec','tvbr','med'];
+const GERAIS=['geo','hist','cien','espaco','animais','anatomia','marcas','comida','mat','cine','mus','copa','tec','tvbr','med','capitais','livros','mito','port','brasil','olimp'];
 let Y={view:'game',names:['','',''],off:{},seen:{},g:null};
 const save=()=>K.store.set(KEY,Y);
 const B=window.BANK||{cats:[]};

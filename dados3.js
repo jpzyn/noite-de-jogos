@@ -66,4 +66,28 @@ Qual o melhor lanche de madrugada?|Qual comida você comeu ontem?
 Qual o melhor jeito de gastar 1 milhão?|O que você compraria primeiro se ficasse rico?
 Qual o melhor personagem de Harry Potter?|Qual personagem de Harry Potter você acha mais irritante?
 Qual a melhor rede social?|Qual rede social você mais usa pra perder tempo?
-Qual a coisa mais importante num relacionamento?|O que mais te irrita numa pessoa?`.split('\n');
+Qual a coisa mais importante num relacionamento?|O que mais te irrita numa pessoa?
+Qual o seu número da sorte?|Quantos irmãos você queria ter?
+Qual a melhor série de todos os tempos?|Que série você indicaria pra quem não vê séries?
+Que profissão você teria se não fosse a sua?|Que profissão você acha mais respeitada?
+Quanto você pagaria no ingresso do show do seu artista favorito?|Quanto você gastaria numa viagem de fim de semana?
+Qual a melhor cidade pra morar no Brasil?|Qual cidade brasileira você mais quer conhecer?
+Que horas você vai dormir?|Que horas você costuma jantar?
+Qual o melhor doce do mundo?|Que doce você comeria no café da manhã?
+Qual famoso você queria como pai ou mãe?|Qual famoso você queria como vizinho?
+Qual o melhor bicho de estimação?|Qual animal você acha mais inteligente?
+Qual personagem de desenho você seria?|Qual personagem de desenho mais te irritava?
+Qual o pior presente que você poderia ganhar?|Que presente você daria pra alguém de quem não gosta?
+Com quantos anos você ganhou o primeiro celular?|Com quantos anos você aprendeu a andar de bicicleta?
+Em que esporte você seria bom se treinasse?|Que esporte você mais gosta de assistir?
+Qual a melhor bebida pra uma festa?|Que bebida você pede no restaurante?
+Qual a coisa mais cara que você já comprou?|Qual a coisa mais cara que você quer comprar?
+Qual o melhor jogo de tabuleiro?|Que jogo de tabuleiro você jogava quando criança?
+Qual o melhor lanche de fast-food?|Que lanche você pediria depois da balada?
+Quantas pessoas você chamaria pro seu aniversário?|Quantos amigos próximos você tem?
+Qual o melhor filme da Disney?|Que filme da Disney te fez chorar?
+Qual a pior matéria da escola?|Em que matéria você mais colava?
+Quantas vezes por semana você treina (ou devia treinar)?|Quantas vezes por semana você pede delivery?
+Que cantor você chamaria pra cantar no seu casamento?|Que cantor você mais ouvia na adolescência?
+Qual personagem de filme você namoraria?|Qual personagem de filme você queria ser?
+Qual a melhor comida de festa junina?|Que comida típica você comeria agora?`.split('\n');

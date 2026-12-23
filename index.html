@@ -297,28 +297,30 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pad=a=>{a=a.slice();while(a.length<4)a.push('');return a};
 let names=[];
 function home(){
+ const W=window,len=x=>(x||[]).length,nq=(W.BANK?.cats||[]).reduce((t,c)=>t+c.q.length,0),cw=(W.CARTAS||[]).flatMap(c=>c.c.map(x=>x[0])),fl=(W.FILMES||[]).map(l=>l.split('|'));
+ const fpmN=new Set(cw.concat(fl.filter(f=>f[0]!=='t').map(f=>f[1]))).size,palN=nq+(W.BANK?.finals||[]).filter(f=>f.length>3).length;
  const C=(id,cls,t,d,m)=>`<a class="gcard ${cls}" href="#${id}"><h2>${t}</h2><p>${d}</p><span>${m}</span><b>Jogar</b></a>`;
  return `<section class="home"><h1>Noite de jogos</h1><p class="lead" style="margin-left:0">Catorze jogos pra galera. Dá pra jogar numa tela só ou com cada um no seu celular.</p>
  <a class="salabar" href="#sala"><b>Sala online</b><span>Crie uma sala, mande o link e cada um entra pelo celular: buzzer, respostas escritas e cartas secretas.</span></a>
  <h2 class="grp">Perguntas e respostas</h2><div class="games sm">
-  ${C('grana','g1','Grana Alta','Game show de perguntas: tabuleiro com valores, bônus escondidos, final com aposta e Dinheiro Rápido.','2 a 6 jogadores · 420 perguntas')}
-  ${C('palpite','g4','Palpite Certo','Quiz em duplas, sem alternativas. A dupla escreve a resposta e todo mundo mostra junto.','Em duplas · 438 perguntas')}
-  ${C('filme','g6','Que Filme É Esse?','Adivinhe o filme pelos emojis, com mais pistas se travar, e perguntas de cinema.','142 cartas')}
-  ${C('dicas','g5','Três Dicas','Até três dicas pra uma palavra secreta. Acertou na primeira, vale mais.','135 cartas')}
-  ${C('piramide','g2','Pirâmide','15 níveis de perguntas cada vez mais difíceis, com checkpoints nos níveis 3, 6, 9 e 12.','1 a 10 jogadores · 420 perguntas')}
-  ${C('top100','g3','Top 100','Fale algo de uma lista real. Quanto mais lá pro fim da lista, mais pontos.','12 listas')}
+  ${C('grana','g1','Grana Alta','Game show de perguntas: tabuleiro com valores, bônus escondidos, final com aposta e Dinheiro Rápido.',`2 a 6 jogadores · ${nq} perguntas`)}
+  ${C('palpite','g4','Palpite Certo','Quiz em duplas, sem alternativas. A dupla escreve a resposta e todo mundo mostra junto.',`Em duplas · ${palN} perguntas`)}
+  ${C('filme','g6','Que Filme É Esse?','Adivinhe o filme ou a série pelos emojis, com mais pistas se travar, e perguntas de cinema.',`${len(W.FILMES)} cartas`)}
+  ${C('dicas','g5','Três Dicas','Até três dicas pra uma palavra secreta. Acertou na primeira, vale mais.',`${len(W.DICAS)} cartas`)}
+  ${C('piramide','g2','Pirâmide','15 níveis de perguntas cada vez mais difíceis, com checkpoints nos níveis 3, 6, 9 e 12.',`1 a 10 jogadores · ${nq} perguntas`)}
+  ${C('top100','g3','Top 100','Fale algo de uma lista real. Quanto mais lá pro fim da lista, mais pontos.',`${len(W.LISTAS)} listas`)}
  </div>
  <h2 class="grp">Palavras</h2><div class="games sm">
-  ${C('proibido','g2','Tá Proibido','Faça seu time adivinhar a palavra sem falar nenhuma das 5 palavras proibidas. Contra o relógio.','2 a 4 times · 240 cartas')}
-  ${C('embaralha','g4','Embaralhou','As letras vêm fora de ordem. Quem desembaralhar primeiro pontua.','240 palavras')}
-  ${C('fpm','g1','Frase, Palavra, Mímica','As mesmas palavras em três rodadas: com frases, com uma palavra só e com mímica. Tem um sorteador avulso.','2 a 4 times · 319 palavras')}
+  ${C('proibido','g2','Tá Proibido','Faça seu time adivinhar a palavra sem falar nenhuma das 5 palavras proibidas. Contra o relógio.',`2 a 4 times · ${cw.length} cartas`)}
+  ${C('embaralha','g4','Embaralhou','As letras vêm fora de ordem. Quem desembaralhar primeiro pontua.',`${cw.length} palavras`)}
+  ${C('fpm','g1','Frase, Palavra, Mímica','As mesmas palavras em três rodadas: com frases, com uma palavra só e com mímica. Tem um sorteador avulso.',`2 a 4 times · ${fpmN} palavras`)}
  </div>
  <h2 class="grp">Com a galera</h2><div class="games sm">
-  ${C('top5','g3','Meu Top 5','Uma pessoa ranqueia 5 coisas, do que mais ama ao que mais odeia. O resto adivinha a ordem.','3 a 10 jogadores · 250 cartas')}
-  ${C('dupla5','g6','Top 5 em Dupla','Cada um da dupla escreve seu top 5 do tema. Quanto mais combinarem, mais pontos.','Em duplas · 96 temas')}
-  ${C('provavel','g2','Quem é Mais Provável?','Todo mundo aponta ao mesmo tempo. Modo livre pra rir ou em duplas valendo ponto.','147 perguntas')}
-  ${C('impostor','g4','Jogo do Impostor','Todo mundo recebe a mesma palavra ou pergunta, menos o impostor. Modo padrão e modo perguntas, em que nem o impostor sabe.','3 a 16 jogadores · 240 palavras · 68 pares')}
-  ${C('ponteiro','g5','Ponteiro','O médium vê o alvo num espectro e dá uma pista. O time gira o ponteiro até lá.','2 times · 110 espectros')}
+  ${C('top5','g3','Meu Top 5','Uma pessoa ranqueia 5 coisas, do que mais ama ao que mais odeia. O resto adivinha a ordem.',`3 a 10 jogadores · ${len(W.TOP5)} cartas`)}
+  ${C('dupla5','g6','Top 5 em Dupla','Cada um da dupla escreve seu top 5 do tema. Quanto mais combinarem, mais pontos.',`Em duplas · ${len(W.TEMAS5)} temas`)}
+  ${C('provavel','g2','Quem é Mais Provável?','Todo mundo aponta ao mesmo tempo. Modo livre pra rir ou em duplas valendo ponto.',`${len(W.PROVAVEL)} perguntas`)}
+  ${C('impostor','g4','Jogo do Impostor','Todo mundo recebe a mesma palavra ou pergunta, menos o impostor. Modo padrão e modo perguntas, em que nem o impostor sabe.',`3 a 16 jogadores · ${cw.length} palavras · ${len(W.IMP_PERG)} pares`)}
+  ${C('ponteiro','g5','Ponteiro','O médium vê o alvo num espectro e dá uma pista. O time gira o ponteiro até lá.',`2 times · ${len(W.ESPECTROS)} espectros`)}
  </div>
  <h2 class="rh">Quem está na festa</h2><p class="stats" style="margin:0 0 12px">Os nomes daqui já aparecem preenchidos nos jogos.</p>
  <div class="names">${names.map((n,i)=>`<div class="nm"><input id="ro${i}" data-ro="${i}" value="${esc(n)}" placeholder="Nome ${i+1}" maxlength="24" aria-label="Nome ${i+1}"><button class="x" data-rorm="${i}" aria-label="Remover nome ${i+1}">×</button></div>`).join('')}</div>
