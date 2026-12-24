@@ -231,7 +231,7 @@ e|Harry Potter e a Pedra Filosofal|⚡👓🧙|Menino descobre no aniversário d
 e|Toy Story|🤠🚀🧸|Brinquedos ganham vida quando ninguém está olhando, e um cowboy fica com ciúme do brinquedo novo|Woody e Buzz
 e|Frozen|❄️👸⛄|Uma rainha com poderes de gelo foge e a irmã vai atrás dela|Livre estou
 e|Os Vingadores|🦸🛡️🔨|Heróis com egos enormes se juntam pra salvar Nova York de um exército alienígena|Marvel, 2012
-e|Shrek|👹🐴👸|Um ogro que só queria sossego no pântano vai resgatar uma princesa|Burro falante
+e|Shrek|🟢👹🐴👸|Um ogro que só queria sossego no pântano vai resgatar uma princesa|Burro falante
 e|Matrix|💊🕶️💻|Um hacker descobre que o mundo é uma simulação|Neo, Keanu Reeves
 e|De Volta para o Futuro|🚗⚡⏰|Adolescente viaja no tempo num carro e quase impede que os pais se conheçam|DeLorean, Marty McFly
 e|Star Wars|⭐⚔️🌌|Garoto de fazenda descobre a Força e enfrenta um império galáctico|Luke e Darth Vader
@@ -241,7 +241,7 @@ e|O Senhor dos Anéis|💍🌋🧝|Um grupo atravessa a Terra-média pra destrui
 e|Up: Altas Aventuras|🎈🏠👴|Um viúvo amarra balões na casa e sai voando com um escoteiro de carona|Pixar, Carl e Russell
 e|Divertida Mente|🧠😀😢😡|As emoções de uma menina disputam o controle quando ela muda de cidade|Alegria e Tristeza
 e|Coringa|🃏🤡🪜|Um comediante fracassado vira símbolo do caos em Gotham|Joaquin Phoenix, a escadaria
-e|Barbie|💖👠🏖️|Boneca de vida perfeita começa a pensar na morte e vai pro mundo real|Margot Robbie e Ken
+e|Barbie|💖👱‍♀️👠|Boneca de vida perfeita começa a pensar na morte e vai pro mundo real|Margot Robbie e Ken
 e|Homem-Aranha|🕷️🕸️🏙️|Estudante é picado por um bicho e ganha poderes|Peter Parker
 e|Esqueceram de Mim|🏠🎄👦|A família viaja no Natal e deixa o filho em casa, que enfrenta dois ladrões|Kevin, Macaulay Culkin
 e|Velozes e Furiosos|🚗💨👨‍👩‍👦|Corrida de rua, assaltos e muito papo sobre família|Dom Toretto
@@ -255,14 +255,14 @@ e|Aladdin|🧞🪔🐒|Rapaz pobre encontra uma lâmpada mágica e ganha três d
 e|Moana|🌊🛶🐓|A filha do chefe de uma ilha atravessa o mar com um semideus|Maui, Disney
 e|Carros|🏎️⚡🏁|Carro de corrida metido fica preso numa cidadezinha esquecida|Relâmpago McQueen
 e|Ratatouille|🐀👨‍🍳🇫🇷|Um rato que sonha em ser chef de cozinha em Paris|Remy, Pixar
-e|Madagascar|🦁🦓🦒|Bichos de um zoológico de Nova York vão parar numa ilha|Eu me remexo muito
-e|A Era do Gelo|🦣🐿️🥜|Um mamute, uma preguiça e um tigre-dentes-de-sabre devolvem um bebê humano|Scrat e a noz
+e|Madagascar|🦁🦓🦒🏝️|Bichos de um zoológico de Nova York vão parar numa ilha|Eu me remexo muito
+e|A Era do Gelo|🧊🦣🐿️🥜|Um mamute, uma preguiça e um tigre-dentes-de-sabre devolvem um bebê humano|Scrat e a noz
 e|Os Incríveis|🦸‍♀️👨‍👩‍👧‍👦🔴|Uma família de super-heróis aposentados volta à ativa|Sr. Incrível, Pixar
 e|Monstros S.A.|👹🚪👧|Monstros assustam crianças pra gerar energia até uma menina entrar na fábrica|Sulley e Mike
 e|Kung Fu Panda|🐼🥋🥟|Um panda desajeitado é escolhido pra ser o grande guerreiro|Po
 e|Meu Malvado Favorito|🍌👓💛|Um vilão adota três meninas pra conseguir roubar a Lua|Gru e os Minions
 e|Mamma Mia!|👰🇬🇷🎶💃|A noiva convida três possíveis pais pro casamento numa ilha grega|Músicas do ABBA
-e|O Diabo Veste Prada|👠👜📰|Jovem jornalista vira assistente de uma chefe tirana numa revista de moda|Miranda Priestly
+e|O Diabo Veste Prada|😈👠👜📰|Jovem jornalista vira assistente de uma chefe tirana numa revista de moda|Miranda Priestly
 e|Forrest Gump|🍫🏃🪶|Um homem simples participa sem querer de grandes momentos da história americana|Tom Hanks, caixa de chocolates
 e|O Poderoso Chefão|👴🌹🍝🔫|O filho mais novo de uma família mafiosa assume os negócios|Don Corleone
 e|Pulp Fiction|🍔💼🕺🔫|Histórias de gângsteres contadas fora de ordem|Tarantino, 1994
@@ -276,7 +276,7 @@ e|Rocky|🥊🏃🥚|Um boxeador desconhecido ganha a chance de lutar pelo títu
 e|Mad Max: Estrada da Fúria|🚚🔥🏜️|Duas horas de perseguição num deserto pós-apocalíptico|Furiosa
 e|John Wick|🐶🔫🕴️|Um assassino aposentado volta à ativa porque mataram o cachorro dele|Keanu Reeves
 e|Jogos Vorazes|🏹🔥🥖|Jovens são sorteados pra lutar até a morte num programa de TV|Katniss
-e|Crepúsculo|🧛🐺🍎|Uma estudante se apaixona por um vampiro que brilha no sol|Bella e Edward
+e|Crepúsculo|🌆🧛🐺🍎|Uma estudante se apaixona por um vampiro que brilha no sol|Bella e Edward
 e|Se Beber, Não Case!|🍻🐯👶🎰|Amigos acordam em Las Vegas sem lembrar da despedida de solteiro e sem o noivo|Um tigre no banheiro
 e|Meninas Malvadas|👧😈💅💗|A aluna nova entra pro grupo das mais populares da escola|Às quartas usamos rosa
 e|O Exterminador do Futuro|🤖🕶️🏍️|Um ciborgue vem do futuro pra matar a mãe de um líder rebelde|Arnold Schwarzenegger
@@ -296,7 +296,6 @@ e|Zootopia|🐰🦊🚓|Uma coelha policial e uma raposa trambiqueira investigam
 e|A Pequena Sereia|🧜‍♀️🦀🎶|Uma sereia troca a voz por um par de pernas|Ariel e Sebastião
 e|Branca de Neve|🍎🪞⛏️|Uma princesa foge da madrasta e vai morar com sete anões|Espelho, espelho meu
 e|Mulan|⚔️🐉🎎|Uma jovem se disfarça de homem pra lutar no lugar do pai|Mushu
-e|Gente Grande|🧔👨‍🦲👨‍🦱🏞️|Amigos de infância se reencontram e passam o fim de semana numa casa de lago|Adam Sandler
 e|O Máskara|🟢🎭🐶|Um bancário tímido acha uma máscara que transforma ele num doido|Jim Carrey
 e|Todo Mundo em Pânico|😱🔪😂|Uma paródia de vários filmes de terror|Irmãos Wayans
 e|Divertida Mente 2|🧠😰😀2️⃣|As emoções de uma adolescente ganham companhia nova, como a Ansiedade|Pixar, 2024
@@ -376,9 +375,9 @@ e|Kill Bill|👰⚔️💛|Uma noiva baleada no próprio casamento acorda do com
 e|Gravidade|👩‍🚀🛰️🌍|Uma astronauta fica à deriva no espaço depois que destroços destroem a nave|Sandra Bullock
 e|Perdido em Marte|👨‍🚀🥔🔴|Um astronauta dado como morto é deixado pra trás em Marte e planta batata pra sobreviver|Matt Damon
 e|Elementos|🔥❤️💧|Numa cidade onde moram os elementos, uma moça de fogo se apaixona por um rapaz de água|Pixar, 2023
-e|Soul|🎹🌌✨|Um professor de música cai num bueiro no dia do grande show e vai parar no lugar onde as almas se preparam pra nascer|Pixar, jazz
+e|Soul|🎷🎹✨🌌|Um professor de música cai num bueiro no dia do grande show e vai parar no lugar onde as almas se preparam pra nascer|Pixar, jazz
 e|Lilo & Stitch|🌺👽🐶|Uma menina havaiana adota um “cachorro” que na verdade é um experimento alienígena|Ohana quer dizer família
-e|Wicked|🧙‍♀️💚🫧|A amizade entre a futura Bruxa Má do Oeste e a Bruxa Boa, antes de O Mágico de Oz|Cynthia Erivo e Ariana Grande
+e|Wicked|🧙‍♀️💚🧙‍♀️💗|A amizade entre a futura Bruxa Má do Oeste e a Bruxa Boa, antes de O Mágico de Oz|Cynthia Erivo e Ariana Grande
 s|Friends|☕🛋️👫|Seis amigos dividem apartamentos, namoros e um sofá laranja num café de Nova York|Ross e Rachel
 s|Breaking Bad|🧪👨‍🏫💵|Um professor de química com câncer vira fabricante de drogas pra garantir o futuro da família|Heisenberg
 s|Stranger Things|🚲🔦👾|Um menino some numa cidadezinha dos anos 80 e os amigos encontram uma garota com poderes|Hawkins, Onze
@@ -432,7 +431,7 @@ t|Cillian Murphy|Que ator ganhou o Oscar de Melhor Ator por Oppenheimer?
 t|Sean Connery|Que ator foi o primeiro James Bond do cinema?
 t|007|Qual o número de código de James Bond?
 e|Vingadores: Ultimato|🦸🧤⏳🔚|Os heróis que sobraram viajam no tempo pra desfazer o estalo do vilão|“Eu sou o Homem de Ferro”
-e|Vingadores: Guerra Infinita|💎🧤🫰|Um titã roxo junta seis joias pra apagar metade do universo|E o vilão vence no final
+e|Vingadores: Guerra Infinita|🟣🧤💎♾️|Um titã roxo junta seis joias pra apagar metade do universo|E o vilão vence no final
 e|Guardiões da Galáxia|🦝🌳🚀|Um ladrão espacial, um guaxinim, uma árvore e dois guerreiros viram heróis meio sem querer|Groot e a fita cassete
 e|Thor: Ragnarok|🔨⚡🏟️💚|O deus do trovão perde o martelo e vira gladiador num planeta-lixão, contra um amigo verde|Taika Waititi
 e|Capitão América: Guerra Civil|🛡️🆚🦾|Os Vingadores rachados em dois times por causa de uma lei que quer controlar os heróis|Time Capitão x Time Stark
