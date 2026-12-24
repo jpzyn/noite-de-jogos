@@ -231,47 +231,44 @@ e|Harry Potter e a Pedra Filosofal|⚡👓🧙|Menino descobre no aniversário d
 e|Toy Story|🤠🚀🧸|Brinquedos ganham vida quando ninguém está olhando, e um cowboy fica com ciúme do brinquedo novo|Woody e Buzz
 e|Frozen|❄️👸⛄|Uma rainha com poderes de gelo foge e a irmã vai atrás dela|Livre estou
 e|Os Vingadores|🦸🛡️🔨|Heróis com egos enormes se juntam pra salvar Nova York de um exército alienígena|Marvel, 2012
-e|Shrek|👹🐴👸|Um ogro que só queria sossego no pântano vai resgatar uma princesa|Burro falante
+e|Shrek|🟢👹🐴👸|Um ogro que só queria sossego no pântano vai resgatar uma princesa|Burro falante
 e|Matrix|💊🕶️💻|Um hacker descobre que o mundo é uma simulação|Neo, Keanu Reeves
-e|Tropa de Elite|💀🚓🇧🇷|Capitão do BOPE procura um substituto enquanto encara o tráfico no Rio|Capitão Nascimento
-e|Cidade de Deus|📸🔫🏘️|Um garoto que quer ser fotógrafo cresce no meio da guerra do tráfico|Zé Pequeno, 2002
-e|O Auto da Compadecida|⛪🐕💰|Dois amigos espertos do sertão aprontam até no julgamento final|João Grilo e Chicó
 e|De Volta para o Futuro|🚗⚡⏰|Adolescente viaja no tempo num carro e quase impede que os pais se conheçam|DeLorean, Marty McFly
 e|Star Wars|⭐⚔️🌌|Garoto de fazenda descobre a Força e enfrenta um império galáctico|Luke e Darth Vader
 e|E.T. – O Extraterrestre|👽🚲🌕|Um menino esconde um alienígena e ajuda ele a voltar pra casa|Spielberg, 1982
 e|Tubarão|🦈🏖️🎶|Cidade de praia é aterrorizada por um peixe enorme|1975, aquela música de dois tons
 e|O Senhor dos Anéis|💍🌋🧝|Um grupo atravessa a Terra-média pra destruir uma joia num vulcão|Frodo e Gandalf
 e|Up: Altas Aventuras|🎈🏠👴|Um viúvo amarra balões na casa e sai voando com um escoteiro de carona|Pixar, Carl e Russell
-e|Divertida Mente|😀😢😡|As emoções de uma menina disputam o controle quando ela muda de cidade|Alegria e Tristeza
+e|Divertida Mente|🧠😀😢😡|As emoções de uma menina disputam o controle quando ela muda de cidade|Alegria e Tristeza
 e|Coringa|🃏🤡🪜|Um comediante fracassado vira símbolo do caos em Gotham|Joaquin Phoenix, a escadaria
-e|Barbie|💖👠🏖️|Boneca de vida perfeita começa a pensar na morte e vai pro mundo real|Margot Robbie e Ken
+e|Barbie|💖👱‍♀️👠|Boneca de vida perfeita começa a pensar na morte e vai pro mundo real|Margot Robbie e Ken
 e|Homem-Aranha|🕷️🕸️🏙️|Estudante é picado por um bicho e ganha poderes|Peter Parker
 e|Esqueceram de Mim|🏠🎄👦|A família viaja no Natal e deixa o filho em casa, que enfrenta dois ladrões|Kevin, Macaulay Culkin
 e|Velozes e Furiosos|🚗💨👨‍👩‍👦|Corrida de rua, assaltos e muito papo sobre família|Dom Toretto
 e|Piratas do Caribe|🏴‍☠️💀⚓|Capitão excêntrico quer o navio de volta e enfrenta piratas amaldiçoados|Jack Sparrow
-e|Avatar|🔵🌳🪐|Ex-fuzileiro entra num corpo alienígena azul num planeta coberto de floresta|Pandora, James Cameron
-e|Interestelar|🚀🕳️⏳|Ex-piloto deixa a filha pra procurar um novo planeta passando por um buraco de minhoca|Christopher Nolan
-e|A Origem|🌀😴🏙️|Ladrões invadem sonhos pra plantar uma ideia na cabeça de alguém|O pião girando, Nolan
+e|Avatar|🔵👽🌳|Ex-fuzileiro entra num corpo alienígena azul num planeta coberto de floresta|Pandora, James Cameron
+e|Interestelar|⭐🚀⭐🕳️|Ex-piloto deixa a filha pra procurar um novo planeta passando por um buraco de minhoca|Christopher Nolan
+e|A Origem|😴💭🏙️🌀|Ladrões invadem sonhos pra plantar uma ideia na cabeça de alguém|O pião girando, Nolan
 e|Gladiador|⚔️🏛️🦁|General vira escravo e luta na arena pra se vingar do imperador|Russell Crowe, Máximo
-e|Pantera Negra|🐾👑🌍|O novo rei de uma nação africana secreta e cheia de tecnologia|Wakanda
+e|Pantera Negra|🐈‍⬛👑🌍|O novo rei de uma nação africana secreta e cheia de tecnologia|Wakanda
 e|Aladdin|🧞🪔🐒|Rapaz pobre encontra uma lâmpada mágica e ganha três desejos|Gênio e tapete voador
 e|Moana|🌊🛶🐓|A filha do chefe de uma ilha atravessa o mar com um semideus|Maui, Disney
 e|Carros|🏎️⚡🏁|Carro de corrida metido fica preso numa cidadezinha esquecida|Relâmpago McQueen
 e|Ratatouille|🐀👨‍🍳🇫🇷|Um rato que sonha em ser chef de cozinha em Paris|Remy, Pixar
-e|Madagascar|🦁🦓🦒|Bichos de um zoológico de Nova York vão parar numa ilha|Eu me remexo muito
-e|A Era do Gelo|🦣🐿️🥜|Um mamute, uma preguiça e um tigre-dentes-de-sabre devolvem um bebê humano|Scrat e a noz
+e|Madagascar|🦁🦓🦒🏝️|Bichos de um zoológico de Nova York vão parar numa ilha|Eu me remexo muito
+e|A Era do Gelo|🧊🦣🐿️🥜|Um mamute, uma preguiça e um tigre-dentes-de-sabre devolvem um bebê humano|Scrat e a noz
 e|Os Incríveis|🦸‍♀️👨‍👩‍👧‍👦🔴|Uma família de super-heróis aposentados volta à ativa|Sr. Incrível, Pixar
 e|Monstros S.A.|👹🚪👧|Monstros assustam crianças pra gerar energia até uma menina entrar na fábrica|Sulley e Mike
 e|Kung Fu Panda|🐼🥋🥟|Um panda desajeitado é escolhido pra ser o grande guerreiro|Po
 e|Meu Malvado Favorito|🍌👓💛|Um vilão adota três meninas pra conseguir roubar a Lua|Gru e os Minions
-e|Mamma Mia!|💃🇬🇷🎶|A noiva convida três possíveis pais pro casamento numa ilha grega|Músicas do ABBA
-e|O Diabo Veste Prada|👠👜📰|Jovem jornalista vira assistente de uma chefe tirana numa revista de moda|Miranda Priestly
+e|Mamma Mia!|👰🇬🇷🎶💃|A noiva convida três possíveis pais pro casamento numa ilha grega|Músicas do ABBA
+e|O Diabo Veste Prada|😈👠👜📰|Jovem jornalista vira assistente de uma chefe tirana numa revista de moda|Miranda Priestly
 e|Forrest Gump|🍫🏃🪶|Um homem simples participa sem querer de grandes momentos da história americana|Tom Hanks, caixa de chocolates
-e|O Poderoso Chefão|🐴🍝🔫|O filho mais novo de uma família mafiosa assume os negócios|Don Corleone
-e|Pulp Fiction|💼💉🕺|Histórias de gângsteres contadas fora de ordem|Tarantino, 1994
-e|Clube da Luta|🧼👊🏢|Um homem com insônia cria um clube secreto de brigas|Brad Pitt e Edward Norton
-e|Parasita|🏠🪨🍑|Uma família pobre se infiltra, um por um, na casa de uma família rica|Coreia do Sul, Oscar 2020
-e|Oppenheimer|💣🎩🔥|A história do físico que liderou a criação da bomba atômica|Nolan, 2023
+e|O Poderoso Chefão|👴🌹🍝🔫|O filho mais novo de uma família mafiosa assume os negócios|Don Corleone
+e|Pulp Fiction|🍔💼🕺🔫|Histórias de gângsteres contadas fora de ordem|Tarantino, 1994
+e|Clube da Luta|👊🧼🤫|Um homem com insônia cria um clube secreto de brigas|Brad Pitt e Edward Norton
+e|Parasita|🇰🇷🏠🦠|Uma família pobre se infiltra, um por um, na casa de uma família rica|Coreia do Sul, Oscar 2020
+e|Oppenheimer|👨‍🔬💣☢️|A história do físico que liderou a criação da bomba atômica|Nolan, 2023
 e|Duna|🏜️🪱👁️|Um jovem herdeiro vai pra um planeta deserto onde vivem vermes gigantes|Arrakis
 e|Top Gun|✈️🕶️🏐|Piloto metido numa escola de elite da Marinha americana|Maverick, Tom Cruise
 e|Missão: Impossível|🕵️📼💥|Agente secreto recebe missões em mensagens que se autodestroem|Ethan Hunt
@@ -279,36 +276,30 @@ e|Rocky|🥊🏃🥚|Um boxeador desconhecido ganha a chance de lutar pelo títu
 e|Mad Max: Estrada da Fúria|🚚🔥🏜️|Duas horas de perseguição num deserto pós-apocalíptico|Furiosa
 e|John Wick|🐶🔫🕴️|Um assassino aposentado volta à ativa porque mataram o cachorro dele|Keanu Reeves
 e|Jogos Vorazes|🏹🔥🥖|Jovens são sorteados pra lutar até a morte num programa de TV|Katniss
-e|Crepúsculo|🧛🐺🍎|Uma estudante se apaixona por um vampiro que brilha no sol|Bella e Edward
-e|Se Beber, Não Case!|🐯👶🦷|Amigos acordam em Las Vegas sem lembrar da despedida de solteiro e sem o noivo|Um tigre no banheiro
-e|Meninas Malvadas|💅📓🎒|A aluna nova entra pro grupo das mais populares da escola|Às quartas usamos rosa
-e|Minha Mãe é uma Peça|👩🗣️🏠|Uma mãe exagerada de Niterói cuida demais dos filhos|Dona Hermínia
-e|Central do Brasil|🚉✉️👦|Uma escrevedora de cartas atravessa o país com um menino que procura o pai|Fernanda Montenegro
-e|Ainda Estou Aqui|📷🏠🇧🇷|Uma mulher reconstrói a vida depois que o marido é levado pela ditadura|Fernanda Torres, Oscar 2025
-e|Bacurau|🛸🏜️🔫|Uma cidadezinha do sertão some do mapa e vira alvo de estrangeiros|Kleber Mendonça Filho
-e|Se Eu Fosse Você|👫🔄⚡|Um casal acorda no corpo um do outro|Tony Ramos e Glória Pires
+e|Crepúsculo|🌆🧛🐺🍎|Uma estudante se apaixona por um vampiro que brilha no sol|Bella e Edward
+e|Se Beber, Não Case!|🍻🐯👶🎰|Amigos acordam em Las Vegas sem lembrar da despedida de solteiro e sem o noivo|Um tigre no banheiro
+e|Meninas Malvadas|👧😈💅💗|A aluna nova entra pro grupo das mais populares da escola|Às quartas usamos rosa
 e|O Exterminador do Futuro|🤖🕶️🏍️|Um ciborgue vem do futuro pra matar a mãe de um líder rebelde|Arnold Schwarzenegger
 e|Alien, o Oitavo Passageiro|👽🚀🫀|A tripulação de uma nave é caçada por uma criatura|Ripley, 1979
 e|O Iluminado|🪓🏨❄️|Um escritor vira zelador de um hotel isolado no inverno e enlouquece|Jack Nicholson, Kubrick
 e|It: A Coisa|🎈🤡🚲|Um grupo de crianças enfrenta um palhaço que sai do esgoto|Pennywise
-e|Corra!|☕🥄🛋️|Um rapaz visita a família da namorada e descobre algo muito estranho|Jordan Peele
+e|Corra!|🏃☕🥄|Um rapaz visita a família da namorada e descobre algo muito estranho|Jordan Peele
 e|O Exorcista|✝️🛏️😈|Uma menina possuída e dois padres|1973
-e|Pânico|📞🔪👻|Um assassino mascarado liga pras vítimas antes de atacar|Ghostface
-e|Uma Linda Mulher|💄🛍️🏨|Um milionário contrata uma acompanhante e se apaixona|Julia Roberts e Richard Gere
+e|Pânico|😱📞🔪|Um assassino mascarado liga pras vítimas antes de atacar|Ghostface
+e|Uma Linda Mulher|👩😍🛍️🏨|Um milionário contrata uma acompanhante e se apaixona|Julia Roberts e Richard Gere
 e|Ghost: Do Outro Lado da Vida|👻🏺💏|Um homem assassinado tenta proteger a namorada com a ajuda de uma médium|A cena do vaso de cerâmica
 e|La La Land|🎹💃🌃|Um pianista e uma atriz se apaixonam enquanto correm atrás dos sonhos|Emma Stone e Ryan Gosling
-e|Encanto|🦋🏠🕯️|Uma família colombiana em que todo mundo tem um dom mágico, menos uma|Não falamos do Bruno
+e|Encanto|🏠✨🕯️🦋|Uma família colombiana em que todo mundo tem um dom mágico, menos uma|Não falamos do Bruno
 e|Viva: A Vida é uma Festa|💀🎸🌼|Um menino vai parar na terra dos mortos no Dia dos Mortos|Pixar, México
 e|Wall-E|🤖🌱🚀|Um robô solitário limpando a Terra se apaixona|Eva
 e|Zootopia|🐰🦊🚓|Uma coelha policial e uma raposa trambiqueira investigam um caso|Judy Hopps
 e|A Pequena Sereia|🧜‍♀️🦀🎶|Uma sereia troca a voz por um par de pernas|Ariel e Sebastião
 e|Branca de Neve|🍎🪞⛏️|Uma princesa foge da madrasta e vai morar com sete anões|Espelho, espelho meu
 e|Mulan|⚔️🐉🎎|Uma jovem se disfarça de homem pra lutar no lugar do pai|Mushu
-e|Gente Grande|🏞️👨‍👨‍👦🏀|Amigos de infância se reencontram e passam o fim de semana numa casa de lago|Adam Sandler
 e|O Máskara|🟢🎭🐶|Um bancário tímido acha uma máscara que transforma ele num doido|Jim Carrey
-e|Todo Mundo em Pânico|👻📢😂|Uma paródia de vários filmes de terror|Irmãos Wayans
-e|Divertida Mente 2|😰😀🏒|As emoções de uma adolescente ganham companhia nova, como a Ansiedade|Pixar, 2024
-e|Deadpool & Wolverine|⚔️🩸😂|Um mercenário tagarela recruta um mutante mal-humorado de outro universo|Ryan Reynolds e Hugh Jackman
+e|Todo Mundo em Pânico|😱🔪😂|Uma paródia de vários filmes de terror|Irmãos Wayans
+e|Divertida Mente 2|🧠😰😀2️⃣|As emoções de uma adolescente ganham companhia nova, como a Ansiedade|Pixar, 2024
+e|Deadpool & Wolverine|🔴🤝🟡🗡️|Um mercenário tagarela recruta um mutante mal-humorado de outro universo|Ryan Reynolds e Hugh Jackman
 e|Super Mario Bros.: O Filme|🍄🔧🐢|Dois irmãos encanadores vão parar num reino de cogumelos|Bowser
 t|Parasita|Qual filme ganhou o Oscar de Melhor Filme em 2020, o primeiro falado em outra língua que não o inglês?
 t|Heath Ledger|Qual ator interpretou o Coringa em Batman: O Cavaleiro das Trevas (2008)?
@@ -316,8 +307,6 @@ t|Jack Dawson|Qual o nome do personagem de Leonardo DiCaprio em Titanic?
 t|Voldemort|Em Harry Potter, como se chama o vilão “que não deve ser nomeado”?
 t|Quentin Tarantino|Quem dirigiu Pulp Fiction e Kill Bill?
 t|Dory|Qual o nome da peixinha azul esquecida de Procurando Nemo?
-t|Fernanda Montenegro|Qual atriz brasileira foi indicada ao Oscar de Melhor Atriz por Central do Brasil?
-t|Ainda Estou Aqui|Qual filme brasileiro ganhou o Oscar de Melhor Filme Internacional em 2025?
 t|Gotham|Em qual cidade mora o Batman?
 t|Hogwarts|Qual o nome da escola de magia de Harry Potter?
 t|Woody|Qual o nome do cowboy de Toy Story?
@@ -330,7 +319,6 @@ t|Christopher Nolan|Qual diretor fez Interestelar, A Origem e Oppenheimer?
 t|Lêmure|Que animal é o Rei Julien, de Madagascar?
 t|Vermelha|Em Matrix, qual a cor da pílula que o Neo toma?
 t|Sete|Quantos anões vivem com a Branca de Neve?
-t|Nascimento|Qual o sobrenome do capitão do BOPE em Tropa de Elite?
 t|Margot Robbie|Qual atriz interpreta a Barbie no filme de 2023?
 t|Maverick|Qual o apelido do piloto de Tom Cruise em Top Gun?
 t|DeLorean|Qual carro vira máquina do tempo em De Volta para o Futuro?
@@ -347,7 +335,6 @@ t|Tom Hanks|Qual ator fez Forrest Gump e a voz do Woody em inglês?
 t|Kevin|Qual o nome do menino de Esqueceram de Mim?
 t|Keanu Reeves|Qual ator interpreta John Wick e o Neo de Matrix?
 t|11|Quantos Oscars Titanic ganhou?
-t|Fernanda Torres|Qual atriz brasileira ganhou o Globo de Ouro de 2025 por Ainda Estou Aqui?
 t|Remy|Qual o nome do ratinho chef de Ratatouille?
 t|Thanos|Qual vilão quer juntar as Joias do Infinito em Vingadores: Guerra Infinita?
 t|Seis|Quantas Joias do Infinito existem nos filmes da Marvel?
@@ -368,10 +355,10 @@ t|Wilson|Em Náufrago, como Tom Hanks chama a bola de vôlei que vira sua amiga?
 e|Os Caça-Fantasmas|👻🚫🔫|Cientistas desempregados abrem uma empresa pra capturar assombrações em Nova York|“Who you gonna call?”
 e|Indiana Jones|🤠🐍🗿|Um arqueólogo de chapéu e chicote corre atrás de tesouros antigos e morre de medo de cobra|Harrison Ford
 e|Karatê Kid|🥋🦢🚗|Um garoto aprende caratê com um zelador japonês que manda ele encerar carros|“Encera, lustra”
-e|Homem de Ferro|🤖❤️🔧|Um bilionário sequestrado monta uma armadura dentro de uma caverna pra fugir|Tony Stark, 2008
+e|Homem de Ferro|🦾❤️🔧|Um bilionário sequestrado monta uma armadura dentro de uma caverna pra fugir|Tony Stark, 2008
 e|O Mágico de Oz|🌪️👠🦁|Uma menina é levada por um tornado e segue uma estrada de tijolos amarelos|Dorothy e os sapatinhos vermelhos
 e|Uma Noite no Museu|🦖🏛️🌙|Um vigia noturno descobre que as peças do museu ganham vida depois que fecha|Ben Stiller
-e|Click|📺⏩👨|Um homem ganha um controle remoto que avança, pausa e volta a própria vida|Adam Sandler
+e|Click|👨📺⏩⏸️|Um homem ganha um controle remoto que avança, pausa e volta a própria vida|Adam Sandler
 e|O Grinch|💚🎄😠|Uma criatura verde e ranzinza tenta roubar o Natal de uma cidade inteira|Jim Carrey
 e|Como Treinar o Seu Dragão|🐉👦🪓|Um viking magrelo vira amigo do dragão que deveria matar|Banguela
 e|Enrolados|💇‍♀️🗼🍳|Uma princesa de cabelo mágico enorme vive presa numa torre e foge com um ladrão|Rapunzel
@@ -381,18 +368,16 @@ e|O Lobo de Wall Street|🐺💵📈|Um corretor da bolsa fica milionário aplic
 e|Náufrago|🏝️🏐📦|Um funcionário de uma empresa de entregas passa anos preso numa ilha deserta|Tom Hanks
 e|Jumanji|🎲🦏🌴|Um jogo de tabuleiro solta a selva no mundo real, ou puxa os jogadores pra dentro dele|Robin Williams ou The Rock
 e|Batman: O Cavaleiro das Trevas|🦇🃏🔥|O herói de Gotham enfrenta um palhaço anarquista que só quer ver o mundo pegar fogo|Christopher Nolan, 2008
-e|Ilha do Medo|🏝️🕵️🌀|Um agente federal investiga o sumiço de uma paciente num hospital psiquiátrico numa ilha|DiCaprio, final de virar a cabeça
+e|Ilha do Medo|🏝️🕵️😱|Um agente federal investiga o sumiço de uma paciente num hospital psiquiátrico numa ilha|DiCaprio, final de virar a cabeça
 e|O Show de Truman|📺🏠🎥|Um homem descobre que a vida inteira dele é um reality show transmitido 24 horas por dia|Jim Carrey
 e|Bohemian Rhapsody|🎤👑🎸|A história de Freddie Mercury e do Queen até o show do Live Aid|Rami Malek
-e|Kill Bill|⚔️👱‍♀️💛|Uma noiva baleada no próprio casamento acorda do coma e caça quem tentou matá-la|Macacão amarelo, Uma Thurman
+e|Kill Bill|👰⚔️💛|Uma noiva baleada no próprio casamento acorda do coma e caça quem tentou matá-la|Macacão amarelo, Uma Thurman
 e|Gravidade|👩‍🚀🛰️🌍|Uma astronauta fica à deriva no espaço depois que destroços destroem a nave|Sandra Bullock
 e|Perdido em Marte|👨‍🚀🥔🔴|Um astronauta dado como morto é deixado pra trás em Marte e planta batata pra sobreviver|Matt Damon
-e|Elementos|🔥💧🏙️|Numa cidade onde moram os elementos, uma moça de fogo se apaixona por um rapaz de água|Pixar, 2023
-e|Soul|🎹🌌✨|Um professor de música cai num bueiro no dia do grande show e vai parar no lugar onde as almas se preparam pra nascer|Pixar, jazz
+e|Elementos|🔥❤️💧|Numa cidade onde moram os elementos, uma moça de fogo se apaixona por um rapaz de água|Pixar, 2023
+e|Soul|🎷🎹✨🌌|Um professor de música cai num bueiro no dia do grande show e vai parar no lugar onde as almas se preparam pra nascer|Pixar, jazz
 e|Lilo & Stitch|🌺👽🐶|Uma menina havaiana adota um “cachorro” que na verdade é um experimento alienígena|Ohana quer dizer família
-e|Wicked|🧙‍♀️💚🫧|A amizade entre a futura Bruxa Má do Oeste e a Bruxa Boa, antes de O Mágico de Oz|Cynthia Erivo e Ariana Grande
-e|Que Horas Ela Volta?|🏠🧹🏊|Uma empregada que mora na casa dos patrões recebe a filha, que vem fazer vestibular em São Paulo|Regina Casé
-e|Turma da Mônica: Laços|🐰👧🐶|Quatro crianças do bairro do Limoeiro saem em busca de um cachorro desaparecido|Floquinho
+e|Wicked|🧙‍♀️💚🧙‍♀️💗|A amizade entre a futura Bruxa Má do Oeste e a Bruxa Boa, antes de O Mágico de Oz|Cynthia Erivo e Ariana Grande
 s|Friends|☕🛋️👫|Seis amigos dividem apartamentos, namoros e um sofá laranja num café de Nova York|Ross e Rachel
 s|Breaking Bad|🧪👨‍🏫💵|Um professor de química com câncer vira fabricante de drogas pra garantir o futuro da família|Heisenberg
 s|Stranger Things|🚲🔦👾|Um menino some numa cidadezinha dos anos 80 e os amigos encontram uma garota com poderes|Hawkins, Onze
@@ -407,12 +392,12 @@ s|Os Simpsons|🍩🟡📺|A família amarela de Springfield, com um pai que ama
 s|Bob Esponja|🧽🍍🍔|Uma esponja que mora num abacaxi no fundo do mar trabalha fritando hambúrgueres|Siri Cascudo
 s|Chaves|🛢️🥪🏘️|Um menino órfão que vive escondido num barril e a vizinhança de uma vila mexicana|“Isso, isso, isso!”
 s|Chapolin Colorado|🔨❤️🐜|Um herói medroso com anteninhas e uma marreta aparece sempre que alguém pede socorro|“Não contavam com minha astúcia!”
-s|Dark|⏳🌲🕳️|Crianças somem numa cidadezinha alemã e uma caverna liga gerações de épocas diferentes|Viagem no tempo
+s|Dark|🇩🇪⏳🕳️🌲|Crianças somem numa cidadezinha alemã e uma caverna liga gerações de épocas diferentes|Viagem no tempo
 s|Peaky Blinders|🎩🔪🥃|Uma família de gângsteres de Birmingham, depois da Primeira Guerra, com navalhas no boné|Thomas Shelby
 s|Sherlock|🔍🎻🇬🇧|O detetive mais famoso da literatura resolvendo casos na Londres de hoje|Benedict Cumberbatch
 s|Lost|✈️🏝️🔢|Sobreviventes de um acidente de avião vão parar numa ilha cheia de mistérios|4, 8, 15, 16, 23, 42
-s|Todo Mundo Odeia o Chris|🏫🏀👦|Um adolescente dos anos 80 é o único aluno negro de uma escola do Brooklyn|Chris Rock narra
-s|Dois Homens e Meio|🎹🍸👦|Um solteirão mulherengo divide a casa de praia com o irmão certinho e o sobrinho|Charlie Harper
+s|Todo Mundo Odeia o Chris|🌍😡👦🏾|Um adolescente dos anos 80 é o único aluno negro de uma escola do Brooklyn|Chris Rock narra
+s|Dois Homens e Meio|👨👨👦🏖️|Um solteirão mulherengo divide a casa de praia com o irmão certinho e o sobrinho|Charlie Harper
 s|The Walking Dead|🧟🔫🤠|Um policial acorda do coma e descobre o mundo tomado por zumbis|Rick Grimes
 s|Brooklyn Nine-Nine|👮😂🏙️|Detetives atrapalhados e um capitão sério numa delegacia de Nova York|Jake Peralta
 s|Bridgerton|💃👗💌|Romances da alta sociedade de Londres no século 19, comentados por uma fofoqueira anônima|Lady Whistledown
@@ -425,8 +410,6 @@ s|Arcane|💥👭⚙️|Duas irmãs separadas em lados opostos de uma cidade div
 s|Naruto|🍥🦊🥷|Um ninja barulhento, com uma raposa de nove caudas presa dentro dele, sonha em virar Hokage|“Dattebayo!”
 s|Pokémon|⚡🧢🔴|Um garoto de boné viaja com o bichinho elétrico querendo virar mestre|Ash e Pikachu
 s|Cavaleiros do Zodíaco|⭐🛡️🏛️|Jovens com armaduras de constelações protegem a reencarnação da deusa Atena|Seiya de Pégaso
-s|Sintonia|🎤🚗🇧🇷|Três amigos de uma quebrada de São Paulo seguem caminhos diferentes: funk, crime e igreja|KondZilla
-s|Sítio do Picapau Amarelo|🌽📚🎎|Uma boneca falante, um sabugo de milho sábio e duas crianças se aventuram na fazenda da avó|Emília e Visconde
 s|Rebelde|🎒🎤🏫|Alunos de um colégio de elite no México formam uma banda pop|RBD
 s|Black Mirror|📱🪞⚫|Cada episódio é uma história sobre o lado sombrio da tecnologia|Netflix
 s|Euphoria|💄✨💊|Adolescentes lidando com drogas, amor e identidade, com muita maquiagem brilhante|Zendaya
@@ -440,9 +423,6 @@ t|“Eu sou seu pai”|Que frase famosa Darth Vader diz pra Luke em O Império C
 t|Pixar|Que estúdio fez Toy Story, Up e Divertida Mente?
 t|Bruce Willis|Que ator interpreta John McClane em Duro de Matar?
 t|Will Smith|Que ator estrelou Homens de Preto e Eu Sou a Lenda?
-t|Selton Mello|Que ator faz o Chicó em O Auto da Compadecida?
-t|Matheus Nachtergaele|Que ator faz o João Grilo em O Auto da Compadecida?
-t|Paulo Gustavo|Que ator criou e interpretou a Dona Hermínia em Minha Mãe é uma Peça?
 t|Sauron|Qual o vilão que forjou o Um Anel em O Senhor dos Anéis?
 t|Mufasa|Qual o nome do pai do Simba?
 t|Hannibal Lecter|Qual o nome do psiquiatra canibal de O Silêncio dos Inocentes?
@@ -450,32 +430,32 @@ t|Meryl Streep|Que atriz interpreta Miranda Priestly em O Diabo Veste Prada?
 t|Cillian Murphy|Que ator ganhou o Oscar de Melhor Ator por Oppenheimer?
 t|Sean Connery|Que ator foi o primeiro James Bond do cinema?
 t|007|Qual o número de código de James Bond?
-e|Vingadores: Ultimato|🧤⏳🛡️|Os heróis que sobraram viajam no tempo pra desfazer o estalo do vilão|“Eu sou o Homem de Ferro”
-e|Vingadores: Guerra Infinita|💎🧤🫰|Um titã roxo junta seis joias pra apagar metade do universo|E o vilão vence no final
+e|Vingadores: Ultimato|🦸🧤⏳🔚|Os heróis que sobraram viajam no tempo pra desfazer o estalo do vilão|“Eu sou o Homem de Ferro”
+e|Vingadores: Guerra Infinita|🟣🧤💎♾️|Um titã roxo junta seis joias pra apagar metade do universo|E o vilão vence no final
 e|Guardiões da Galáxia|🦝🌳🚀|Um ladrão espacial, um guaxinim, uma árvore e dois guerreiros viram heróis meio sem querer|Groot e a fita cassete
-e|Thor: Ragnarok|⚡🏟️💚|O deus do trovão perde o martelo e vira gladiador num planeta-lixão, contra um amigo verde|Taika Waititi
-e|Capitão América: Guerra Civil|🛡️⚔️🤖|Os Vingadores rachados em dois times por causa de uma lei que quer controlar os heróis|Time Capitão x Time Stark
+e|Thor: Ragnarok|🔨⚡🏟️💚|O deus do trovão perde o martelo e vira gladiador num planeta-lixão, contra um amigo verde|Taika Waititi
+e|Capitão América: Guerra Civil|🛡️🆚🦾|Os Vingadores rachados em dois times por causa de uma lei que quer controlar os heróis|Time Capitão x Time Stark
 e|Doutor Estranho|🧙‍♂️🌀🖐️|Um cirurgião arrogante perde o movimento das mãos e vai ao Nepal aprender magia|Benedict Cumberbatch
-e|Homem-Formiga|🐜🔬🦹|Um ladrão ganha um traje que faz ele encolher até o tamanho de um inseto|Paul Rudd
-e|Capitã Marvel|✈️💥👩‍🚀|Uma piloto com poderes cósmicos descobre o próprio passado nos anos 90|Brie Larson e o gato Goose
-e|Homem-Aranha no Aranhaverso|🕷️🎨🌀|Um adolescente do Brooklyn vira herói e conhece versões dele mesmo de outras dimensões|Miles Morales
-e|Logan|🐺🩸🚙|Um mutante velho e cansado protege uma menina que tem as mesmas garras que ele|A despedida de Hugh Jackman
-e|X-Men: O Filme|🧬🏫🧑‍🦽|Um professor telepata reúne jovens com poderes numa escola, contra um vilão que controla o metal|2000, Wolverine e Magneto
+e|Homem-Formiga|🐜🦸‍♂️🔬|Um ladrão ganha um traje que faz ele encolher até o tamanho de um inseto|Paul Rudd
+e|Capitã Marvel|👩‍✈️💥⭐|Uma piloto com poderes cósmicos descobre o próprio passado nos anos 90|Brie Larson e o gato Goose
+e|Homem-Aranha no Aranhaverso|🕷️🕷️🕷️🌀|Um adolescente do Brooklyn vira herói e conhece versões dele mesmo de outras dimensões|Miles Morales
+e|Logan|👴🗡️🗡️🗡️👧|Um mutante velho e cansado protege uma menina que tem as mesmas garras que ele|A despedida de Hugh Jackman
+e|X-Men: O Filme|❌👨🧬|Um professor telepata reúne jovens com poderes numa escola, contra um vilão que controla o metal|2000, Wolverine e Magneto
 e|Deadpool|🔴🗡️😂|Um mercenário desbocado vira imortal e deformado depois de um tratamento e quer vingança|Ryan Reynolds falando com a plateia
-e|Mulher-Maravilha|👸🗡️🛡️|Uma princesa amazona sai da ilha escondida pra lutar na Primeira Guerra Mundial|Gal Gadot
-e|Superman|🦸‍♂️🐕🌍|O herói de Krypton enfrenta Lex Luthor com a ajuda de um cachorro superpoderoso|James Gunn, 2025
+e|Mulher-Maravilha|🦸‍♀️🪢🛡️|Uma princesa amazona sai da ilha escondida pra lutar na Primeira Guerra Mundial|Gal Gadot
+e|Superman|🦸‍♂️🔴🐕|O herói de Krypton enfrenta Lex Luthor com a ajuda de um cachorro superpoderoso|James Gunn, 2025
 e|The Batman|🦇🌧️❓|Um herói jovem e sombrio caça um assassino que deixa charadas nas cenas dos crimes|Robert Pattinson
 e|Aquaman|🔱🌊🐙|Meio humano e meio atlante, um herói precisa assumir o trono do reino submarino|Jason Momoa
-e|Esquadrão Suicida|💣🃏🔫|O governo junta vilões presos pra missões suicidas, com bombas implantadas na cabeça|Arlequina
+e|Esquadrão Suicida|🦹‍♀️🦹‍♂️💣|O governo junta vilões presos pra missões suicidas, com bombas implantadas na cabeça|Arlequina
 e|Venom|🖤👅🦠|Um jornalista é tomado por um alienígena gosmento que fala dentro da cabeça dele|Tom Hardy
 e|Quarteto Fantástico: Primeiros Passos|4️⃣🚀🔥|Quatro astronautas com poderes enfrentam um devorador de planetas numa Nova York retrô|Galactus, 2025
 e|Shazam!|⚡👦🦸|Um menino de 14 anos fala uma palavra mágica e vira um super-herói adulto|É só gritar o nome do filme
 s|WandaVision|📺💍🤖|Um casal de heróis vive numa cidadezinha onde cada episódio imita uma sitcom de outra década|Wanda e Visão
-s|Loki|⏳🐍📁|O deus da trapaça é capturado por uma agência que cuida da linha do tempo|TVA
-s|Demolidor|⚖️👓🥊|Um advogado cego vira justiceiro mascarado à noite em Hell’s Kitchen|Matt Murdock
-s|X-Men ’97|🧬📼⚡|A volta do desenho clássico dos mutantes, continuando a história dos anos 90|Disney+, 2024
+s|Loki|🐍👑⏳|O deus da trapaça é capturado por uma agência que cuida da linha do tempo|TVA
+s|Demolidor|😈🦯⚖️|Um advogado cego vira justiceiro mascarado à noite em Hell’s Kitchen|Matt Murdock
+s|X-Men ’97|❌👨📼|A volta do desenho clássico dos mutantes, continuando a história dos anos 90|Disney+, 2024
 s|Smallville|🌽🦸‍♂️🏫|A adolescência de Clark Kent numa cidadezinha do Kansas, antes de virar o Superman|Lex Luthor ainda é amigo
-s|Pacificador|🦅🎸🔫|Um anti-herói que faz qualquer coisa pela paz ganha série depois de O Esquadrão Suicida|John Cena
+s|Pacificador|☮️🦅🔫|Um anti-herói que faz qualquer coisa pela paz ganha série depois de O Esquadrão Suicida|John Cena
 s|Invencível|🦸‍♂️🩸👨‍👦|Um adolescente descobre que o pai, o herói mais forte da Terra, esconde um segredo terrível|Omni-Man
 s|Pinguim|🐧🔫🌃|Depois de The Batman, um gângster desfigurado tenta dominar o crime de Gotham|Colin Farrell
 s|Gavião Arqueiro|🏹🎄👧|No Natal, um herói aposentado treina uma jovem fã que também usa arco e flecha|Clint Barton e Kate Bishop
