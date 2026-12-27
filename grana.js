@@ -165,7 +165,7 @@ function vQuick(){
  if(m.stage==='ready')return `<section class="stage center"><div class="ch">Dinheiro Rápido · ${m.t?'segundo':'primeiro'} jogador</div><div class="big">${esc(cur.n)}</div><p class="lead">${secs} segundos pra responder ${P.length} perguntas. Quem joga fica de costas pra TV: o apresentador lê as perguntas em voz alta e toca na resposta. No fim do tempo toca um som, mas a vez só acaba quando o apresentador encerrar. ${m.t?`Precisa passar de <b class="gold">${qmTot(0)} pontos</b>. Respostas repetidas não valem: o apresentador avisa e a pessoa fala outra.`:`${esc(g.players[m.pl[1]].n)} sai da sala ou põe um fone até acabar a vez de ${esc(cur.n)}.`}</p><button class="go big" id="qmstart">Valendo! Começar o tempo</button></section>`;
  if(m.stage==='run'){
   const qi=m.queue[0],x=P[qi];
-  return `<section class="stage center"><div class="qm"><div><div class="clock" id="qmt">${m.over?'Tempo!':Math.max(0,Math.ceil((m.end-Date.now())/1000))}</div><div class="ch">${esc(cur.n)}</div>
+  return `<section class="stage center"><div class="qm"><div><div class="clock ${m.over?'over':''}" id="qmt">${m.over?'Tempo!':Math.max(0,Math.ceil((m.end-Date.now())/1000))}</div><div class="ch">${esc(cur.n)}</div>
   <div class="qlist">${P.map((p,i)=>`<div class="ql ${i===qi?'now':''}"><span>${esc(p.q)}</span><em>${m.a[m.t][i]!=null?esc(m.a[m.t][i]>=0?p.ans[m.a[m.t][i]].t:'Não pontuou'):''}</em><span class="p"></span></div>`).join('')}</div></div>
   <div><div class="q" style="font-size:clamp(24px,3.4vw,44px)">${esc(x.q)}</div><p>Toque na resposta da pesquisa que bate com o que foi dito:</p>
   <div class="chips">${x.ans.map((a,ai)=>`<button data-qa="${ai}" class="${m.t&&m.a[0][qi]===ai?'rep':''}">${esc(a.t)}</button>`).join('')}</div>
@@ -337,7 +337,7 @@ setInterval(()=>{
  const m=S.g&&S.g.qm;
  if(m&&S.g.phase==='quick'&&m.stage==='run'&&m.end&&!m.over){const rem=m.end-Date.now(),el=$('qmt');if(el)el.textContent=rem>0?Math.ceil(rem/1000):'Tempo!';
   /* acabou o tempo: só avisa. Quem encerra é o apresentador. Mexe direto no botão pra não redesenhar a tela no meio de um toque */
-  if(rem<=0){m.over=true;sBad();save();const b=$('qmstop');if(b){delete b.dataset.confirm;b.textContent='Encerrar a vez';b.className='go'}}}
+  if(rem<=0){m.over=true;el?.classList.add('over');sBad();save();const b=$('qmstop');if(b){delete b.dataset.confirm;b.textContent='Encerrar a vez';b.className='go'}}}
 },100);
 
 function load(d){
