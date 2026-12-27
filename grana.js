@@ -95,14 +95,16 @@ function vBoard(){
  <p class="hint">Quem escolhe agora: <b>${esc(g.players[g.picker].n)}</b>. Toque no nome de alguém no placar pra passar a vez.</p></section>`+vScores();
 }
 
+/* aposta do bônus: do valor do quadrado até o placar da pessoa (ou o maior valor da rodada, se ela tiver menos) */
+const betLim=o=>{const v=R0().values;return [v[o.i],Math.max(S.g.players[o.who].s,...v)]};
 function vOpen(){
  const g=S.g,o=g.open,R=R0(),c=R.cats[o.c],q=c.qs[o.i],v=R.values[o.i];
  const head=`<div class="ch">${esc(c.n)} · ${o.bonus?'Bônus'+(o.stage==='wager'?'':' valendo '+fmt(o.wager)):fmt(v)}</div>`;
  if(o.stage==='wager'){
-  const p=g.players[o.who],max=Math.max(p.s,Math.max(...R.values));
-  return `<div class="card">${head}<div class="big gold">Bônus escondido!</div><p>Só quem escolheu responde, e aposta antes de ver a pergunta. Pode apostar até <b>${fmt(max)}</b>.</p>
+  const p=g.players[o.who],[min,max]=betLim(o);
+  return `<div class="card">${head}<div class="big gold">Bônus escondido!</div><p>Só quem escolheu responde, e aposta antes de ver a pergunta. A aposta vai de <b>${fmt(min)}</b> (o valor do quadrado) até <b>${fmt(max)}</b>.</p>
   <div class="who">${g.players.map((pp,i)=>`<button class="chip ${i===o.who?'on':''}" data-who="${i}">${esc(pp.n)}</button>`).join('')}</div>
-  <label class="wl" for="wager">Aposta de ${esc(p.n)}<input id="wager" type="number" inputmode="numeric" min="0" max="${max}" step="100" value="${esc(o.wager||'')}"></label>
+  <label class="wl" for="wager">Aposta de ${esc(p.n)}<input id="wager" type="number" inputmode="numeric" min="${min}" max="${max}" step="100" value="${esc(o.wager||'')}"></label>
   <button class="go big" id="dowager">Valendo!</button></div>`;
  }
  const ids=o.bonus?[o.who]:g.players.map((_,i)=>i),fresh=!o.tried.length;
@@ -153,21 +155,22 @@ function vFinal(){
 }
 
 /* dinheiro rápido */
+const QSECS=30;
 const qmTot=t=>{const m=S.g.qm;return (m.a[t]||[]).reduce((s,x,qi)=>s+(x!=null&&x>=0?S.g.quick[qi].ans[x].p:0),0)};
 function vQuick(){
  const g=S.g,m=g.qm,P=g.quick;
  if(m.stage==='pick')return `<section class="stage center"><div class="ch">Dinheiro Rápido</div><div class="big">Quem vai pro mano a mano?</div><p class="lead">Os dois primeiros do placar respondem as mesmas ${P.length} perguntas de pesquisa contra o relógio. Quem somar mais pontos é o campeão. As respostas da pesquisa ficam escondidas até o fim.</p>
  <div class="who">${g.players.map((p,i)=>`<button class="chip ${m.pl.includes(i)?'on':''}" data-qpl="${i}">${esc(p.n)} · ${fmt(p.s)}</button>`).join('')}</div>
  <button class="go big" id="qmgo" ${m.pl.length===2?'':'disabled'}>Começar</button></section>`;
- const cur=g.players[m.pl[m.t]],secs=m.t?25:20;
- if(m.stage==='ready')return `<section class="stage center"><div class="ch">Dinheiro Rápido · ${m.t?'segundo':'primeiro'} jogador</div><div class="big">${esc(cur.n)}</div><p class="lead">${secs} segundos pra responder ${P.length} perguntas. Quem joga fica de costas pra TV: o apresentador lê as perguntas em voz alta e toca na resposta. ${m.t?`Precisa passar de <b class="gold">${qmTot(0)} pontos</b>. Respostas repetidas não valem: o apresentador avisa e a pessoa fala outra.`:`${esc(g.players[m.pl[1]].n)} sai da sala ou põe um fone até acabar a vez de ${esc(cur.n)}.`}</p><button class="go big" id="qmstart">Valendo! Começar o tempo</button></section>`;
+ const cur=g.players[m.pl[m.t]];
+ if(m.stage==='ready')return `<section class="stage center"><div class="ch">Dinheiro Rápido · ${m.t?'segundo':'primeiro'} jogador</div><div class="big">${esc(cur.n)}</div><p class="lead">${P.length} perguntas contra o relógio. Quem joga fica de costas pra TV: o apresentador lê as perguntas em voz alta e toca na resposta. No fim do tempo toca um som, mas a vez só acaba quando o apresentador encerrar. ${m.t?`Precisa passar de <b class="gold">${qmTot(0)} pontos</b>. Respostas repetidas não valem: o apresentador avisa e a pessoa fala outra.`:`${esc(g.players[m.pl[1]].n)} sai da sala ou põe um fone até acabar a vez de ${esc(cur.n)}.`}</p><label class="wl" for="qmsecs">Segundos (vazio = ${QSECS})<input id="qmsecs" type="number" inputmode="numeric" min="5" max="600" placeholder="${QSECS}" value="${esc(m.secs??'')}"></label><button class="go big" id="qmstart">Valendo! Começar o tempo</button></section>`;
  if(m.stage==='run'){
   const qi=m.queue[0],x=P[qi];
-  return `<section class="stage center"><div class="qm"><div><div class="clock" id="qmt">${secs}</div><div class="ch">${esc(cur.n)}</div>
+  return `<section class="stage center"><div class="qm"><div><div class="clock ${m.over?'over':''}" id="qmt">${m.over?'Tempo!':Math.max(0,Math.ceil((m.end-Date.now())/1000))}</div><div class="ch">${esc(cur.n)}</div>
   <div class="qlist">${P.map((p,i)=>`<div class="ql ${i===qi?'now':''}"><span>${esc(p.q)}</span><em>${m.a[m.t][i]!=null?esc(m.a[m.t][i]>=0?p.ans[m.a[m.t][i]].t:'Não pontuou'):''}</em><span class="p"></span></div>`).join('')}</div></div>
   <div><div class="q" style="font-size:clamp(24px,3.4vw,44px)">${esc(x.q)}</div><p>Toque na resposta da pesquisa que bate com o que foi dito:</p>
   <div class="chips">${x.ans.map((a,ai)=>`<button data-qa="${ai}" class="${m.t&&m.a[0][qi]===ai?'rep':''}">${esc(a.t)}</button>`).join('')}</div>
-  <div class="row"><button class="no" id="qmmiss">Não está na pesquisa</button><button class="ghost" id="qmpass">Passa</button></div></div></div></section>`;
+  <div class="row"><button class="no" id="qmmiss">Não está na pesquisa</button><button class="ghost" id="qmpass">Passa</button><button class="${m.over?'go':'ghost'}" id="qmstop" ${m.over?'':'data-confirm="Encerrar antes do tempo?"'}>Encerrar a vez</button></div></div></div></section>`;
  }
  if(m.stage==='rev')return `<section class="stage center"><div class="ch">Respostas de ${esc(cur.n)}</div><div class="qlist" style="max-width:820px;margin:0 auto">${P.map((p,i)=>{const x=m.a[m.t][i];return `<div class="ql"><span>${esc(p.q)}</span><em>${x==null?'Sem resposta':x<0?'Não pontuou':esc(p.ans[x].t)}</em><span class="p">${x!=null&&x>=0?p.ans[x].p:0}</span></div>`}).join('')}</div>
  <div class="tot">${esc(cur.n)}: ${qmTot(m.t)} pontos</div>${m.t?`<p>${esc(g.players[m.pl[0]].n)} fez ${qmTot(0)}.</p>`:''}
@@ -226,10 +229,10 @@ function vRules(){return `<section class="rules"><h1>Como jogar</h1>
 <li><b>Prepare:</b> uma pessoa apresenta e controla o notebook ligado na TV. Jogam de 2 a 6 pessoas (ou times). Escolha as categorias que entram no sorteio; cada partida monta um tabuleiro novo, com perguntas que ainda não saíram.</li>
 <li><b>Rodada 1:</b> 6 categorias com valores de R$ 100 a R$ 500. Quem está com a vez escolhe. O apresentador lê a pergunta; quem souber bate na mesa primeiro (ou usem um app de buzzer no celular).</li>
 <li><b>Acertou</b> ganha o valor e escolhe a próxima. <b>Errou</b> perde o valor e os outros podem tentar. Ninguém sabe? Mostre a resposta e siga. Pergunta repetida ou estranha? Use “Trocar pergunta”.</li>
-<li><b>Bônus escondido:</b> um quadrado da Rodada 1 e dois da Rodada 2. Só quem escolheu responde, e aposta antes de ver a pergunta: até o que tem no placar ou até o maior valor da rodada.</li>
+<li><b>Bônus escondido:</b> um quadrado da Rodada 1 e dois da Rodada 2. Só quem escolheu responde, e aposta antes de ver a pergunta. Não dá pra apostar zero: o mínimo é o valor do quadrado, e o máximo é tudo que a pessoa tem no placar (ou o maior valor da rodada, se ela tiver menos que isso). Acertou, ganha a aposta; errou, perde.</li>
 <li><b>Rodada 2:</b> outras 6 categorias, valores dobrados (R$ 200 a R$ 1.000). Começa quem está em último.</li>
 <li><b>Pergunta final:</b> aparece só a categoria. Cada um aposta em segredo (até o que tem), vê a pergunta e escreve a resposta num papel. Tem dois tipos: <b>resposta exata</b> (acertou ganha a aposta, errou perde) e <b>mais perto vence</b> (a resposta é um número; o apresentador digita os palpites e quem chegar mais perto leva a aposta, os outros perdem).</li>
-<li><b>Dinheiro Rápido:</b> os dois primeiros do placar respondem 5 perguntas de pesquisa. Quem joga fica de costas pra TV e o outro sai da sala. O primeiro tem 20 segundos, o segundo tem 25 e não pode repetir resposta. Quem fizer mais pontos é o campeão; empate desempata pelo placar.</li>
+<li><b>Dinheiro Rápido:</b> os dois primeiros do placar respondem 5 perguntas de pesquisa. Quem joga fica de costas pra TV e o outro sai da sala. Cada um tem ${QSECS} segundos, ou o tempo que o apresentador escolher antes de começar a vez. O segundo não pode repetir resposta. Quando o tempo acaba, toca o som mas a vez continua: o apresentador termina de ler, marca o que valer e toca em “Encerrar a vez”. Quem fizer mais pontos é o campeão; empate desempata pelo placar.</li>
 </ol>
 <p>Errou um clique? Use −100 e +100 no placar ou “Desfazer pontos”.</p></section>`}
 
@@ -278,7 +281,7 @@ function onClick(e){
  const o=g&&g.open;
  if(o){
   if(d.who){o.wager=$('wager')?.value||'';o.who=+d.who;render();return}
-  if(id==='dowager'){const R=R0(),p=g.players[o.who],max=Math.max(p.s,Math.max(...R.values)),raw=$('wager').value,w=Math.round(+raw);if(raw===''||!(w>=0)||w>max){flash('Aposta entre R$ 0 e '+fmt(max));return}o.wager=w;o.stage='q';render();return}
+  if(id==='dowager'){const [min,max]=betLim(o),raw=$('wager').value,w=Math.round(+raw);if(raw===''||!(w>=min)||w>max){flash('Aposta entre '+fmt(min)+' e '+fmt(max));return}o.wager=w;o.stage='q';render();return}
   if(id==='show'){o.show=!o.show;render();return}
   if(id==='swap'){swapQ();return}
   if(id==='t10'){T.qEnd=Date.now()+1e4;T.qDur=1e4;return}
@@ -301,9 +304,10 @@ function onClick(e){
  if(g&&g.phase==='quick'){const m=g.qm,P=g.quick;
   if(d.qpl){const i=+d.qpl,k=m.pl.indexOf(i);if(k>=0)m.pl.splice(k,1);else{if(m.pl.length>=2)m.pl.shift();m.pl.push(i)}render();return}
   if(id==='qmgo'){m.stage='ready';render();return}
-  if(id==='qmstart'){m.a[m.t]=P.map(()=>null);m.queue=P.map((_,i)=>i);P.forEach(x=>S.seen[x.id]=1);m.end=Date.now()+(m.t?25:20)*1000;m.stage='run';sDing();render();return}
+  if(id==='qmstart'){const raw=String(m.secs??'').trim(),secs=raw===''?QSECS:Math.round(+raw);if(!(secs>=5&&secs<=600)){flash('Escolha entre 5 e 600 segundos');return}m.a[m.t]=P.map(()=>null);m.queue=P.map((_,i)=>i);P.forEach(x=>S.seen[x.id]=1);m.end=Date.now()+secs*1000;m.over=false;m.stage='run';sDing();render();return}
   if(d.qa){const ai=+d.qa,qi=m.queue[0];if(m.t&&m.a[0][qi]===ai){sBad();flash('Repetida! Fala outra.');return}qmRecord(ai);return}
   if(id==='qmmiss'){qmRecord(-1);return}
+  if(id==='qmstop'){qmEnd();return}
   if(id==='qmpass'){m.queue.push(m.queue.shift());render();return}
   if(id==='qmnext'){if(m.t===0){m.t=1;m.stage='ready'}else{g.phase='end';sGood()}render();return}
  }
@@ -324,6 +328,7 @@ function onInput(e){
  if(d.pl!=null){S.setup[+d.pl]=t.value;save();return}
  if(t.id==='pen'){S.pen=t.checked;save();return}
  if(d.k){const ks=d.k.split('.');let o=S;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=d.num?(+t.value||0):t.value;save();return}
+ if(t.id==='qmsecs'&&S.g&&S.g.qm){S.g.qm.secs=t.validity.badInput?'x':t.value;save();return}
  if(d.fw!=null&&S.g&&S.g.fin){S.g.fin.w[+d.fw]=t.value;save();return}
  if(d.gu!=null&&S.g&&S.g.fin){(S.g.fin.gu=S.g.fin.gu||{})[+d.gu]=t.value;save()}
 }
@@ -332,7 +337,9 @@ setInterval(()=>{
  if(NJ.active!=='grana')return;
  if(T.qEnd){const rem=T.qEnd-Date.now(),el=$('tbar');if(el)el.style.width=Math.max(0,rem/T.qDur*100)+'%';if(rem<=0){T.qEnd=0;sBad()}}
  const m=S.g&&S.g.qm;
- if(m&&S.g.phase==='quick'&&m.stage==='run'&&m.end){const rem=m.end-Date.now(),el=$('qmt');if(el)el.textContent=Math.max(0,Math.ceil(rem/1000));if(rem<=0)qmEnd()}
+ if(m&&S.g.phase==='quick'&&m.stage==='run'&&m.end&&!m.over){const rem=m.end-Date.now(),el=$('qmt');if(el)el.textContent=rem>0?Math.ceil(rem/1000):'Tempo!';
+  /* acabou o tempo: só avisa. Quem encerra é o apresentador. Mexe direto no botão pra não redesenhar a tela no meio de um toque */
+  if(rem<=0){m.over=true;el?.classList.add('over');sBad();save();const b=$('qmstop');if(b){delete b.dataset.confirm;b.textContent='Encerrar a vez';b.className='go'}}}
 },100);
 
 function load(d){
