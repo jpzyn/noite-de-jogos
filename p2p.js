@@ -6,7 +6,9 @@
 window.NJ_P2P=function(){
  if(typeof window.Peer!=='function')return null;
  const PFX='noitedejogos-v1-';
- const OPT={debug:0,config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}],sdpSemantics:'unified-plan'}};
+ /* Servidor reserva: o próprio, se estiver em turn.js; senão, os gratuitos do PeerJS */
+ const TURN=Array.isArray(window.NJ_TURN)&&window.NJ_TURN.length?window.NJ_TURN:[{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}];
+ const OPT={debug:0,config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},...TURN],sdpSemantics:'unified-plan'}};
  const fz=(peer,mine,p)=>Object.freeze({peer,by:null,isMe:mine,sameTab:mine,kind:'viewer',guest:false,presence:Object.freeze({...(p||{})}),updatedAt:Date.now()});
  /* Registro do que acontece na conexão, pra mostrar no diagnóstico da Sala online */
  const LOG=window.NJ_LOG=window.NJ_LOG||[];
