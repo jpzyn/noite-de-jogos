@@ -55,6 +55,7 @@ setTimeout(init,0);
 const respList=()=>players.filter(p=>p.p.resp&&p.p.resp.r===H.round&&typeof p.p.resp.x==='string').map(p=>({n:p.n,x:p.p.resp.x.slice(0,140)}));
 function state(){
  const o={v:1,code,seq:++H.seq,mode:H.mode,title:H.title.slice(0,160),text:H.text.slice(0,500),round:H.round,open:H.open,order:H.order.map(x=>x.n).slice(0,16),deal:H.deal,reveal:H.reveal};
+ if(H.ctx&&(H.ctx.title||H.ctx.text))o.tela={t:H.ctx.title,x:H.ctx.text};
  if(H.mode==='resp'&&H.reveal){o.answers=respList();if(enc.encode(JSON.stringify(o)).length>3800)o.answers=o.answers.map(a=>({n:a.n,x:a.x.slice(0,50)}))}
  return o;
 }
@@ -117,7 +118,7 @@ async function join(c){
  room=r;code=c;role='player';last=null;myCard=null;myDeal=0;sentR=-1;buzzR=-1;draft='';lastKey='';
  room.on('estado',m=>{const d=m.data;if(m.isMe||!d||d.v!==1||d.code!==code)return;
   if(typeof d.deal==='number'&&d.deal>myDeal){myDeal=d.deal;myCard=null}
-  const was=last;last={...d};if(d.mode==='buzz'&&d.open&&(!was||was.round!==d.round||!was.open))beep(900,.12);
+  const was=last;last={...d};if(d.mode==='buzz'&&d.open&&(!was||was.round!==d.round||!was.open)){beep(900,.12);try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
   if(d.mode==='resp'&&(!was||was.round!==d.round))draft='';
   if(NJ.active==='sala')renderPlayer();refresh(true)},()=>{});
  room.on('carta',m=>{const d=m.data;if(!d||d.to!==myPeer()||typeof d.deal!=='number'||d.deal<myDeal)return;myDeal=d.deal;const nc={t:String(d.t||''),x:String(d.x||'')};
@@ -126,7 +127,7 @@ async function join(c){
  room.onPeers(()=>{},()=>{});
  sOk();refresh();
 }
-function pressBuzz(){if(!(last&&last.mode==='buzz'&&last.open)||buzzR===last.round)return;buzzR=last.round;room.presence({buzz:{r:last.round,t:Date.now()}}).catch(()=>{});beep(1200,.15,'square');renderPlayer(true)}
+function pressBuzz(){if(!(last&&last.mode==='buzz'&&last.open)||buzzR===last.round)return;buzzR=last.round;room.presence({buzz:{r:last.round,t:Date.now()}}).catch(()=>{});beep(1200,.15,'square');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}renderPlayer(true)}
 function sendResp(){if(!(last&&last.mode==='resp'&&last.open))return;const x=($('sl-txt')?.value??draft).trim().slice(0,140);if(!x){flash('Escreva a resposta');return}draft=x;sentR=last.round;room.presence({resp:{r:last.round,x}}).catch(()=>{});flash('Resposta enviada');renderPlayer(true)}
 
 /* ---------- diagnóstico da conexão ---------- */
@@ -177,7 +178,7 @@ addEventListener('hashchange',()=>setTimeout(drawDock,0));
 let ctxKey='';
 function syncCtx(){const m=document.querySelector('#app [data-slctx], #ov:not([hidden]) [data-slctx]'),k=m?m.dataset.slctx:'';
  if(k===ctxKey)return;ctxKey=k;let c=null;try{c=k?JSON.parse(k):null}catch(e){c=null}
- H.ctx=c&&typeof c==='object'?{title:String(c.title||'').slice(0,160),text:String(c.text||'').slice(0,500)}:null;drawDock()}
+ H.ctx=c&&typeof c==='object'?{title:String(c.title||'').slice(0,160),text:String(c.text||'').slice(0,500)}:null;drawDock();send()}
 new MutationObserver(syncCtx).observe(document.body,{childList:true,subtree:true});
 function paint(){const w=$('salaw');if(w)w.innerHTML=wInner();drawDock();const pl=$('sl-pl');if(pl)pl.innerHTML=plHtml();refresh(true)}
 const plHtml=()=>players.length?players.map(p=>`<span class="chip on">${esc(p.n)}</span>`).join(''):'<p class="stats">Ninguém entrou ainda.</p>';
@@ -190,14 +191,14 @@ function vHome(){
  if(failed)return `<section class="setup"><h1>Sala online</h1><p class="lead">${window.NJ_P2P?'A sala online não carregou. Confira a internet e recarregue a página.':'A sala online não está disponível nesta tela. Ela funciona abrindo este artifact no Claude, com a conta conectada. Quem abriu por link público ou sem estar logado não consegue entrar.'}</p><p>Dá pra jogar tudo normalmente numa tela só.</p></section>`;
  return `<section class="setup"><h1>Sala online</h1><p class="lead">Cada um joga no próprio celular. Uma pessoa cria a sala e vira o mediador, e o resto entra com o código. Funciona com o buzzer, com respostas escritas no celular e com as cartas secretas do Impostor.</p>
  <label class="wl" for="sl-nome" style="max-width:420px">Seu nome<input id="sl-nome" value="${esc(nome)}" maxlength="24" autocomplete="off"></label>
- <h2>Entrar numa sala</h2>${R.p2p?'':salas.length?`<div class="who">${salas.map(s=>`<button class="go" id="sl-j-${esc(s.code)}" data-slj="${esc(s.code)}">Sala ${esc(s.code)}${s.n?' · '+esc(s.n):''}</button>`).join('')}</div>`:'<p class="stats">Nenhuma sala aberta agora. Se o mediador já criou, digite o código.</p>'}${R.p2p?`<p class="stats" style="margin:0 0 8px">Digite o código que aparece na tela do mediador, ou leia o QR code dela com a câmera. Versão da sala: <b>${esc(R.ver||'?')}</b> (tem que ser a mesma em todos os aparelhos).</p>`:''}
+ <h2>Entrar numa sala</h2>${R.p2p?'':salas.length?`<div class="who">${salas.map(s=>`<button class="go" id="sl-j-${esc(s.code)}" data-slj="${esc(s.code)}">Sala ${esc(s.code)}${s.n?' · '+esc(s.n):''}</button>`).join('')}</div>`:'<p class="stats">Nenhuma sala aberta agora. Se o mediador já criou, digite o código.</p>'}${R.p2p?`<p class="stats" style="margin:0 0 8px">Digite o código que aparece na tela do mediador, ou leia o QR code dela com a câmera.</p>`:''}
  <div class="tin" style="max-width:420px"><input id="sl-code" value="${esc(codeIn)}" placeholder="Código, ex.: KXPT" maxlength="8" autocomplete="off" aria-label="Código da sala" style="text-transform:uppercase"><button class="go" id="sl-join">Entrar</button></div>
  <h2>Ou crie a sua</h2><p class="stats" style="margin:0 0 10px">Quem cria é o mediador: fica com a TV ou o notebook, escolhe o jogo e controla o buzzer e as respostas.</p>
  <button class="go big" id="sl-create">Criar sala e ser o mediador</button>${diagHtml()}</section>`;
 }
 function vHost(){
  return `<section class="setup"><div class="ch">Você é o mediador</div><h1>Sala <span class="gold">${esc(code)}</span></h1>
- ${R.p2p?`<p class="stats ${hostOn()?'':'gold'}" id="sl-hst">${esc(hostSt())}</p><p class="stats">Versão da sala: <b>${esc(R.ver||'?')}</b>. Todos os aparelhos precisam mostrar a mesma.</p>`+joinBox():`<p class="lead">Mande o link deste artifact pra galera. No celular, cada um abre o link, toca em <b>Sala online</b> no topo, escreve o nome e entra na sala <b>${esc(code)}</b>.</p>`}
+ ${R.p2p?`<p class="stats ${hostOn()?'':'gold'}" id="sl-hst">${esc(hostSt())}</p>`+joinBox():`<p class="lead">Mande o link deste artifact pra galera. No celular, cada um abre o link, toca em <b>Sala online</b> no topo, escreve o nome e entra na sala <b>${esc(code)}</b>.</p>`}
  <h2>Quem está na sala</h2><div class="who" id="sl-pl">${plHtml()}</div>
  <h2>Ferramentas</h2><p class="stats" style="margin:0 0 8px">Dentro dos jogos, essas ferramentas ficam numa barra fixa embaixo da tela. O botão “Mostrar pergunta” manda a pergunta que está na tela pros celulares.</p>
  <label class="wl" for="sl-prompt" style="max-width:620px">Pergunta, tema ou recado pros celulares (opcional)<input id="sl-prompt" value="${esc(H.free)}" maxlength="300" autocomplete="off"></label>
@@ -209,6 +210,8 @@ function joinBox(){const u=joinUrl();let qr='';
  try{if(window.qrcode){const q=window.qrcode(0,'M');q.addData(u);q.make();qr=`<img class="slqr" alt="QR code para entrar na sala ${esc(code)}" src="${q.createDataURL(6,2)}">`}}catch(e){qr=''}
  return `<div class="sljoin">${qr}<div><p class="lead" style="margin:0 0 8px">Cada um aponta a câmera do celular pro QR code, ou abre o link e digita o código <b class="gold">${esc(code)}</b>.</p>
  <p class="sllink">${esc(u)}</p><button class="ghost" id="sl-copy">Copiar link</button><p class="stats">Deixe esta tela aberta: a sala vive neste aparelho. Cada aparelho só precisa de internet, não precisa estar no mesmo Wi-Fi.</p></div></div>`}
+const telaHtml=d=>{const t=d&&d.tela;if(!t||!(t.t||t.x))return '';
+ return `<p class="stats" style="margin:0 0 6px">Na tela agora</p>${t.t?`<div class="ch">${esc(t.t)}</div>`:''}${t.x?`<p class="q2 slt">${esc(t.x)}</p>`:''}`};
 function vPlayer(){
  const d=last,me=nome.trim();
  const card=myCard?`<div class="pcard slcard"><div class="ch" style="color:#a30d25">${esc(myCard.t)}</div><div class="pword" style="border:0;padding:0;margin:0;font-size:clamp(26px,7vw,44px)">${esc(myCard.x)}</div><p class="stats" style="color:#6b2a3a">Não mostre pra ninguém.</p></div>`:'';
@@ -217,18 +220,19 @@ function vPlayer(){
  else if(d.mode==='buzz'){const pos=(d.order||[]).indexOf(me)+1,mine=buzzR===d.round;
   body=`${d.title?`<div class="ch">${esc(d.title)}</div>`:''}${d.text?`<p class="q2 slt">${esc(d.text)}</p>`:''}
   <button class="buzz" id="sl-press" ${!d.open||mine?'disabled':''}>${mine?(pos?pos+'º!':'Foi!'):d.open?'APERTAR':'Fechado'}</button>
-  ${(d.order||[]).length?`<p class="stats">Ordem: ${d.order.map((n,i)=>`${i+1}º ${esc(n)}`).join(' · ')}</p>`:''}`}
+  ${mine&&pos?`<p class="lead ${pos===1?'gold':''}" style="margin:8px 0 0;font-weight:800">${pos===1?'Você foi o primeiro!':'Você foi o '+pos+'º'}</p>`:mine?'<p class="stats">Toque enviado. Esperando a ordem…</p>':''}
+  ${(d.order||[]).length?`<p class="stats">Ordem: ${d.order.map((n,i)=>n===me?`<b class="gold">${i+1}º ${esc(n)}</b>`:`${i+1}º ${esc(n)}`).join(' · ')}</p>`:''}`}
  else if(d.mode==='resp'){const sent=sentR===d.round;
   body=`${d.title?`<div class="ch">${esc(d.title)}</div>`:''}${d.text?`<p class="q2 slt">${esc(d.text)}</p>`:''}
   ${d.open?`<textarea id="sl-txt" rows="3" maxlength="140" placeholder="Sua resposta">${esc(draft)}</textarea><button class="go big" id="sl-send" style="margin-top:10px">${sent?'Atualizar resposta':'Enviar'}</button>${sent?'<p class="stats">Enviada. Dá pra mudar até o mediador fechar.</p>':''}`:'<p class="lead">Respostas fechadas.</p>'}
   ${d.reveal&&Array.isArray(d.answers)?`<div class="slans">${d.answers.map(a=>`<div><b>${esc(a.n)}</b><span>${esc(a.x)}</span></div>`).join('')}</div>`:''}`}
  else if(d.mode==='show')body=`<div class="ch">${esc(d.title)}</div><div class="q slt" style="font-size:${/\n/.test(d.text||'')||String(d.text||'').length>90?'clamp(19px,5vw,28px);line-height:1.35':'clamp(24px,6vw,40px)'}">${esc(d.text)}</div>`;
  else if(d.mode==='carta')body=myCard?'':`<p class="lead">O mediador está distribuindo as cartas…</p>`;
- else body='<p class="lead">Esperando o mediador…</p>';
- return `<section class="stage center slp"><div class="slhead"><b>Sala ${esc(code)}</b> · ${esc(me)}${linkOn?'':' · <span class="gold">reconectando…</span>'} · <small>versão ${esc(R&&R.ver||'?')}</small></div>${card}${body}
+ else body=telaHtml(d)||'<p class="lead">Esperando o mediador…</p>';
+ return `<section class="stage center slp"><div class="slhead"><b>Sala ${esc(code)}</b> · ${esc(me)}${linkOn?'':' · <span class="gold">reconectando…</span>'}</div>${card}${body}
  <div class="row" style="margin-top:26px"><button class="ghost" id="sl-leave" data-confirm="Sair da sala?">Sair da sala</button></div>${diagHtml()}</section>`;
 }
-function keyOf(){const d=last;return d?[linkOn,d.mode,d.round,d.open,d.reveal,d.title,d.text,(d.order||[]).join(','),Array.isArray(d.answers)?JSON.stringify(d.answers):'',myCard?myCard.t+myCard.x:''].join('|'):'none'}
+function keyOf(){const d=last;return d?[linkOn,d.tela?d.tela.t+'\u0001'+d.tela.x:'',d.mode,d.round,d.open,d.reveal,d.title,d.text,(d.order||[]).join(','),Array.isArray(d.answers)?JSON.stringify(d.answers):'',myCard?myCard.t+myCard.x:''].join('|'):'none'}
 function renderPlayer(force){const k=keyOf();if(!force&&k===lastKey)return;lastKey=k;if(NJ.active==='sala'&&role==='player')app.innerHTML=vPlayer()}
 function render(){app.innerHTML=role==='host'?vHost():role==='player'?vPlayer():vHome();lastKey=keyOf()}
 
