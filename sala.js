@@ -87,7 +87,7 @@ function closeRoom(){try{lock&&lock.release()}catch(e){}lock=null;try{sessionSto
 /* Estado da sala no servidor (só no modo celular a celular) e tela acesa no aparelho do mediador */
 let lastOn=true,lock=null;
 const hostOn=()=>!(room&&typeof room.online==='function')||room.online();
-const hostSt=()=>hostOn()?'A sala está ligada no servidor: dá pra entrar.':'A sala perdeu o servidor e está reconectando. Quem já entrou continua jogando; quem vai entrar espera uns segundos e tenta de novo.';
+const hostSt=()=>hostOn()?'A sala está ligada no servidor: dá pra entrar.':'A sala perdeu a internet e está reconectando. Esperem uns segundos: os celulares voltam sozinhos.';
 function hostTick(){const on=hostOn(),el=$('sl-hst');if(el){el.textContent=hostSt();el.classList.toggle('gold',!on)}if(on!==lastOn){lastOn=on;drawDock();refresh(true)}}
 async function wake(){try{if(role==='host'&&navigator.wakeLock&&document.visibilityState==='visible'&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}catch(e){lock=null}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});
@@ -208,7 +208,7 @@ function joinUrl(){return location.origin+location.pathname+'?sala='+encodeURICo
 function joinBox(){const u=joinUrl();let qr='';
  try{if(window.qrcode){const q=window.qrcode(0,'M');q.addData(u);q.make();qr=`<img class="slqr" alt="QR code para entrar na sala ${esc(code)}" src="${q.createDataURL(6,2)}">`}}catch(e){qr=''}
  return `<div class="sljoin">${qr}<div><p class="lead" style="margin:0 0 8px">Cada um aponta a câmera do celular pro QR code, ou abre o link e digita o código <b class="gold">${esc(code)}</b>.</p>
- <p class="sllink">${esc(u)}</p><button class="ghost" id="sl-copy">Copiar link</button><p class="stats">Deixe esta tela aberta: a sala vive neste aparelho. Funciona melhor com todo mundo no mesmo Wi-Fi.</p></div></div>`}
+ <p class="sllink">${esc(u)}</p><button class="ghost" id="sl-copy">Copiar link</button><p class="stats">Deixe esta tela aberta: a sala vive neste aparelho. Cada aparelho só precisa de internet, não precisa estar no mesmo Wi-Fi.</p></div></div>`}
 function vPlayer(){
  const d=last,me=nome.trim();
  const card=myCard?`<div class="pcard slcard"><div class="ch" style="color:#a30d25">${esc(myCard.t)}</div><div class="pword" style="border:0;padding:0;margin:0;font-size:clamp(26px,7vw,44px)">${esc(myCard.x)}</div><p class="stats" style="color:#6b2a3a">Não mostre pra ninguém.</p></div>`:'';
