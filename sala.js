@@ -131,7 +131,7 @@ function sendResp(){if(!(last&&last.mode==='resp'&&last.open))return;const x=($(
 
 /* ---------- diagnóstico da conexão ---------- */
 let diag=[],diagOpen=false,diagRun=false;
-const diagText=()=>(diag.length?diag.join('\n')+'\n\n':'')+'Registro:\n'+((window.NJ_LOG||[]).slice(-60).join('\n')||'(vazio)');
+const diagText=()=>'Versão da sala: '+(R&&R.ver||'?')+'\n'+(diag.length?diag.join('\n')+'\n\n':'')+'Registro:\n'+((window.NJ_LOG||[]).slice(-60).join('\n')||'(vazio)');
 function diagHtml(){if(!(R&&R.test))return '';return `<details class="sldiag" ${diagOpen?'open':''} style="margin:26px auto 0;text-align:left;max-width:640px"><summary style="cursor:pointer;font-weight:700">Problema pra conectar? Diagnóstico</summary>
  <p class="stats">Toque em Testar conexão neste aparelho e no do mediador. Depois copie o resultado e mande.</p>
  <div class="row" style="justify-content:flex-start"><button class="ghost" id="sl-diag" ${diagRun?'disabled':''}>${diagRun?'Testando…':'Testar conexão'}</button><button class="ghost" id="sl-dcopy">Copiar diagnóstico</button></div>
@@ -190,14 +190,14 @@ function vHome(){
  if(failed)return `<section class="setup"><h1>Sala online</h1><p class="lead">${window.NJ_P2P?'A sala online não carregou. Confira a internet e recarregue a página.':'A sala online não está disponível nesta tela. Ela funciona abrindo este artifact no Claude, com a conta conectada. Quem abriu por link público ou sem estar logado não consegue entrar.'}</p><p>Dá pra jogar tudo normalmente numa tela só.</p></section>`;
  return `<section class="setup"><h1>Sala online</h1><p class="lead">Cada um joga no próprio celular. Uma pessoa cria a sala e vira o mediador, e o resto entra com o código. Funciona com o buzzer, com respostas escritas no celular e com as cartas secretas do Impostor.</p>
  <label class="wl" for="sl-nome" style="max-width:420px">Seu nome<input id="sl-nome" value="${esc(nome)}" maxlength="24" autocomplete="off"></label>
- <h2>Entrar numa sala</h2>${R.p2p?'':salas.length?`<div class="who">${salas.map(s=>`<button class="go" id="sl-j-${esc(s.code)}" data-slj="${esc(s.code)}">Sala ${esc(s.code)}${s.n?' · '+esc(s.n):''}</button>`).join('')}</div>`:'<p class="stats">Nenhuma sala aberta agora. Se o mediador já criou, digite o código.</p>'}${R.p2p?'<p class="stats" style="margin:0 0 8px">Digite o código que aparece na tela do mediador, ou leia o QR code dela com a câmera.</p>':''}
+ <h2>Entrar numa sala</h2>${R.p2p?'':salas.length?`<div class="who">${salas.map(s=>`<button class="go" id="sl-j-${esc(s.code)}" data-slj="${esc(s.code)}">Sala ${esc(s.code)}${s.n?' · '+esc(s.n):''}</button>`).join('')}</div>`:'<p class="stats">Nenhuma sala aberta agora. Se o mediador já criou, digite o código.</p>'}${R.p2p?`<p class="stats" style="margin:0 0 8px">Digite o código que aparece na tela do mediador, ou leia o QR code dela com a câmera. Versão da sala: <b>${esc(R.ver||'?')}</b> (tem que ser a mesma em todos os aparelhos).</p>`:''}
  <div class="tin" style="max-width:420px"><input id="sl-code" value="${esc(codeIn)}" placeholder="Código, ex.: KXPT" maxlength="8" autocomplete="off" aria-label="Código da sala" style="text-transform:uppercase"><button class="go" id="sl-join">Entrar</button></div>
  <h2>Ou crie a sua</h2><p class="stats" style="margin:0 0 10px">Quem cria é o mediador: fica com a TV ou o notebook, escolhe o jogo e controla o buzzer e as respostas.</p>
  <button class="go big" id="sl-create">Criar sala e ser o mediador</button>${diagHtml()}</section>`;
 }
 function vHost(){
  return `<section class="setup"><div class="ch">Você é o mediador</div><h1>Sala <span class="gold">${esc(code)}</span></h1>
- ${R.p2p?`<p class="stats ${hostOn()?'':'gold'}" id="sl-hst">${esc(hostSt())}</p>`+joinBox():`<p class="lead">Mande o link deste artifact pra galera. No celular, cada um abre o link, toca em <b>Sala online</b> no topo, escreve o nome e entra na sala <b>${esc(code)}</b>.</p>`}
+ ${R.p2p?`<p class="stats ${hostOn()?'':'gold'}" id="sl-hst">${esc(hostSt())}</p><p class="stats">Versão da sala: <b>${esc(R.ver||'?')}</b>. Todos os aparelhos precisam mostrar a mesma.</p>`+joinBox():`<p class="lead">Mande o link deste artifact pra galera. No celular, cada um abre o link, toca em <b>Sala online</b> no topo, escreve o nome e entra na sala <b>${esc(code)}</b>.</p>`}
  <h2>Quem está na sala</h2><div class="who" id="sl-pl">${plHtml()}</div>
  <h2>Ferramentas</h2><p class="stats" style="margin:0 0 8px">Dentro dos jogos, essas ferramentas ficam numa barra fixa embaixo da tela. O botão “Mostrar pergunta” manda a pergunta que está na tela pros celulares.</p>
  <label class="wl" for="sl-prompt" style="max-width:620px">Pergunta, tema ou recado pros celulares (opcional)<input id="sl-prompt" value="${esc(H.free)}" maxlength="300" autocomplete="off"></label>
@@ -225,7 +225,7 @@ function vPlayer(){
  else if(d.mode==='show')body=`<div class="ch">${esc(d.title)}</div><div class="q slt" style="font-size:${/\n/.test(d.text||'')||String(d.text||'').length>90?'clamp(19px,5vw,28px);line-height:1.35':'clamp(24px,6vw,40px)'}">${esc(d.text)}</div>`;
  else if(d.mode==='carta')body=myCard?'':`<p class="lead">O mediador está distribuindo as cartas…</p>`;
  else body='<p class="lead">Esperando o mediador…</p>';
- return `<section class="stage center slp"><div class="slhead"><b>Sala ${esc(code)}</b> · ${esc(me)}${linkOn?'':' · <span class="gold">reconectando…</span>'}</div>${card}${body}
+ return `<section class="stage center slp"><div class="slhead"><b>Sala ${esc(code)}</b> · ${esc(me)}${linkOn?'':' · <span class="gold">reconectando…</span>'} · <small>versão ${esc(R&&R.ver||'?')}</small></div>${card}${body}
  <div class="row" style="margin-top:26px"><button class="ghost" id="sl-leave" data-confirm="Sair da sala?">Sair da sala</button></div>${diagHtml()}</section>`;
 }
 function keyOf(){const d=last;return d?[linkOn,d.mode,d.round,d.open,d.reveal,d.title,d.text,(d.order||[]).join(','),Array.isArray(d.answers)?JSON.stringify(d.answers):'',myCard?myCard.t+myCard.x:''].join('|'):'none'}

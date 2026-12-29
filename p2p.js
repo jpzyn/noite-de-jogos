@@ -28,43 +28,46 @@ window.NJ_P2P=function(){
  const keepUp=c=>{c.options.reconnectPeriod=2000};
  const pubOn=c=>(t,o,ret)=>{try{c.publish(t,o==null?'':JSON.stringify(o),{qos:1,retain:!!ret})}catch(e){}};
  const parse=m=>{if(!m||!m.length||m.length>8192)return null;try{const o=JSON.parse(m.toString());return o&&typeof o==='object'?o:null}catch(e){return null}};
- /* A sala existe nesse servidor? O mediador deixa uma mensagem guardada (retida) no tópico host */
- const probe=(c,base,ms)=>new Promise(res=>{let got=false;
-  const h=(t,m)=>{if(t===base+'host'&&m&&m.length){got=true;fin()}};
-  const fin=()=>{c.removeListener('message',h);try{c.unsubscribe(base+'host')}catch(e){}res(got)};
-  c.on('message',h);c.subscribe(base+'host',{qos:1});setTimeout(()=>{if(!got)fin()},ms)});
+ /* A sala existe nesse servidor? Vale a mensagem guardada (retida) do mediador ou qualquer estado que ele manda a cada 2,5 s */
+ const probe=(c,base,ms,keep)=>new Promise(res=>{let got=false;
+  const h=(t,m)=>{if((t===base+'host'||t===base+'e')&&m&&m.length){got=true;fin()}};
+  const fin=()=>{c.removeListener('message',h);try{c.unsubscribe(base+'host');if(!(got&&keep))c.unsubscribe(base+'e')}catch(e){}res(got)};
+  c.on('message',h);c.subscribe([base+'host',base+'e'],{qos:0});setTimeout(()=>{if(!got)fin()},ms)});
 
  async function hostRoom(code){
-  const base=ROOT+code+'/',me='h'+rnd(10);let c=null;
-  for(const u of BROKERS){try{c=await connectTo(u,{will:{topic:base+'host',payload:'',qos:1,retain:true}},8000);log('sala no servidor',bname(u));break}catch(e){log('servidor',bname(u),'não respondeu')}}
-  if(!c)throw {code:'server'};
-  if(await probe(c,base,1500)){try{c.end(true)}catch(e){}throw {code:'unavailable-id'}}
-  keepUp(c);const pub=pubOn(c);
+  /* O mediador abre a sala em todos os servidores que responderem, ao mesmo tempo:
+     assim cada celular acha a sala no primeiro servidor que ele alcançar */
+  const base=ROOT+code+'/',me='h'+rnd(10);
+  const got=await Promise.all(BROKERS.map(u=>connectTo(u,{will:{topic:base+'host',payload:'',qos:1,retain:true}},8000).then(c=>{log('sala no servidor',bname(u));return c},()=>{log('servidor',bname(u),'não respondeu');return null})));
+  const cs=got.filter(Boolean);
+  if(!cs.length)throw {code:'server'};
+  if((await Promise.all(cs.map(c=>probe(c,base,1500)))).some(Boolean)){cs.forEach(c=>{try{c.end(true)}catch(e){}});throw {code:'unavailable-id'}}
+  cs.forEach(keepUp);const pubs=cs.map(pubOn),pub=(t,o,ret)=>pubs.forEach(f=>f(t,o,ret));
+  const anyOn=()=>cs.some(c=>c.connected);
   const pres=new Map(),seen=new Map(),ph=[],th={};let mine={},alive=true;
   const snap=()=>Object.freeze([fz(me,true,mine),...[...pres.entries()].map(([id,p])=>fz(id,false,p))]);
   const fire=(j,l)=>{const s=snap();ph.forEach(f=>{try{f({peers:s,joined:j||[],left:l||[],updated:[]})}catch(e){}})};
   const hear=(t,d,from,mine2)=>(th[t]||[]).slice().forEach(f=>{try{f({topic:t,data:d,peer:from,by:null,isMe:mine2,sameTab:mine2,kind:'viewer',guest:false})}catch(e){}});
   const gone=(id,why)=>{if(!pres.has(id))return;const p=fz(id,false,pres.get(id));pres.delete(id);seen.delete(id);log('celular',id.slice(0,5),why);fire([],[p])};
-  const here=()=>pub(base+'host',{v:1,at:Date.now()},true);
-  c.on('message',(t,m)=>{if(!t.startsWith(base+'p/'))return;const id=t.slice(base.length+2);if(!/^j[a-z0-9]{4,16}$/.test(id))return;
+  const onMsg=(t,m)=>{if(!t.startsWith(base+'p/'))return;const id=t.slice(base.length+2);if(!/^j[a-z0-9]{4,16}$/.test(id))return;
    if(!m||!m.length){gone(id,'saiu');return}
    const o=parse(m);if(!o)return;const n=!pres.has(id);pres.set(id,o);seen.set(id,Date.now());
-   if(n){log('celular',id.slice(0,5),'entrou');fire([fz(id,false,o)])}else fire([])});
-  c.subscribe(base+'p/+',{qos:1});here();
-  log('sala aberta:',code);
-  let down=false;
-  c.on('offline',()=>{if(alive&&!down){down=true;log('sala perdeu o servidor, reconectando')}});
-  c.on('connect',()=>{if(!alive)return;if(down)log('sala ligada no servidor de novo');down=false;c.subscribe(base+'p/+',{qos:1});here()});
+   if(n){log('celular',id.slice(0,5),'entrou');fire([fz(id,false,o)])}else fire([])};
+  log('sala aberta:',code,'em',cs.length,cs.length===1?'servidor':'servidores');
+  cs.forEach((c,i)=>{const nm=bname(c.options.hostname||'');let down=false;
+   c.on('message',onMsg);c.subscribe(base+'p/+',{qos:1});pubs[i](base+'host',{v:1,at:Date.now()},true);
+   c.on('offline',()=>{if(alive&&!down){down=true;log('sala perdeu o servidor',nm,'· reconectando')}});
+   c.on('connect',()=>{if(!alive)return;if(down)log('sala ligada de novo em',nm);down=false;c.subscribe(base+'p/+',{qos:1});pubs[i](base+'host',{v:1,at:Date.now()},true)})});
   /* Quem não dá sinal por mais de 1 minuto saiu */
   const dog=setInterval(()=>{const now=Date.now();[...seen.entries()].forEach(([id,t])=>{if(now-t>65000)gone(id,'sumiu')})},10000);
   return {p2p:true,
-   emit:async(t,d)=>{if(c.connected)try{c.publish(base+'e',JSON.stringify({topic:t,data:d}),{qos:0})}catch(e){}hear(t,d,me,true)},
+   emit:async(t,d)=>{const m=JSON.stringify({topic:t,data:d});cs.forEach(c=>{if(c.connected)try{c.publish(base+'e',m,{qos:0})}catch(e){}});hear(t,d,me,true)},
    on:(t,f)=>{(th[t]=th[t]||[]).push(f);return()=>{th[t]=th[t].filter(x=>x!==f)}},
    presence:async p=>{for(const k in p){if(p[k]===null)delete mine[k];else mine[k]=p[k]}},
    peers:snap,
    onPeers:f=>{ph.push(f);setTimeout(()=>f({peers:snap(),joined:[],left:[],updated:[]}),0);return()=>{}},
-   connected:()=>c.connected,online:()=>c.connected,onConnection:()=>()=>{},
-   leave:async()=>{alive=false;clearInterval(dog);pub(base+'host',null,true);setTimeout(()=>{try{c.end()}catch(e){}},400)}};
+   connected:anyOn,online:anyOn,onConnection:()=>()=>{},
+   leave:async()=>{alive=false;clearInterval(dog);pub(base+'host',null,true);setTimeout(()=>cs.forEach(c=>{try{c.end()}catch(e){}}),400)}};
  }
 
  async function playerRoom(code){
@@ -77,7 +80,7 @@ window.NJ_P2P=function(){
    for(const u of BROKERS){let cc;
     try{cc=await connectTo(u,{will:{topic:base+'p/'+pid,payload:'',qos:1,retain:false}},8000)}catch(e){log('servidor',bname(u),'não respondeu');continue}
     reached=true;log('falou com o servidor',bname(u));
-    if(await probe(cc,base,4000)){c=cc;log('achou a sala',code);break}
+    if(await probe(cc,base,6000,true)){c=cc;log('achou a sala',code);break}
     log('a sala não está em',bname(u));try{cc.end(true)}catch(e){}
    }
    if(!c&&reached&&!k)log('tentando de novo');
@@ -86,7 +89,6 @@ window.NJ_P2P=function(){
   if(!c)throw reached?{code:'peer-unavailable',stage:'dial'}:{code:'server',stage:'server'};
   keepUp(c);const pub=pubOn(c);const send=()=>pub(base+'p/'+pid,mine);
   c.on('message',(t,m)=>{if(t!==base+'e')return;const o=parse(m);if(o&&typeof o.topic==='string')hear(o.topic,o.data)});
-  c.subscribe(base+'e',{qos:0});
   c.on('connect',()=>{if(!alive)return;c.subscribe(base+'e',{qos:0});send();status('on');log('ligado de novo')});
   c.on('offline',()=>{if(alive){status('off');log('perdeu o servidor, reconectando')}});
   send();status('on');
@@ -110,7 +112,7 @@ window.NJ_P2P=function(){
  }
 
  const codeOf=n=>String(n).replace(/^nj-/,'').toUpperCase();
- return {p2p:true,test,
+ return {p2p:true,test,ver:'3',
   join:(name,o)=>o&&o.host?hostRoom(codeOf(name)):playerRoom(codeOf(name)),
   presence:async()=>{},onPeers:()=>()=>{},peers:()=>[],emit:async()=>{},on:()=>()=>{},connected:()=>true,onConnection:()=>()=>{}};
 };
