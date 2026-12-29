@@ -230,6 +230,7 @@ h2{font:24px/1.1 var(--d);margin:26px 0 10px;color:var(--gold)}
 .pyr{display:grid;gap:3px;justify-items:center}
 .pl{display:flex;justify-content:space-between;gap:6px;background:#0005;border-radius:6px;padding:3px 10px;font-size:13px;min-width:0}
 .pl span{font-weight:800;color:var(--mute)}.pl b{white-space:nowrap}
+.pl i{font-style:normal;font-size:11px;font-weight:700;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .pl.cp{background:#5a3d07;border:1px solid var(--gold)}.pl.cp span{color:var(--gold)}
 .pl.done{background:#13976a;color:#fff}.pl.done span{color:#d8ffef}
 .pl.now{background:var(--gold);color:#2a0510;box-shadow:0 0 0 3px #ffc93c66}.pl.now span{color:#2a0510}
@@ -308,7 +309,7 @@ function home(){
   ${C('palpite','g4','Palpite Certo','Quiz em duplas, sem alternativas. A dupla escreve a resposta e todo mundo mostra junto.',`Em duplas · ${palN} perguntas`)}
   ${C('filme','g6','Que Filme É Esse?','Adivinhe o filme ou a série pelos emojis, com mais pistas se travar, e perguntas de cinema.',`${len(W.FILMES)} cartas`)}
   ${C('dicas','g5','Três Dicas','Até três dicas pra uma palavra secreta. Acertou na primeira, vale mais.',`${len(W.DICAS)} cartas`)}
-  ${C('piramide','g2','Pirâmide','15 níveis de perguntas cada vez mais difíceis, com checkpoints nos níveis 3, 6, 9 e 12.',`1 a 10 jogadores · ${nq} perguntas`)}
+  ${C('piramide','g2','Pirâmide','15 níveis de perguntas cada vez mais difíceis. Todo mundo sobe junto, e quem está no mesmo nível responde a mesma pergunta.',`1 a 10 jogadores · ${nq} perguntas`)}
   ${C('top100','g3','Top 100','Fale algo de uma lista real. Quanto mais lá pro fim da lista, mais pontos.',`${len(W.LISTAS)} listas`)}
  </div>
  <h2 class="grp">Palavras</h2><div class="games sm">

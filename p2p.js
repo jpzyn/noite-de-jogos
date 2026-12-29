@@ -1,10 +1,12 @@
 /* Sala online fora do Claude: os celulares se ligam direto no aparelho do mediador (WebRTC via PeerJS).
+   Quando a ligação direta não passa (roteador que não devolve a conexão pra dentro da rede, 4G, Wi-Fi de visitante),
+   os servidores TURN gratuitos do PeerJS repassam os dados.
    Mesma interface que a sala do Claude usa (emit, on, presence, peers, onPeers, leave),
    então o resto do código não muda. O mediador é o centro: recebe a presença de cada um e repassa os eventos. */
 window.NJ_P2P=function(){
  if(typeof window.Peer!=='function')return null;
  const PFX='noitedejogos-v1-';
- const OPT={debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]}};
+ const OPT={debug:0,config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}],sdpSemantics:'unified-plan'}};
  const fz=(peer,mine,p)=>Object.freeze({peer,by:null,isMe:mine,sameTab:mine,kind:'viewer',guest:false,presence:Object.freeze({...(p||{})}),updatedAt:Date.now()});
  const wait=(peer,ok,bad,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej({code:'timeout'}),ms);
   peer.once(ok,v=>{clearTimeout(t);res(v)});peer.once('error',e=>{clearTimeout(t);rej({code:e&&e.type||bad})})});
@@ -48,7 +50,7 @@ window.NJ_P2P=function(){
   }
   function dial(){return new Promise((res,rej)=>{
    const c=peer.connect(PFX+code,{reliable:true});let done=false;
-   const t=setTimeout(()=>{if(!done){done=true;try{c.close()}catch(e){}rej({code:'timeout'})}},12000);
+   const t=setTimeout(()=>{if(!done){done=true;try{c.close()}catch(e){}rej({code:'timeout'})}},20000);
    const onErr=e=>{if(!done&&e&&e.type==='peer-unavailable'){done=true;clearTimeout(t);rej({code:'peer-unavailable'})}};
    peer.on('error',onErr);
    c.on('open',()=>{if(done)return;done=true;clearTimeout(t);peer.off('error',onErr);res(c)});
