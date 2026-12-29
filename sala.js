@@ -103,7 +103,9 @@ async function join(c){
  if(!nome.trim()){flash('Escreva seu nome primeiro');$('sl-nome')?.focus();return}
  if(!c){flash('Escreva o código da sala');return}
  if(joining)return;joining=true;flash('Entrando na sala '+c+'…');
- let r;try{r=await R.join('nj-'+c.toLowerCase())}catch(e){joining=false;flash(e&&e.code==='peer-unavailable'?`Sala ${c} não encontrada. Confira o código e se o mediador está com a sala aberta.`:'Não deu pra entrar. Confira o código e a internet.');return}
+ let r;try{r=await R.join('nj-'+c.toLowerCase())}catch(e){joining=false;const st=e&&e.stage;
+  flash(e&&e.code==='peer-unavailable'?`Sala ${c} não encontrada. Confira o código e se o mediador está com a sala aberta.`:st==='server'?'Não deu pra falar com o servidor da sala. Confira a internet deste celular.':st==='dial'?`Achou a sala ${c}, mas este celular não conseguiu se ligar ao aparelho do mediador. Veja o diagnóstico lá embaixo.`:'Não deu pra entrar. Confira o código e a internet.');
+  if(R.test){diagOpen=true;if(NJ.active==='sala'&&!role)render()}return}
  joining=false;linkOn=true;try{sessionStorage.setItem('nj-sala',c)}catch(e){}
  room=r;code=c;role='player';last=null;myCard=null;myDeal=0;sentR=-1;buzzR=-1;draft='';lastKey='';
  room.on('estado',m=>{const d=m.data;if(m.isMe||!d||d.v!==1||d.code!==code)return;
@@ -119,6 +121,18 @@ async function join(c){
 }
 function pressBuzz(){if(!(last&&last.mode==='buzz'&&last.open)||buzzR===last.round)return;buzzR=last.round;room.presence({buzz:{r:last.round,t:Date.now()}}).catch(()=>{});beep(1200,.15,'square');renderPlayer(true)}
 function sendResp(){if(!(last&&last.mode==='resp'&&last.open))return;const x=($('sl-txt')?.value??draft).trim().slice(0,140);if(!x){flash('Escreva a resposta');return}draft=x;sentR=last.round;room.presence({resp:{r:last.round,x}}).catch(()=>{});flash('Resposta enviada');renderPlayer(true)}
+
+/* ---------- diagnóstico da conexão ---------- */
+let diag=[],diagOpen=false,diagRun=false;
+const diagText=()=>(diag.length?diag.join('\n')+'\n\n':'')+'Registro:\n'+((window.NJ_LOG||[]).slice(-60).join('\n')||'(vazio)');
+function diagHtml(){if(!(R&&R.test))return '';return `<details class="sldiag" ${diagOpen?'open':''} style="margin:26px auto 0;text-align:left;max-width:640px"><summary style="cursor:pointer;font-weight:700">Problema pra conectar? Diagnóstico</summary>
+ <p class="stats">Toque em Testar conexão neste aparelho e no do mediador. Depois copie o resultado e mande.</p>
+ <div class="row" style="justify-content:flex-start"><button class="ghost" id="sl-diag" ${diagRun?'disabled':''}>${diagRun?'Testando…':'Testar conexão'}</button><button class="ghost" id="sl-dcopy">Copiar diagnóstico</button></div>
+ <pre id="sl-log" style="white-space:pre-wrap;font-size:12px;max-height:280px;overflow:auto;background:#0004;padding:10px;border-radius:8px;margin-top:8px">${esc(diagText())}</pre></details>`}
+addEventListener('nj-log',()=>{const el=$('sl-log');if(el)el.textContent=diagText()});
+document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('sldiag'))diagOpen=e.target.open},true);
+const reshow=()=>{if(NJ.active!=='sala')return;role==='player'?renderPlayer(true):render()};
+async function runDiag(){if(diagRun||!R?.test)return;diagRun=true;diagOpen=true;reshow();try{diag=await R.test()}catch(e){diag=['O teste não rodou: '+(e&&e.message||e)]}diagRun=false;reshow()}
 
 /* ---------- telas ---------- */
 function stHtml(){
@@ -172,7 +186,7 @@ function vHome(){
  <h2>Entrar numa sala</h2>${R.p2p?'':salas.length?`<div class="who">${salas.map(s=>`<button class="go" id="sl-j-${esc(s.code)}" data-slj="${esc(s.code)}">Sala ${esc(s.code)}${s.n?' · '+esc(s.n):''}</button>`).join('')}</div>`:'<p class="stats">Nenhuma sala aberta agora. Se o mediador já criou, digite o código.</p>'}${R.p2p?'<p class="stats" style="margin:0 0 8px">Digite o código que aparece na tela do mediador, ou leia o QR code dela com a câmera.</p>':''}
  <div class="tin" style="max-width:420px"><input id="sl-code" value="${esc(codeIn)}" placeholder="Código, ex.: KXPT" maxlength="8" autocomplete="off" aria-label="Código da sala" style="text-transform:uppercase"><button class="go" id="sl-join">Entrar</button></div>
  <h2>Ou crie a sua</h2><p class="stats" style="margin:0 0 10px">Quem cria é o mediador: fica com a TV ou o notebook, escolhe o jogo e controla o buzzer e as respostas.</p>
- <button class="go big" id="sl-create">Criar sala e ser o mediador</button></section>`;
+ <button class="go big" id="sl-create">Criar sala e ser o mediador</button>${diagHtml()}</section>`;
 }
 function vHost(){
  return `<section class="setup"><div class="ch">Você é o mediador</div><h1>Sala <span class="gold">${esc(code)}</span></h1>
@@ -181,7 +195,7 @@ function vHost(){
  <h2>Ferramentas</h2><p class="stats" style="margin:0 0 8px">Dentro dos jogos, essas ferramentas ficam numa barra fixa embaixo da tela. O botão “Mostrar pergunta” manda a pergunta que está na tela pros celulares.</p>
  <label class="wl" for="sl-prompt" style="max-width:620px">Pergunta, tema ou recado pros celulares (opcional)<input id="sl-prompt" value="${esc(H.free)}" maxlength="300" autocomplete="off"></label>
  <div class="salaw" id="salaw">${wInner()}</div>
- <div class="row" style="margin-top:22px"><a class="ghost btnl" href="#">Escolher um jogo</a><button class="ghost" id="sl-end" data-confirm="Fechar a sala pra todo mundo?">Encerrar a sala</button></div></section>`;
+ <div class="row" style="margin-top:22px"><a class="ghost btnl" href="#">Escolher um jogo</a><button class="ghost" id="sl-end" data-confirm="Fechar a sala pra todo mundo?">Encerrar a sala</button></div>${diagHtml()}</section>`;
 }
 function joinUrl(){return location.origin+location.pathname+'?sala='+encodeURIComponent(code)}
 function joinBox(){const u=joinUrl();let qr='';
@@ -205,7 +219,7 @@ function vPlayer(){
  else if(d.mode==='carta')body=myCard?'':`<p class="lead">O mediador está distribuindo as cartas…</p>`;
  else body='<p class="lead">Esperando o mediador…</p>';
  return `<section class="stage center slp"><div class="slhead"><b>Sala ${esc(code)}</b> · ${esc(me)}${linkOn?'':' · <span class="gold">reconectando…</span>'}</div>${card}${body}
- <div class="row" style="margin-top:26px"><button class="ghost" id="sl-leave" data-confirm="Sair da sala?">Sair da sala</button></div></section>`;
+ <div class="row" style="margin-top:26px"><button class="ghost" id="sl-leave" data-confirm="Sair da sala?">Sair da sala</button></div>${diagHtml()}</section>`;
 }
 function keyOf(){const d=last;return d?[linkOn,d.mode,d.round,d.open,d.reveal,d.title,d.text,(d.order||[]).join(','),Array.isArray(d.answers)?JSON.stringify(d.answers):'',myCard?myCard.t+myCard.x:''].join('|'):'none'}
 function renderPlayer(force){const k=keyOf();if(!force&&k===lastKey)return;lastKey=k;if(NJ.active==='sala'&&role==='player')app.innerHTML=vPlayer()}
@@ -227,6 +241,8 @@ function click(b){
  if(id==='sl-copy'){navigator.clipboard?.writeText(joinUrl()).then(()=>flash('Link copiado'),()=>flash('Não deu pra copiar. Selecione o link.'));return true}
  if(id==='sl-close'){H.open=false;send();paint();return true}
  if(id==='sl-reveal'){H.reveal=!H.reveal;send();paint();return true}
+ if(id==='sl-diag'){runDiag();return true}
+ if(id==='sl-dcopy'){navigator.clipboard?.writeText(diagText()).then(()=>flash('Diagnóstico copiado. Cole numa mensagem e mande.'),()=>flash('Não deu pra copiar. Segure no texto pra selecionar.'));return true}
  if(id==='sl-press'){pressBuzz();return true}
  if(id==='sl-send'){sendResp();return true}
  return id.startsWith('sl-');
