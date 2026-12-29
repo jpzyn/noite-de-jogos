@@ -21,31 +21,46 @@ window.NJ_P2P=function(){
   peer.once(ok,v=>{clearTimeout(t);res(v)});peer.once('error',e=>{clearTimeout(t);rej({code:e&&e.type||bad})})});
 
  async function hostRoom(code){
-  const peer=new window.Peer(PFX+code,OPT);
+  const ID=PFX+code;let peer=new window.Peer(ID,OPT),alive=true,tk=0,down=false,since=0;
   await wait(peer,'open','host',15000);
   const conns=new Map(),pres=new Map(),ph=[],th={};let mine={};
-  const snap=()=>Object.freeze([fz(peer.id,true,mine),...[...pres.entries()].map(([id,p])=>fz(id,false,p))]);
+  const snap=()=>Object.freeze([fz(ID,true,mine),...[...pres.entries()].map(([id,p])=>fz(id,false,p))]);
   const fire=(j,l)=>{const s=snap();ph.forEach(f=>{try{f({peers:s,joined:j||[],left:l||[],updated:[]})}catch(e){}})};
   const hear=(t,d,from,me)=>(th[t]||[]).slice().forEach(f=>{try{f({topic:t,data:d,peer:from,by:null,isMe:me,sameTab:me,kind:'viewer',guest:false})}catch(e){}});
   const drop=id=>{conns.delete(id);if(pres.has(id)){const p=fz(id,false,pres.get(id));pres.delete(id);fire([],[p])}};
-  log('sala aberta:',sid(peer.id));
-  peer.on('connection',c=>{const who='celular '+c.peer.slice(0,5);log(who,'pediu pra entrar');watchPc(c,who);
+  log('sala aberta:',sid(ID));
+  const onConn=c=>{const who='celular '+c.peer.slice(0,5);log(who,'pediu pra entrar');watchPc(c,who);
    c.on('open',()=>{log(who,'entrou');const old=conns.get(c.peer);if(old&&old!==c)try{old.close()}catch(e){}conns.set(c.peer,c)});
    c.on('data',m=>{if(!m||typeof m!=='object')return;
     if(m.k==='pres'&&m.p&&typeof m.p==='object'){const s=JSON.stringify(m.p);if(s.length>4096)return;const n=!pres.has(c.peer);pres.set(c.peer,JSON.parse(s));fire(n?[fz(c.peer,false,m.p)]:[])}});
    c.on('close',()=>{log(who,'saiu');if(conns.get(c.peer)===c)drop(c.peer)});
    c.on('error',e=>log(who,'erro:',e&&e.type||''));
-  });
-  peer.on('disconnected',()=>{log('sala perdeu o servidor, reconectando');if(!peer.destroyed)setTimeout(()=>{try{peer.reconnect()}catch(e){}},1000)});
-  peer.on('error',e=>log('erro na sala:',e&&e.type||''));
+  };
+  /* A sala precisa ficar ligada no servidor pra gente nova achar ela. Se cair, volta sozinha:
+     primeiro com reconnect; se a biblioteca desistir (peer destruído), abre de novo com o mesmo código. */
+  function bind(p){
+   p.on('connection',onConn);
+   p.on('open',()=>{if(alive&&down)log('sala ligada no servidor de novo');down=false});
+   p.on('disconnected',()=>{if(!alive)return;if(!down)log('sala perdeu o servidor, reconectando');down=true;setTimeout(()=>{if(alive&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}},1000)});
+   p.on('error',e=>{if(alive&&!(down&&e&&e.type==='network'))log('erro na sala:',e&&e.type||'')});
+   p.on('close',()=>{if(alive)log('a sala caiu no servidor, abrindo de novo')});
+  }
+  bind(peer);
+  const dog=setInterval(()=>{if(!alive)return;tk++;
+   if(peer.open){since=0;return}since=since||Date.now();
+   if(peer.destroyed){if(tk%2)return;down=true;const p=new window.Peer(ID,OPT);bind(p);peer=p}
+   else if(peer.disconnected){try{peer.reconnect()}catch(e){}}
+   else if(Date.now()-since>20000){log('o servidor não respondeu, tentando de novo');since=Date.now();try{peer.disconnect()}catch(e){}}},4000);
+  const vis=()=>{if(document.visibilityState==='visible'&&alive&&!peer.destroyed&&peer.disconnected)try{peer.reconnect()}catch(e){}};
+  document.addEventListener('visibilitychange',vis);
   return {p2p:true,
-   emit:async(t,d)=>{const m={k:'emit',topic:t,data:d};conns.forEach(c=>{try{if(c.open)c.send(m)}catch(e){}});hear(t,d,peer.id,true)},
+   emit:async(t,d)=>{const m={k:'emit',topic:t,data:d};conns.forEach(c=>{try{if(c.open)c.send(m)}catch(e){}});hear(t,d,ID,true)},
    on:(t,f)=>{(th[t]=th[t]||[]).push(f);return()=>{th[t]=th[t].filter(x=>x!==f)}},
    presence:async p=>{for(const k in p){if(p[k]===null)delete mine[k];else mine[k]=p[k]}},
    peers:snap,
    onPeers:f=>{ph.push(f);setTimeout(()=>f({peers:snap(),joined:[],left:[],updated:[]}),0);return()=>{}},
-   connected:()=>!peer.disconnected,onConnection:()=>()=>{},
-   leave:async()=>{try{peer.destroy()}catch(e){}}};
+   connected:()=>!peer.disconnected,online:()=>!!peer.open,onConnection:()=>()=>{},
+   leave:async()=>{alive=false;clearInterval(dog);document.removeEventListener('visibilitychange',vis);try{peer.destroy()}catch(e){}}};
  }
 
  async function playerRoom(code){
@@ -75,7 +90,10 @@ window.NJ_P2P=function(){
   async function retry(){status('off');if(!alive)return;tries++;await new Promise(r=>setTimeout(r,Math.min(1000*tries,5000)));if(!alive||conn)return;
    try{if(!peer||peer.destroyed)peer=await openPeer();else if(peer.disconnected){peer.reconnect();await new Promise(r=>setTimeout(r,800))}wire(await dial())}catch(e){retry()}}
   try{peer=await openPeer()}catch(e){throw {code:e&&e.code||'peer',stage:'server'}}
-  let c=null;for(let k=0;k<2&&!c;k++){try{c=await dial()}catch(e){if(e.code!=='timeout'||k){try{peer.destroy()}catch(x){}throw {code:e.code,stage:'dial'}}log('tentando de novo')}}
+  /* Sala não encontrada pode ser o mediador reconectando no servidor: tenta mais algumas vezes antes de desistir */
+  let c=null;for(let k=0;!c;k++){try{c=await dial()}catch(e){const un=e.code==='peer-unavailable';
+   if(!((e.code==='timeout'&&k<1)||(un&&k<4))){try{peer.destroy()}catch(x){}throw {code:e.code,stage:'dial'}}
+   log(un?'tentando de novo em 3 s':'tentando de novo');if(un)await new Promise(r=>setTimeout(r,3000))}}
   wire(c);
   peer.on('disconnected',()=>{if(alive&&!peer.destroyed)setTimeout(()=>{try{peer.reconnect()}catch(e){}},1000)});
   peer.on('error',()=>{});

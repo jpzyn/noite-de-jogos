@@ -80,10 +80,17 @@ async function create(){
  role='host';Object.assign(H,{seq:0,mode:'idle',title:'',text:'',round:0,open:false,order:[],reveal:false,cards:null,deal:0});players=[];
  R.presence({sala:{code,n:nome.trim().slice(0,24)}}).catch(()=>{});room.presence({host:1}).catch(()=>{});
  room.onPeers(onHostPeers,()=>{});
- clearInterval(tick);tick=setInterval(()=>{send();if(++tickN%2===0)sendCards()},2500);
- sOk();refresh();drawDock();
+ clearInterval(tick);tick=setInterval(()=>{send();if(++tickN%2===0)sendCards();hostTick()},2500);
+ wake();sOk();refresh();drawDock();
 }
-function closeRoom(){try{sessionStorage.removeItem('nj-sala')}catch(e){}clearInterval(tick);if(room)room.leave().catch(()=>{});if(role==='host')R?.presence({sala:null}).catch(()=>{});room=null;role='';code='';players=[];last=null;myCard=null;dockOpen=false;drawDock();refresh()}
+function closeRoom(){try{lock&&lock.release()}catch(e){}lock=null;try{sessionStorage.removeItem('nj-sala')}catch(e){}clearInterval(tick);if(room)room.leave().catch(()=>{});if(role==='host')R?.presence({sala:null}).catch(()=>{});room=null;role='';code='';players=[];last=null;myCard=null;dockOpen=false;drawDock();refresh()}
+/* Estado da sala no servidor (só no modo celular a celular) e tela acesa no aparelho do mediador */
+let lastOn=true,lock=null;
+const hostOn=()=>!(room&&typeof room.online==='function')||room.online();
+const hostSt=()=>hostOn()?'A sala está ligada no servidor: dá pra entrar.':'A sala perdeu o servidor e está reconectando. Quem já entrou continua jogando; quem vai entrar espera uns segundos e tenta de novo.';
+function hostTick(){const on=hostOn(),el=$('sl-hst');if(el){el.textContent=hostSt();el.classList.toggle('gold',!on)}if(on!==lastOn){lastOn=on;drawDock();refresh(true)}}
+async function wake(){try{if(role==='host'&&navigator.wakeLock&&document.visibilityState==='visible'&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}catch(e){lock=null}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});
 const ctxOf=()=>H.ctx||{title:'',text:H.free||''};
 function buzz(){const c=ctxOf();Object.assign(H,{mode:'buzz',round:H.round+1,open:true,order:[],title:c.title||'Buzzer',text:c.text||''});dockOpen=true;beep(900,.12);send();paint()}
 function ask(){const c=ctxOf();Object.assign(H,{mode:'resp',round:H.round+1,open:true,reveal:false,title:c.title||'Responda',text:c.text||''});dockOpen=true;send();paint()}
@@ -160,7 +167,7 @@ function drawDock(){
  if(!on){dock.innerHTML='';return}
  const n=players.length,st=stHtml(),c=H.ctx,open=dockOpen&&!!st;
  dock.innerHTML=`${open?`<div class="sldp">${st}</div>`:''}<div class="sldb">
- <a class="sldn" href="#sala" title="Abrir a sala">Sala&nbsp;<b>${esc(code)}</b>&nbsp;· ${n}</a>
+ <a class="sldn" href="#sala" title="Abrir a sala">Sala&nbsp;<b>${esc(code)}</b>&nbsp;· ${n}${hostOn()?'':'&nbsp;· <span class="gold">reconectando</span>'}</a>
  <button class="go" id="sl-buzz">Buzzer</button><button class="go" id="sl-resp">Respostas</button>
  ${c&&c.text?`<button class="ghost" id="sl-show" title="${esc(c.text.slice(0,120))}">Mostrar pergunta</button>`:''}
  <button class="ghost" id="sl-idle">Limpar</button>
@@ -190,7 +197,7 @@ function vHome(){
 }
 function vHost(){
  return `<section class="setup"><div class="ch">Você é o mediador</div><h1>Sala <span class="gold">${esc(code)}</span></h1>
- ${R.p2p?joinBox():`<p class="lead">Mande o link deste artifact pra galera. No celular, cada um abre o link, toca em <b>Sala online</b> no topo, escreve o nome e entra na sala <b>${esc(code)}</b>.</p>`}
+ ${R.p2p?`<p class="stats ${hostOn()?'':'gold'}" id="sl-hst">${esc(hostSt())}</p>`+joinBox():`<p class="lead">Mande o link deste artifact pra galera. No celular, cada um abre o link, toca em <b>Sala online</b> no topo, escreve o nome e entra na sala <b>${esc(code)}</b>.</p>`}
  <h2>Quem está na sala</h2><div class="who" id="sl-pl">${plHtml()}</div>
  <h2>Ferramentas</h2><p class="stats" style="margin:0 0 8px">Dentro dos jogos, essas ferramentas ficam numa barra fixa embaixo da tela. O botão “Mostrar pergunta” manda a pergunta que está na tela pros celulares.</p>
  <label class="wl" for="sl-prompt" style="max-width:620px">Pergunta, tema ou recado pros celulares (opcional)<input id="sl-prompt" value="${esc(H.free)}" maxlength="300" autocomplete="off"></label>
