@@ -8,6 +8,15 @@ window.NJ_P2P=function(){
  const PFX='noitedejogos-v1-';
  const OPT={debug:0,config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}],sdpSemantics:'unified-plan'}};
  const fz=(peer,mine,p)=>Object.freeze({peer,by:null,isMe:mine,sameTab:mine,kind:'viewer',guest:false,presence:Object.freeze({...(p||{})}),updatedAt:Date.now()});
+ /* Registro do que acontece na conexão, pra mostrar no diagnóstico da Sala online */
+ const LOG=window.NJ_LOG=window.NJ_LOG||[];
+ const log=(...a)=>{LOG.push(new Date().toTimeString().slice(0,8)+' '+a.join(' '));if(LOG.length>200)LOG.shift();try{window.dispatchEvent(new CustomEvent('nj-log'))}catch(e){}};
+ const CAM={host:'rede local',srflx:'endereço público (STUN)',prflx:'endereço público',relay:'servidor reserva (TURN)'};
+ const sid=id=>String(id||'').replace(PFX,'sala ');
+ function watchPc(c,who){let n=0;const bad={};const go=()=>{const pc=c.peerConnection;if(!pc){if(n++<30)setTimeout(go,100);return}
+  pc.addEventListener('icecandidate',e=>{const m=e.candidate&&/ typ (\w+)/.exec(e.candidate.candidate);if(m)log(who,'caminho:',CAM[m[1]]||m[1])});
+  pc.addEventListener('icecandidateerror',e=>{const u=String(e.url||'').replace(/\?.*/,'');if(!u||bad[u])return;bad[u]=1;log(who,'servidor não respondeu:',u,e.errorCode||'')});
+  pc.addEventListener('iceconnectionstatechange',()=>log(who,'conexão:',pc.iceConnectionState))};go()}
  const wait=(peer,ok,bad,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej({code:'timeout'}),ms);
   peer.once(ok,v=>{clearTimeout(t);res(v)});peer.once('error',e=>{clearTimeout(t);rej({code:e&&e.type||bad})})});
 
@@ -19,15 +28,16 @@ window.NJ_P2P=function(){
   const fire=(j,l)=>{const s=snap();ph.forEach(f=>{try{f({peers:s,joined:j||[],left:l||[],updated:[]})}catch(e){}})};
   const hear=(t,d,from,me)=>(th[t]||[]).slice().forEach(f=>{try{f({topic:t,data:d,peer:from,by:null,isMe:me,sameTab:me,kind:'viewer',guest:false})}catch(e){}});
   const drop=id=>{conns.delete(id);if(pres.has(id)){const p=fz(id,false,pres.get(id));pres.delete(id);fire([],[p])}};
-  peer.on('connection',c=>{
-   c.on('open',()=>{const old=conns.get(c.peer);if(old&&old!==c)try{old.close()}catch(e){}conns.set(c.peer,c)});
+  log('sala aberta:',sid(peer.id));
+  peer.on('connection',c=>{const who='celular '+c.peer.slice(0,5);log(who,'pediu pra entrar');watchPc(c,who);
+   c.on('open',()=>{log(who,'entrou');const old=conns.get(c.peer);if(old&&old!==c)try{old.close()}catch(e){}conns.set(c.peer,c)});
    c.on('data',m=>{if(!m||typeof m!=='object')return;
     if(m.k==='pres'&&m.p&&typeof m.p==='object'){const s=JSON.stringify(m.p);if(s.length>4096)return;const n=!pres.has(c.peer);pres.set(c.peer,JSON.parse(s));fire(n?[fz(c.peer,false,m.p)]:[])}});
-   c.on('close',()=>{if(conns.get(c.peer)===c)drop(c.peer)});
-   c.on('error',()=>{});
+   c.on('close',()=>{log(who,'saiu');if(conns.get(c.peer)===c)drop(c.peer)});
+   c.on('error',e=>log(who,'erro:',e&&e.type||''));
   });
-  peer.on('disconnected',()=>{if(!peer.destroyed)setTimeout(()=>{try{peer.reconnect()}catch(e){}},1000)});
-  peer.on('error',()=>{});
+  peer.on('disconnected',()=>{log('sala perdeu o servidor, reconectando');if(!peer.destroyed)setTimeout(()=>{try{peer.reconnect()}catch(e){}},1000)});
+  peer.on('error',e=>log('erro na sala:',e&&e.type||''));
   return {p2p:true,
    emit:async(t,d)=>{const m={k:'emit',topic:t,data:d};conns.forEach(c=>{try{if(c.open)c.send(m)}catch(e){}});hear(t,d,peer.id,true)},
    on:(t,f)=>{(th[t]=th[t]||[]).push(f);return()=>{th[t]=th[t].filter(x=>x!==f)}},
@@ -44,16 +54,16 @@ window.NJ_P2P=function(){
   const hear=(t,d)=>(th[t]||[]).slice().forEach(f=>{try{f({topic:t,data:d,peer:PFX+code,by:null,isMe:false,sameTab:false,kind:'viewer',guest:false})}catch(e){}});
   const status=s=>{try{window.dispatchEvent(new CustomEvent('nj-p2p',{detail:s}))}catch(e){}};
   async function openPeer(){
-   for(let i=0;i<6;i++){const p=new window.Peer(pid,OPT);try{await wait(p,'open','peer',12000);return p}catch(e){try{p.destroy()}catch(x){}
+   for(let i=0;i<6;i++){const p=new window.Peer(pid,OPT);try{await wait(p,'open','peer',12000);log('falou com o servidor da sala');return p}catch(e){log('servidor da sala:',e.code);try{p.destroy()}catch(x){}
     if(e.code==='unavailable-id'){await new Promise(r=>setTimeout(r,1500));continue}throw e}}
    pid='j'+Math.random().toString(36).slice(2,12);sessionStorage.setItem('nj-pid',pid);const p=new window.Peer(pid,OPT);await wait(p,'open','peer',12000);return p;
   }
   function dial(){return new Promise((res,rej)=>{
-   const c=peer.connect(PFX+code,{reliable:true});let done=false;
-   const t=setTimeout(()=>{if(!done){done=true;try{c.close()}catch(e){}rej({code:'timeout'})}},20000);
-   const onErr=e=>{if(!done&&e&&e.type==='peer-unavailable'){done=true;clearTimeout(t);rej({code:'peer-unavailable'})}};
+   log('chamando a',sid(PFX+code));const c=peer.connect(PFX+code,{reliable:true});let done=false;watchPc(c,'eu');
+   const t=setTimeout(()=>{if(!done){done=true;log('o mediador não respondeu a tempo');try{c.close()}catch(e){}rej({code:'timeout'})}},15000);
+   const onErr=e=>{if(!done&&e&&e.type==='peer-unavailable'){log('a sala não existe no servidor');done=true;clearTimeout(t);rej({code:'peer-unavailable'})}};
    peer.on('error',onErr);
-   c.on('open',()=>{if(done)return;done=true;clearTimeout(t);peer.off('error',onErr);res(c)});
+   c.on('open',()=>{if(done)return;done=true;clearTimeout(t);peer.off('error',onErr);log('ligado no mediador');res(c)});
   })}
   function wire(c){conn=c;tries=0;
    c.on('data',m=>{if(m&&m.k==='emit'&&typeof m.topic==='string')hear(m.topic,m.data)});
@@ -64,8 +74,9 @@ window.NJ_P2P=function(){
   }
   async function retry(){status('off');if(!alive)return;tries++;await new Promise(r=>setTimeout(r,Math.min(1000*tries,5000)));if(!alive||conn)return;
    try{if(!peer||peer.destroyed)peer=await openPeer();else if(peer.disconnected){peer.reconnect();await new Promise(r=>setTimeout(r,800))}wire(await dial())}catch(e){retry()}}
-  peer=await openPeer();
-  try{wire(await dial())}catch(e){try{peer.destroy()}catch(x){}throw e}
+  try{peer=await openPeer()}catch(e){throw {code:e&&e.code||'peer',stage:'server'}}
+  let c=null;for(let k=0;k<2&&!c;k++){try{c=await dial()}catch(e){if(e.code!=='timeout'||k){try{peer.destroy()}catch(x){}throw {code:e.code,stage:'dial'}}log('tentando de novo')}}
+  wire(c);
   peer.on('disconnected',()=>{if(alive&&!peer.destroyed)setTimeout(()=>{try{peer.reconnect()}catch(e){}},1000)});
   peer.on('error',()=>{});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&alive&&!conn)retry()});
@@ -79,8 +90,24 @@ window.NJ_P2P=function(){
    leave:async()=>{alive=false;try{conn&&conn.close()}catch(e){}try{peer.destroy()}catch(e){}}};
  }
 
+ /* Teste de conexão: o servidor da sala responde? Quais caminhos de rede este aparelho consegue? */
+ async function test(){
+  const ua=navigator.userAgent,out=[];
+  out.push('Aparelho: '+(/iPhone|iPad/.test(ua)?'iPhone/iPad':/Android/.test(ua)?'Android':'computador')+' · '+(/SamsungBrowser/.test(ua)?'Samsung Internet':/CriOS|EdgA|Chrome/.test(ua)?'Chrome':/FxiOS|Firefox/.test(ua)?'Firefox':/Safari/.test(ua)?'Safari':'outro navegador'));
+  const t0=Date.now();try{const p=new window.Peer(OPT);await wait(p,'open','server',10000);out.push('Servidor da sala: ok ('+(Date.now()-t0)+' ms)');try{p.destroy()}catch(e){}}catch(e){out.push('Servidor da sala: FALHOU ('+(e.code||'?')+')')}
+  const seen={},errs=[];
+  try{const pc=new RTCPeerConnection(OPT.config);pc.createDataChannel('t');
+   pc.onicecandidate=e=>{const m=e.candidate&&/ typ (\w+)/.exec(e.candidate.candidate);if(m)seen[m[1]]=1};
+   pc.onicecandidateerror=e=>errs.push(String(e.url||'').replace(/\?.*/,'')+' '+(e.errorCode||''));
+   await pc.setLocalDescription(await pc.createOffer());
+   await new Promise(r=>{const t=setTimeout(r,9000);pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}}});pc.close();
+  }catch(e){out.push('Teste de rede não rodou: '+(e&&e.message||e))}
+  out.push('Rede local: '+(seen.host?'ok':'não'),'Endereço público (STUN): '+(seen.srflx||seen.prflx?'ok':'não'),'Servidor reserva (TURN): '+(seen.relay?'ok':'NÃO'));
+  if(errs.length)out.push('Servidores que não responderam: '+[...new Set(errs)].slice(0,4).join(', '));
+  out.forEach(l=>log('teste:',l));return out;
+ }
  const codeOf=n=>String(n).replace(/^nj-/,'').toUpperCase();
- return {p2p:true,
+ return {p2p:true,test,
   join:(name,o)=>o&&o.host?hostRoom(codeOf(name)):playerRoom(codeOf(name)),
   presence:async()=>{},onPeers:()=>()=>{},peers:()=>[],emit:async()=>{},on:()=>()=>{},connected:()=>true,onConnection:()=>()=>{}};
 };
